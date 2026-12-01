@@ -1,0 +1,38 @@
+<!doctype html>
+<html data-theme="dark"><head><meta charset="utf-8"><style>html,body{margin:0;background:#0E0F11;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas id="c"></canvas>
+<script type="module">
+import { BASE, FS } from '/src/scripts/modules/stone.js';
+const theme = new URLSearchParams(location.search).get('theme') || 'dark';
+const cv = document.getElementById('c');
+const w = cv.width = innerWidth, h = cv.height = innerHeight;
+const gl = cv.getContext('webgl', { preserveDrawingBuffer: true, antialias: false });
+const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+const mk = (fs) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(p, x); } gl.bindAttribLocation(p, 0, 'a'); gl.linkProgram(p); return p; };
+const base = mk(BASE), main = mk(FS);
+gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+gl.viewport(0, 0, w, h); gl.useProgram(base);
+gl.uniform2f(gl.getUniformLocation(base, 'R'), w, h); gl.uniform1f(gl.getUniformLocation(base, 'L'), theme === 'light' ? 1 : 0);
+gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+const U = (n) => gl.getUniformLocation(main, n);
+const LOOP = 8, BORN = [[0.45, -0.1, 0], [-0.5, 0.18, 2], [0.15, 0.25, 4], [-0.1, -0.22, 6]];
+window.__frame = (t) => {
+  const T = 100, waves = new Float32Array(32);
+  BORN.forEach(([x, y, b], i) => { const age = ((t - b) % LOOP + LOOP) % LOOP; waves.set([x, y, T - age, 0.7], i * 4); });
+  gl.viewport(0, 0, w, h); gl.useProgram(main);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(U('S'), 0);
+  gl.uniform2f(U('R'), w, h); gl.uniform1f(U('T'), T); gl.uniform1f(U('L'), theme === 'light' ? 1 : 0);
+  const k = Math.sin(t / LOOP * Math.PI * 2);
+  gl.uniform2f(U('P'), 0.45 * k, 0.2 * Math.cos(t / LOOP * Math.PI * 2));
+  gl.uniform4fv(U('W'), waves); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.finish();
+};
+window.__frame(0);
+</script></body></html>

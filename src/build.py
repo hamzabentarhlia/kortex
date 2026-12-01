@@ -219,6 +219,8 @@ UI = {
 }
 
 ICONS = {
+    "pausebars": '<path d="M9 6v12M15 6v12"/>',
+    "playtri": '<path d="M8 5.5v13l10.5-6.5z"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "chevron": '<path d="M6 9l6 6 6-6"/>',
     "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -466,6 +468,57 @@ def photo(lang, kind, eager=False):
         f'<picture><source type="image/avif" srcset="{srcset("avif")}" sizes="{sizes}">'
         f'<source type="image/webp" srcset="{srcset("webp")}" sizes="{sizes}">'
         f'<img src="/assets/img/{base}-{widths[-1]}.jpg" srcset="{srcset("jpg")}" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {loading}></picture>'
+    )
+
+
+MEDIA = json.loads((OUT / "media" / "manifest.json").read_text(encoding="utf-8"))
+VIDEOS = {v["name"]: v for v in MEDIA["videos"]}
+AV1_LEVEL = {1080: "av01.0.08M.08", 720: "av01.0.05M.08", 480: "av01.0.04M.08"}
+VID_TEXT = {"en": ("Pause video", "Play video"), "fr": ("Mettre la vidéo en pause", "Lire la vidéo")}
+
+
+def video(lang, name, cls=""):
+    v = VIDEOS[name]
+    hi, lo = v["heights"]
+    src = lambda h, c: f'/media/video/{name}-{h}.{c}.mp4'
+    sources = (
+        f'<source src="{src(hi, "av1")}" data-h="{hi}" data-c="av1" type=\'video/mp4; codecs="{AV1_LEVEL[hi]}"\' media="(min-width: 1000px)">'
+        f'<source src="{src(lo, "av1")}" data-h="{lo}" data-c="av1" type=\'video/mp4; codecs="{AV1_LEVEL[lo]}"\'>'
+        f'<source src="{src(hi, "h264")}" data-h="{hi}" data-c="h264" type="video/mp4" media="(min-width: 1000px)">'
+        f'<source src="{src(lo, "h264")}" data-h="{lo}" data-c="h264" type="video/mp4">'
+    )
+    alt, cap = v.get(f"alt_{lang}", ""), v.get(f"caption_{lang}", "")
+    a11y = 'aria-hidden="true" tabindex="-1"' if v["decorative"] else f'aria-label="{html.escape(alt, quote=True)}"'
+    light = f' data-light="{v["light"]}"' if v.get("light") else ""
+    pause, play = VID_TEXT[lang]
+    btn = f'<button class="vid-btn" type="button" data-vid-toggle aria-label="{pause}" data-play="{play}" data-pause="{pause}" hidden>{icon("pausebars", "i-pause")}{icon("playtri", "i-play")}</button>'
+    figcap = f"<figcaption>{html.escape(cap)}</figcaption>" if cap else ""
+    kind = " vid-bg" if v["decorative"] else ""
+    return (
+        f'<figure class="vid{kind}{" " + cls if cls else ""}" data-module="video" data-name="{name}"{light}>'
+        f'<video muted playsinline loop preload="none" poster="/media/video/{name}-poster.webp" width="{v["width"]}" height="{v["height"]}" {a11y}>{sources}</video>'
+        f"{btn}{figcap}</figure>"
+    )
+
+
+SLOT_SIZES = [640, 1280, 1920]
+FES_MARK = "FÈS · 34.03° N · 5.00° W"
+
+
+def photo_slot(lang, slot, cls=""):
+    found = [w for w in SLOT_SIZES if (OUT / "assets" / "img" / "owner" / f"{slot}-{w}.jpg").exists()]
+    if not found:
+        return f'<figure class="slot slot-stone{" " + cls if cls else ""}" aria-hidden="true"><span class="slot-mark">{FES_MARK}</span></figure>'
+    from PIL import Image
+
+    w, h = Image.open(OUT / "assets" / "img" / "owner" / f"{slot}-{found[-1]}.jpg").size
+    meta = next((s for s in MEDIA["needed_shots"] if s["slot"] == slot), {})
+    alt = html.escape(meta.get(f"alt_{lang}", ""), quote=True)
+    srcset = lambda ext: ", ".join(f"/assets/img/owner/{slot}-{x}.{ext} {x}w" for x in found)
+    sizes = "(min-width: 1200px) 1100px, 100vw"
+    return (
+        f'<figure class="slot grade{" " + cls if cls else ""}"><picture><source type="image/avif" srcset="{srcset("avif")}" sizes="{sizes}">'
+        f'<source type="image/webp" srcset="{srcset("webp")}" sizes="{sizes}"><img src="/assets/img/owner/{slot}-{found[-1]}.jpg" srcset="{srcset("jpg")}" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"></picture></figure>'
     )
 
 
@@ -1404,7 +1457,7 @@ def highlight_headings(body):
             return m.group(0)
         head, _, last = text.rpartition(" ")
         return f'{m.group(1)}{head} <span class="hl-mark">{last}</span></h2>'
-    return re.sub(r'(<div class="section-head[^"]*">.*?<h2 [^>]*>)([^<]*?)</h2>', one, body, flags=re.S)
+    return re.sub(r'(<div (?:data-n="\d+" )?class="section-head[^"]*"[^>]*>.*?<h2 [^>]*>)([^<]*?)</h2>', one, body, flags=re.S)
 
 
 def draw_icons(body):
@@ -1456,6 +1509,7 @@ def anatomy(body, pid):
         if '<span class="eyebrow">' in inner and (not navmode or 'data-nav=' in attrs):
             count[0] += 1
             inner = inner.replace('<span class="eyebrow">', f'<span class="eyebrow"><span class="sx-n" aria-hidden="true">{count[0]:02d}</span>', 1)
+            inner = inner.replace('<div class="section-head"', f'<div data-n="{count[0]:02d}" class="section-head"', 1)
         return f"<section{attrs}>{inner}</section>"
 
     out = re.sub(r"<section(\s[^>]*class=\"section[^>]*)>(.*?)</section>", one, body, flags=re.S)
@@ -1886,6 +1940,10 @@ HERO_KINDS = {"split", "stage", "backdrop", "editorial"}
 
 def decorate(body, pid, meta, lang):
     body = re.sub(r"\{\{v:([a-z0-9-]+)\}\}", lambda m: visuals.render(m.group(1), lang), body)
+    body = re.sub(r"\{\{video:([a-z0-9{}-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: video(lang, m.group(1).replace("{lang}", lang), m.group(2) or ""), body)
+    body = re.sub(r"\{\{slot:([a-z0-9-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: photo_slot(lang, m.group(1), m.group(2) or ""), body)
+    body = re.sub(r"\{\{video:([a-z0-9-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: video(lang, m.group(1).replace("{lang}", lang), m.group(2) or ""), body)
+    body = re.sub(r"\{\{slot:([a-z0-9-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: photo_slot(lang, m.group(1), m.group(2) or ""), body)
     if pid.startswith("compare/") and lang in ("en", "fr"):
         body = body.replace('<div class="vs">', '<div class="vs" data-module="verdict" data-ix="verdict" data-lang="' + lang + '">', 1)
     vis = meta.get("visual", "")

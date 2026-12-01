@@ -1,6 +1,6 @@
 const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 
-const BASE = `precision highp float;
+export const BASE = `precision highp float;
 uniform vec2 R;uniform float L;
 float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
@@ -10,7 +10,7 @@ v+=.14*fbm(p*8.+q)+.05*fbm(p*34.);v+=L*.03*sin((p.y*.9+q.x*.7)*24.);return v;}
 void main(){vec2 p=(gl_FragCoord.xy-.5*R)/R.y*1.7;float e=1.2/R.y;float c=H(p);
 vec2 g=vec2(H(p+vec2(e,0))-c,H(p+vec2(0,e))-c)/e*.026;gl_FragColor=vec4(clamp(g*.5+.5,0.,1.),c,1.);}`;
 
-const FS = `precision highp float;
+export const FS = `precision highp float;
 uniform vec2 R;uniform float T,L;uniform vec4 W[8];uniform vec2 P;uniform sampler2D S;
 void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=(gl_FragCoord.xy-.5*R)/R.y;vec4 b=texture2D(S,uv);
 vec2 g=(b.xy-.5)*2.;float hgt=b.z;float rim=0.;
