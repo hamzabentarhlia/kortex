@@ -194,13 +194,13 @@ def bars(f, lang):
         body += f'<text class="fx-s fx-n" style="--i:{i}" x="0" y="{y + 24}">{esc(tx(r["label"], lang))}</text>'
         body += f'<rect class="fx-n fx-track" style="--i:{i}" x="330" y="{y + 8}" width="600" height="22" rx="6"/>'
         body += f'<rect class="fx-n fx-bar{" fx-acc-fill" if i == acc else ""}" style="--i:{i};--w:{wv:.1f}px" x="330" y="{y + 8}" width="{wv:.1f}" height="22" rx="6"/>'
-        body += f'<text class="fx-k fx-n" style="--i:{i}" x="{min(990, 340 + wv)}" y="{y + 24}">{esc(r.get("show", r["value"]))}{esc(unit)}</text>'
+        body += f'<text class="fx-k fx-n" style="--i:{i}" x="{min(990, 340 + wv)}" y="{y + 24}">{esc(tx(r.get("show", r["value"]), lang))}{esc(unit)}</text>'
         y += 46
     wide = svg(f"0 0 1000 {y + 6}", body, tx(f["title"], lang), desc_of(f, lang), "fx-wide")
     nb, y = "", 6
     for i, r in enumerate(rows):
         wv = 340 * r["value"] / mx
-        nb += f'<text class="fx-s" x="0" y="{y + 16}">{esc(tx(r["label"], lang))}</text><rect class="fx-track" x="0" y="{y + 26}" width="340" height="18" rx="5"/><rect class="fx-bar{" fx-acc-fill" if i == acc else ""}" x="0" y="{y + 26}" width="{wv:.1f}" height="18" rx="5"/><text class="fx-k" x="{min(410, wv + 8):.0f}" y="{y + 40}">{esc(r.get("show", r["value"]))}{esc(unit)}</text>'
+        nb += f'<text class="fx-s" x="0" y="{y + 16}">{esc(tx(r["label"], lang))}</text><rect class="fx-track" x="0" y="{y + 26}" width="340" height="18" rx="5"/><rect class="fx-bar{" fx-acc-fill" if i == acc else ""}" x="0" y="{y + 26}" width="{wv:.1f}" height="18" rx="5"/><text class="fx-k" x="{min(410, wv + 8):.0f}" y="{y + 40}">{esc(tx(r.get("show", r["value"]), lang))}{esc(unit)}</text>'
         y += 60
     narrow = svg(f"0 0 420 {y}", nb, tx(f["title"], lang), desc_of(f, lang), "fx-narrow")
     return wide + narrow
@@ -293,7 +293,7 @@ def desc_of(f, lang):
         for i, it in enumerate(f.get(key, [])):
             bits = [tx(it.get(k), lang) for k in ("when", "label", "price", "sub", "change", "text", "note", "tools") if it.get(k) is not None]
             if key == "rows":
-                bits.append(str(it.get("show", it["value"])) + tx(f.get("unit", ""), lang))
+                bits.append(str(tx(it.get("show", it["value"]), lang)) + tx(f.get("unit", ""), lang))
             parts.append(f"{i + 1}. " + ", ".join(str(b) for b in bits if b))
     if f.get("middle"):
         for i, m in enumerate(f["middle"]):

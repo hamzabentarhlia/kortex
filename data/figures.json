@@ -859,5 +859,491 @@
    "en": "The bottom two layers are the same SEO foundation. The top three are where a B2B team's work changes.",
    "fr": "Les deux couches du bas sont le même socle SEO. Les trois du haut sont là où le travail d'une équipe B2B change."
   }
+ },
+ "citation-flow": {
+  "kind": "flow",
+  "title": {
+   "en": "How one buyer question becomes a cited answer",
+   "fr": "Comment une question d'acheteur devient une réponse citée"
+  },
+  "nodes": [
+   {
+    "label": {
+     "en": "The question",
+     "fr": "La question"
+    },
+    "sub": {
+     "en": "A full sentence, typed or spoken to an assistant.",
+     "fr": "Une phrase complète, tapée ou dite à un assistant."
+    }
+   },
+   {
+    "label": {
+     "en": "Fan-out",
+     "fr": "Éclatement"
+    },
+    "sub": {
+     "en": "The engine runs several related searches behind the scenes.",
+     "fr": "Le moteur lance plusieurs recherches liées en coulisses."
+    }
+   },
+   {
+    "label": {
+     "en": "Retrieval",
+     "fr": "Récupération"
+    },
+    "sub": {
+     "en": "It reads the pages those searches return.",
+     "fr": "Il lit les pages renvoyées par ces recherches."
+    }
+   },
+   {
+    "label": {
+     "en": "The answer",
+     "fr": "La réponse"
+    },
+    "sub": {
+     "en": "One synthesis with a handful of linked sources.",
+     "fr": "Une synthèse avec quelques sources en lien."
+    }
+   },
+   {
+    "label": {
+     "en": "The repeat",
+     "fr": "La reprise"
+    },
+    "sub": {
+     "en": "Your sentence, your number, your name, repeated.",
+     "fr": "Votre phrase, votre chiffre, votre nom, repris."
+    }
+   }
+  ],
+  "accent": 4,
+  "caption": {
+   "en": "Ranking competes for a click on a list. Citation competes for a sentence inside the answer.",
+   "fr": "Le classement se dispute un clic dans une liste. La citation se dispute une phrase dans la réponse."
+  }
+ },
+ "cited-anatomy": {
+  "kind": "anatomy",
+  "title": {
+   "en": "Anatomy of a page built to be cited",
+   "fr": "Anatomie d'une page faite pour être citée"
+  },
+  "blocks": [
+   {
+    "label": {
+     "en": "H1 phrased as the question",
+     "fr": "H1 formulé comme la question"
+    },
+    "note": {
+     "en": "Matches the words a buyer types into an assistant.",
+     "fr": "Reprend les mots qu'un acheteur tape dans un assistant."
+    }
+   },
+   {
+    "label": {
+     "en": "Answer in two sentences",
+     "fr": "Réponse en deux phrases"
+    },
+    "note": {
+     "en": "Quotable on its own, before any context.",
+     "fr": "Citable seule, avant tout contexte."
+    },
+    "h": 60
+   },
+   {
+    "label": {
+     "en": "One specific claim",
+     "fr": "Une affirmation précise"
+    },
+    "note": {
+     "en": "A number with its unit and where it comes from.",
+     "fr": "Un chiffre avec son unité et sa provenance."
+    }
+   },
+   {
+    "label": {
+     "en": "Comparison table",
+     "fr": "Tableau comparatif"
+    },
+    "note": {
+     "en": "Rows a buyer can scan, with the better option marked.",
+     "fr": "Des lignes à parcourir, avec la meilleure option signalée."
+    }
+   },
+   {
+    "label": {
+     "en": "FAQ, three to six questions",
+     "fr": "FAQ, trois à six questions"
+    },
+    "note": {
+     "en": "The follow-up questions, each answered directly.",
+     "fr": "Les questions suivantes, chacune avec une réponse directe."
+    }
+   },
+   {
+    "label": {
+     "en": "Author, date, sources",
+     "fr": "Auteur, date, sources"
+    },
+    "note": {
+     "en": "Who wrote it, when it changed, what it relies on.",
+     "fr": "Qui l'a écrit, quand il a changé, sur quoi il s'appuie."
+    }
+   }
+  ],
+  "accent": 1,
+  "caption": {
+   "en": "A structure, not a template. The parts matter because each one gives an engine something it can lift and check.",
+   "fr": "Une structure, pas un gabarit. Chaque partie compte parce qu'elle donne au moteur quelque chose à reprendre et à vérifier."
+  }
+ },
+ "voice-moat": {
+  "kind": "bars",
+  "tag": "illustrative",
+  "max": 10,
+  "unit": "",
+  "title": {
+   "en": "How easily a competitor can copy each kind of content",
+   "fr": "À quel point un concurrent peut copier chaque type de contenu"
+  },
+  "rows": [
+   {
+    "label": {
+     "en": "Generic how-to",
+     "fr": "Guide générique"
+    },
+    "value": 9,
+    "show": {
+     "en": "easy",
+     "fr": "facile"
+    }
+   },
+   {
+    "label": {
+     "en": "Keyword-led article",
+     "fr": "Article piloté par mots-clés"
+    },
+    "value": 8,
+    "show": {
+     "en": "easy",
+     "fr": "facile"
+    }
+   },
+   {
+    "label": {
+     "en": "Industry statistics roundup",
+     "fr": "Compilation de statistiques"
+    },
+    "value": 6,
+    "show": {
+     "en": "moderate",
+     "fr": "moyen"
+    }
+   },
+   {
+    "label": {
+     "en": "Your method, named",
+     "fr": "Votre méthode, nommée"
+    },
+    "value": 3,
+    "show": {
+     "en": "hard",
+     "fr": "difficile"
+    }
+   },
+   {
+    "label": {
+     "en": "Your opinions, in your words",
+     "fr": "Vos avis, avec vos mots"
+    },
+    "value": 2,
+    "show": {
+     "en": "hard",
+     "fr": "difficile"
+    }
+   },
+   {
+    "label": {
+     "en": "Your client stories and data",
+     "fr": "Vos histoires clients et vos données"
+    },
+    "value": 1,
+    "show": {
+     "en": "very hard",
+     "fr": "très difficile"
+    }
+   }
+  ],
+  "accent": 5,
+  "caption": {
+   "en": "Illustrative ranking, not a measurement. The further down the list, the more the content depends on things only you have.",
+   "fr": "Classement illustratif, pas une mesure. Plus on descend, plus le contenu dépend de ce que vous seul possédez."
+  }
+ },
+ "sales-call-flow": {
+  "kind": "flow",
+  "title": {
+   "en": "From a recorded sales call to a published page",
+   "fr": "D'un appel commercial enregistré à une page publiée"
+  },
+  "nodes": [
+   {
+    "label": {
+     "en": "Notice and consent",
+     "fr": "Information et accord"
+    },
+    "sub": {
+     "en": "Everyone on the call knows it is recorded and why.",
+     "fr": "Chaque participant sait que l'appel est enregistré, et pourquoi."
+    }
+   },
+   {
+    "label": {
+     "en": "Strip identities",
+     "fr": "Retirer les identités"
+    },
+    "sub": {
+     "en": "Names, companies, figures that identify a buyer go.",
+     "fr": "Noms, entreprises, chiffres identifiants : retirés."
+    }
+   },
+   {
+    "label": {
+     "en": "Extract questions",
+     "fr": "Extraire les questions"
+    },
+    "sub": {
+     "en": "Objections and questions, in the buyer's words.",
+     "fr": "Objections et questions, avec les mots de l'acheteur."
+    }
+   },
+   {
+    "label": {
+     "en": "Draft and approve",
+     "fr": "Rédiger, faire valider"
+    },
+    "sub": {
+     "en": "FAQ and comparison pages, signed off by the client.",
+     "fr": "Pages FAQ et comparatifs, validés par le client."
+    }
+   },
+   {
+    "label": {
+     "en": "Delete raw files",
+     "fr": "Supprimer les fichiers bruts"
+    },
+    "sub": {
+     "en": "Recordings and transcripts go once the work is done.",
+     "fr": "Enregistrements et transcriptions supprimés une fois le travail fini."
+    }
+   }
+  ],
+  "accent": 0,
+  "caption": {
+   "en": "The first box is not optional. Nothing from a call is used without it.",
+   "fr": "La première case n'est pas facultative. Rien d'un appel n'est utilisé sans elle."
+  }
+ },
+ "decay-cycle": {
+  "kind": "cycle",
+  "title": {
+   "en": "The refresh cadence we use",
+   "fr": "Le rythme de mise à jour que nous appliquons"
+  },
+  "center": {
+   "en": "A page stays the safest source to quote",
+   "fr": "Une page reste la source la plus sûre à citer"
+  },
+  "steps": [
+   {
+    "when": {
+     "en": "Monthly",
+     "fr": "Chaque mois"
+    },
+    "label": {
+     "en": "Citation check",
+     "fr": "Vérification des citations"
+    }
+   },
+   {
+    "when": {
+     "en": "Quarterly",
+     "fr": "Chaque trimestre"
+    },
+    "label": {
+     "en": "Review pages that lost citations",
+     "fr": "Revoir les pages qui ont perdu des citations"
+    }
+   },
+   {
+    "when": {
+     "en": "When a fact changes",
+     "fr": "Quand un fait change"
+    },
+    "label": {
+     "en": "Update the same day",
+     "fr": "Mettre à jour le jour même"
+    }
+   },
+   {
+    "when": {
+     "en": "Yearly",
+     "fr": "Chaque année"
+    },
+    "label": {
+     "en": "Full review of every page",
+     "fr": "Revue complète de chaque page"
+    }
+   }
+  ],
+  "accent": 2,
+  "caption": {
+   "en": "The date on a page moves only when the content does.",
+   "fr": "La date d'une page ne bouge que si le contenu change."
+  }
+ },
+ "decay-line": {
+  "kind": "line",
+  "tag": "example",
+  "ymax": 10,
+  "title": {
+   "en": "A page losing citations, then a refresh",
+   "fr": "Une page qui perd des citations, puis une mise à jour"
+  },
+  "x": [
+   "M1",
+   "M2",
+   "M3",
+   "M4",
+   "M5",
+   "M6",
+   "M7",
+   "M8"
+  ],
+  "series": [
+   {
+    "name": {
+     "en": "Questions citing the page",
+     "fr": "Questions qui citent la page"
+    },
+    "values": [
+     6,
+     6,
+     5,
+     4,
+     3,
+     3,
+     5,
+     6
+    ]
+   }
+  ],
+  "accent": 0,
+  "caption": {
+   "en": "Example data. The drop starts when a competitor publishes newer prices; the page recovers two runs after its figures are updated.",
+   "fr": "Données d'exemple. La baisse commence quand un concurrent publie des prix plus récents ; la page remonte deux passages après la mise à jour de ses chiffres."
+  }
+ },
+ "questions-map": {
+  "kind": "fanout",
+  "tag": "illustrative",
+  "title": {
+   "en": "Where the 40 questions come from, and where they go",
+   "fr": "D'où viennent les 40 questions, et où elles vont"
+  },
+  "cols": [
+   {
+    "en": "Sources",
+    "fr": "Sources"
+   },
+   {
+    "en": "Buying stage",
+    "fr": "Étape d'achat"
+   },
+   {
+    "en": "Page that answers",
+    "fr": "Page qui répond"
+   }
+  ],
+  "source": {
+   "en": "Calls, tickets, Search Console, forums",
+   "fr": "Appels, tickets, Search Console, forums"
+  },
+  "middle": [
+   {
+    "en": "Problem: 10",
+    "fr": "Problème : 10"
+   },
+   {
+    "en": "Approach: 10",
+    "fr": "Approche : 10"
+   },
+   {
+    "en": "Vendor: 10",
+    "fr": "Fournisseur : 10"
+   },
+   {
+    "en": "Decision: 10",
+    "fr": "Décision : 10"
+   }
+  ],
+  "ends": [
+   {
+    "en": "Guide",
+    "fr": "Guide"
+   },
+   {
+    "en": "Comparison",
+    "fr": "Comparatif"
+   },
+   {
+    "en": "FAQ",
+    "fr": "FAQ"
+   },
+   {
+    "en": "Pricing",
+    "fr": "Tarifs"
+   }
+  ],
+  "links": [
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    3
+   ]
+  ],
+  "accent": [
+   3,
+   3
+  ],
+  "caption": {
+   "en": "Illustrative split. Ten per stage keeps the late, money questions from being crowded out by the easy early ones.",
+   "fr": "Répartition illustrative. Dix par étape évite que les questions tardives, celles qui touchent au budget, soient noyées par les questions faciles du début."
+  }
  }
 }
