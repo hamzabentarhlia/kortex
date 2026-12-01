@@ -74,7 +74,14 @@ for (const scheme of ['light', 'dark']) {
   await page.reload({ waitUntil: 'domcontentloaded' });
   check(`theme (${scheme}): choice is set before first paint on reload`, await page.evaluate(() => !!document.documentElement.dataset.theme));
   const metas = await page.evaluate(() => [...document.querySelectorAll('meta[name=theme-color]')].length);
-  check(`theme (${scheme}): two theme-color metas`, metas === 2);
+  check(`theme (${scheme}): one theme-color meta`, metas === 1);
+  await ctx.close();
+}
+
+{
+  const { ctx, page } = await open('/', { colorScheme: 'light' });
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  check('theme: dark by default even when the OS prefers light', bg === 'rgb(11, 19, 39)', bg);
   await ctx.close();
 }
 
@@ -143,22 +150,21 @@ for (const theme of ['light', 'dark']) {
   const hdr = await page.evaluate(() => { const c = getComputedStyle(document.querySelector('.nav-pill')); return { bf: c.backdropFilter || c.webkitBackdropFilter, bg: c.backgroundColor }; });
   check('header: blurred backdrop at 90 percent surface', /blur/.test(hdr.bf) && /0\.9|90%/.test(hdr.bg + ' 0.9'), JSON.stringify(hdr));
   await ctx.close();
-  for (const w of [375, 1440, 1920, 2560]) {
+  for (const w of [375, 1440]) {
     const f = await open('/', { viewport: { width: w, height: 900 } });
     await f.page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await f.page.waitForTimeout(800);
-    const m = await f.page.evaluate(() => { const el = document.querySelector('.footer-mark'); const cs = getComputedStyle(el, '::before'); const probe = document.createElement('span'); probe.textContent = el.dataset.t; probe.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${cs.font};letter-spacing:${cs.letterSpacing};text-transform:${cs.textTransform}`; document.body.append(probe); const pr = probe.getBoundingClientRect(); probe.remove(); const box = el.getBoundingClientRect(); const left = box.left + (box.width - pr.width) / 2; const t = { left, right: left + pr.width }; return { l: t.left, r: t.right, vw: document.documentElement.clientWidth, sw: document.documentElement.scrollWidth, kids: el.children.length, label: el.getAttribute('aria-hidden') }; });
-    check(`footer wordmark ${w}px: whole word inside the viewport, one node, no scrollbar`, m.l >= 0 && m.r <= m.vw && m.sw <= m.vw && m.kids === 0 && m.label === 'true', JSON.stringify(m));
+    await f.page.waitForTimeout(400);
+    const m = await f.page.evaluate(() => ({ mark: !!document.querySelector('.footer-mark'), stack: !!document.querySelector('.footer-stack'), sw: document.documentElement.scrollWidth, vw: innerWidth }));
+    check(`footer ${w}px: no wordmark, stack line kept, no horizontal scroll`, !m.mark && m.stack && m.sw <= m.vw, JSON.stringify(m));
     await f.ctx.close();
   }
 }
 
 {
   const sm = readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
-  check('sitemap: no Arabic URLs while Arabic is off', !/kortexlab\.me\/ar\//.test(sm));
-  const { ctx, page } = await open('/ar/');
-  check('Arabic tree still answers but is noindex', /noindex/.test(await page.content()));
-  await ctx.close();
+  check('sitemap: no Arabic URLs', !/kortexlab\.me\/ar\//.test(sm));
+  const stub = readFileSync(new URL('../ar/about/index.html', import.meta.url), 'utf8');
+  check('old Arabic URL is a noindex redirect to the English page', /noindex/.test(stub) && /url=\/about\//.test(stub));
 }
 
 if (videos) {

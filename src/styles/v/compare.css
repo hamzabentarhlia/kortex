@@ -2,7 +2,6 @@
 .compare-m-hit::after{content:"";position:absolute;inset:-5px;border-radius:inherit;border:1.5px solid var(--ember);opacity:0;animation:compare-ring 2.6s ease-out 2.6s infinite}
 @keyframes compare-ring{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.22)}}
 .compare-m-tag{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;font:600 12px/1.3 var(--ff-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
-:root[lang=ar] .compare-m-tag{letter-spacing:0}
 .compare-p{display:grid;justify-items:center}
 .compare-p-src{position:relative;z-index:1}
 .compare-p-fan{width:100%;height:120px;margin:-6px 0 4px}
@@ -79,7 +78,6 @@
 .vx .compare-m-dupe{display:grid;gap:7px;padding:12px 14px;border:1px dashed var(--line-strong);border-radius:12px}
 .compare-m-dupe span{font:600 12px var(--ff-mono);color:var(--text-3);text-align:start}
 .compare-m-dupe+.compare-m-dupe{margin-top:-4px}
-:root[lang=ar] .compare-m-arrow,:root[lang=ar] .compare-m-tag{font-family:var(--ff-body)}
 .compare-m-vs{align-self:center;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line-strong);border-radius:50%;background:var(--bg-raised);font:800 12px var(--ff-display);color:var(--text-3);text-transform:uppercase}
 .compare-m-src{display:grid;gap:10px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--bg-sunk)}
 .compare-m-src-h{display:flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;color:var(--text-2)}

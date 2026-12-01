@@ -15,12 +15,12 @@ import visuals
 SRC = Path(__file__).resolve().parent
 OUT = SRC.parent
 DOMAIN = "https://www.kortexlab.me"
-LANGS = ["en", "fr", "ar"]
-PREFIX = {"en": "", "fr": "/fr", "ar": "/ar"}
-LOCALE = {"en": "en_US", "fr": "fr_FR", "ar": "ar_AR"}
-LANG_NAME = {"en": "English", "fr": "Français", "ar": "العربية"}
-LANG_SHORT = {"en": "EN", "fr": "FR", "ar": "AR"}
-LANG_ENGLISH = {"en": "English", "fr": "French", "ar": "Arabic"}
+LANGS = ["en", "fr"]
+PREFIX = {"en": "", "fr": "/fr"}
+LOCALE = {"en": "en_US", "fr": "fr_FR"}
+LANG_NAME = {"en": "English", "fr": "Français"}
+LANG_SHORT = {"en": "EN", "fr": "FR"}
+LANG_ENGLISH = {"en": "English", "fr": "French"}
 EMAIL = "contact@kortexlab.me"
 LINKEDIN = "https://www.linkedin.com/in/hamza-bentarhlia/"
 GA_ID = "G-4440VPDMPW"
@@ -215,69 +215,6 @@ UI = {
         "nl_close": "Fermer",
         "nl_slide_title": "Recevoir la prochaine analyse",
     },
-    "ar": {
-        "skip": "الانتقال إلى المحتوى الرئيسي",
-        "nav_label": "القائمة الرئيسية",
-        "how": "طريقة العمل",
-        "solutions": "الحلول",
-        "by_audience": "حسب الفئة",
-        "by_source": "حسب المصدر",
-        "pricing": "الأسعار",
-        "resources": "الموارد",
-        "blog": "المدونة",
-        "glossary": "المصطلحات",
-        "compare": "مقارنات",
-        "about": "من نحن",
-        "login": "تسجيل الدخول",
-        "book": "احجز مكالمة استراتيجية",
-        "book_bar": "مكالمة من 30 دقيقة",
-        "see_pricing": "اطلع على الأسعار",
-        "menu": "فتح القائمة",
-        "close": "إغلاق القائمة",
-        "theme": "التبديل بين الوضع الفاتح والداكن",
-        "language": "اللغة",
-        "b2b": ("شركات B2B", "البرمجيات، الاستشارات، الخدمات، الصناعة"),
-        "creators": ("صناع المحتوى والخبراء", "يوتيوب، بودكاست، تدريب، تعليم"),
-        "ecommerce": ("علامات التجارة الإلكترونية", "منتجات، فئات، أدلة شراء"),
-        "from-blog": ("انطلاقا من مقال", "أفضل مقالاتك، بصيغة جديدة"),
-        "from-youtube": ("انطلاقا من فيديو يوتيوب", "محاضرات، شروحات، مقابلات"),
-        "from-podcast": ("انطلاقا من بودكاست", "حلقات ومقابلات مع ضيوف"),
-        "from-webinar": ("انطلاقا من ندوة رقمية", "جلسات مباشرة وعروض مسجلة"),
-        "footer_blurb": "استوديو GEO وSEO وصناعة المحتوى. مصدر واحد يتحول إلى شهر كامل من المحتوى تستطيع محركات الإجابة بالذكاء الاصطناعي الاستشهاد به ومحركات البحث ترتيبه.",
-        "footer_place": "مقرنا في فاس، المغرب. نعمل مع عملاء حول العالم.",
-        "stack_line": "صُنع في فاس. يعمل على n8n وWhisper وGemini وOdoo.",
-        "col_product": "الخدمة",
-        "col_solutions": "الحلول",
-        "col_resources": "الموارد",
-        "col_company": "الشركة",
-        "contact": "تواصل معنا",
-        "security": "الأمان والبيانات",
-        "privacy": "الخصوصية",
-        "terms": "الشروط",
-        "cookies": "ملفات تعريف الارتباط",
-        "rights": "KORTEX. جميع الحقوق محفوظة.",
-        "consent_label": "اختيار ملفات تعريف الارتباط", "consent_text": "نستخدم ملفات تعريف الارتباط من Google Analytics لإحصاء الزيارات، وذلك فقط إن وافقت. ويعمل الموقع بالطريقة نفسها في الحالتين.", "consent_more": "تفاصيل ملفات تعريف الارتباط", "consent_yes": "قبول", "consent_no": "رفض", "consent_settings": "إعدادات ملفات تعريف الارتباط",
-        "cta_kicker": "الخطوة التالية",
-        "cta_title": "اجعل خبرتك هي الإجابة",
-        "cta_text": "أخبرنا أين توجد خبرتك اليوم. سنريك أين تذكر محركات الذكاء الاصطناعي مجالك حاليا، وما الذي يلزم لكي تذكرك أنت.",
-        "cta_terms": "بدون رسوم إعداد. بدون التزام.",
-        "home_crumb": "الرئيسية",
-        "photo_alt": "حمزة بنتغليا، مؤسس KORTEX",
-        "book_note": "30 دقيقة دون عرض تقديمي، وتخرج بثلاثة إصلاحات سواء عملنا معا أم لا.",
-        "post_kicker": "الخطوة التالية",
-        "post_audit_title": "هل تريد تجربة هذا على موقعك؟",
-        "post_audit_text": "يختبر تدقيق الاستشهادات علامتك على 40 سؤالا من أسئلة المشترين في أربعة محركات ويخبرك بما تصلحه أولا.",
-        "post_call_title": "هل تريد تطبيق هذا على خبرتك؟",
-        "post_call_text": "احجز مكالمة من 30 دقيقة. نرى أين تذكر محركات الذكاء الاصطناعي مجالك اليوم، وما الذي يلزم لتذكرك.",
-        "nl_title": "تحليل واحد لـ GEO، مرتين في الشهر",
-        "nl_text": "تحليل لصفحة حقيقية يُستشهد بها في إجابات الذكاء الاصطناعي، وما تغيّر في البحث بالذكاء الاصطناعي. مرتين في الشهر، دون حشو.",
-        "nl_label": "البريد المهني",
-        "nl_btn": "اشترك",
-        "nl_ok": "تم تسجيلك. تحقق من بريدك لتأكيد الاشتراك.",
-        "nl_err": "لم يُرسل الطلب. تحقق من اتصالك وحاول مرة أخرى.",
-        "nl_close": "إغلاق",
-        "nl_slide_title": "احصل على التحليل القادم",
-    },
 }
 
 ICONS = {
@@ -357,7 +294,7 @@ def available(pid):
     return [l for l in LANGS if exists(l, pid)]
 
 
-ACTIVE_LANGS = [l for l in LANGS if l != "ar" or SITE.get("arabic")]
+ACTIVE_LANGS = list(LANGS)
 
 
 def alternates(pid):
@@ -562,7 +499,6 @@ def footer(lang, pid="home"):
 <div class="footer-bottom"><span>&copy; 2026 {t["rights"]}</span>{footer_lang(lang, pid, t)}<nav aria-label="Legal">{legal}<button type="button" class="link-btn" data-consent-open>{t["consent_settings"]}</button></nav></div>
 </div>
 <p class="footer-stack">{t["stack_line"]}</p>
-<div class="footer-mark reveal" aria-hidden="true" data-t="KORTEX"></div>
 </footer>'''
 
 
@@ -1573,12 +1509,10 @@ def resolve(body, lang):
 LIST_TEXT = {
     "en": {"read": "Read", "min": "min read", "by": "By", "updated": "Updated", "in_short": "In short", "author": "Hamza Bentarhlia", "related": "Keep reading"},
     "fr": {"read": "Lire", "min": "min de lecture", "by": "Par", "updated": "Mis à jour le", "in_short": "En bref", "author": "Hamza Bentarhlia", "related": "À lire ensuite"},
-    "ar": {"read": "اقرأ", "min": "دقائق قراءة", "by": "بقلم", "updated": "آخر تحديث", "in_short": "باختصار", "author": "حمزة بنتغليا", "related": "اقرأ أيضا"},
 }
 MONTHS = {
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
-    "ar": ["يناير", "فبراير", "مارس", "أبريل", "ماي", "يونيو", "يوليوز", "غشت", "شتنبر", "أكتوبر", "نونبر", "دجنبر"],
 }
 
 
@@ -1835,9 +1769,8 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
     hreflang = "".join(f'<link rel="alternate" hreflang="{l}" href="{abs_url(l, pid)}">' for l in alts)
     if "en" in alts:
         hreflang += f'<link rel="alternate" hreflang="x-default" href="{abs_url("en", pid)}">'
-    hidden_ar = lang == "ar" and "ar" not in ACTIVE_LANGS
-    robots = ('<meta name="robots" content="noindex, nofollow">' if pid == "login" else '<meta name="robots" content="noindex, follow">') if (meta.get("noindex") or hidden_ar) else ""
-    fonts = ["alexandria-arabic"] if lang == "ar" else ["archivo-display", "inter"]
+    robots = ('<meta name="robots" content="noindex, nofollow">' if pid == "login" else '<meta name="robots" content="noindex, follow">') if meta.get("noindex") else ""
+    fonts = ["archivo-display", "inter"]
     preload = "".join(f'<link rel="preload" href="/assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in fonts)
     og_alt = "".join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in alts if l != lang)
     title = html.escape(meta["title"], quote=True)
@@ -1849,8 +1782,7 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
 <meta name="description" content="{desc}">
 {robots}{"" if pid == "404" else f'<link rel="canonical" href="{abs_url(lang, pid)}">'}
 {feed_link(lang, pid)}{hreflang}
-<meta name="theme-color" content="#0B1327" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#F4EDE3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1327">
 <meta property="og:type" content="{meta.get("og_type", "website")}">
 <meta property="og:site_name" content="KORTEX">
 <meta property="og:title" content="{title}">
@@ -2037,9 +1969,6 @@ def ar_latin(body):
 def render(lang, pid, critical, css_v, js_v):
     meta, body = parse_page(source_path(lang, pid))
     body = decorate(body, pid, meta, lang)
-    if lang == "ar":
-        body = mirror_diagrams(body)
-        meta = {k: ar_latin_plain(v) for k, v in meta.items()}
     if lang == "fr":
         body = re.sub(r">([^<]+)<", lambda m: ">" + fr_typo(m.group(1)) + "<", body)
         meta = {k: fr_typo(v) for k, v in meta.items()}
@@ -2055,7 +1984,7 @@ def render(lang, pid, critical, css_v, js_v):
     body = draw_icons(body)
     body = body.replace('<div class="sd-row">', '<div class="sd-row" data-module="rowdrag" tabindex="0" role="region" aria-label="Sample assets, scroll sideways">')
     body = hiw_logs(body, lang, pid)
-    direction = ' dir="rtl"' if lang == "ar" else ""
+    direction = ""
     band = "" if meta.get("band") == "no" else cta_band(lang, invert=not has_invert)
     page = f'''<!doctype html>
 <html lang="{lang}"{direction}>
@@ -2080,10 +2009,6 @@ def render(lang, pid, critical, css_v, js_v):
 </html>
 '''
     page = tag_ctas(page, pid)
-    if lang == "ar":
-        start = page.find("<body>")
-        head_part = re.sub(r'(<script type="application/ld\+json">)(.*?)(</script>)', lambda m: m.group(1) + ar_latin_plain(m.group(2)) + m.group(3), page[:start], flags=re.S)
-        page = head_part + ar_latin(page[start:])
     return re.sub(r"\n{2,}", "\n", page)
 
 
@@ -2102,7 +2027,7 @@ def feed_link(lang, pid):
 
 
 def t_blog_label(lang):
-    return {"en": "Blog", "fr": "Blog", "ar": "المدونة"}[lang]
+    return "Blog"
 
 
 def rfc822(iso):
@@ -2164,6 +2089,9 @@ BLOG_SLUGS = {
 }
 
 
+LEGACY_AR = json.loads((DATA_DIR / "legacy-ar.json").read_text(encoding="utf-8"))
+
+
 def redirects():
     table = {
         "tarifs.html": ("fr", "pricing"),
@@ -2175,12 +2103,15 @@ def redirects():
         "en/login.html": ("en", "login"),
         "free-geo-audit/index.html": ("en", "contact"),
         "fr/free-geo-audit/index.html": ("fr", "contact"),
-        "ar/free-geo-audit/index.html": ("ar", "contact"),
         "contact_v2.html": ("fr", "contact"),
         "legal/index.html": ("en", "privacy"),
         "fr/legal/index.html": ("fr", "privacy"),
-        "ar/legal/index.html": ("ar", "privacy"),
     }
+    for pid in LEGACY_AR:
+        out = ("ar/" + url("en", pid).strip("/") + "/index.html").replace("ar//", "ar/")
+        table[out] = ("en", pid)
+    table["ar/free-geo-audit/index.html"] = ("en", "contact")
+    table["ar/legal/index.html"] = ("en", "privacy")
     for en_slug, fr_slug in BLOG_SLUGS.items():
         table[f"blog-{fr_slug}.html"] = ("fr", f"blog/{en_slug}")
         table[f"blog-{en_slug}.html"] = ("en", f"blog/{en_slug}")
@@ -2226,7 +2157,7 @@ def llms_txt():
         if items:
             lines += ["", f"## {label}"]
             lines += [f"- [{strip_tags(m.get('h1', m['title']))}]({abs_url('en', p)}): {m['description']}" for p, m, _ in items]
-    lines += ["", "## Other languages", f"- French: {DOMAIN}/fr/"] + ([f"- Arabic: {DOMAIN}/ar/"] if SITE.get("arabic") else []) + [""]
+    lines += ["", "## Other languages", f"- French: {DOMAIN}/fr/"] + [""]
     return "\n".join(lines)
 
 

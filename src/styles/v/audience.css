@@ -22,7 +22,6 @@
 .au-rt-pin svg{width:20px;height:20px}
 .au-end .au-rt-pin{border-color:transparent;background:var(--ember);color:var(--on-ember)}
 .au-rt-kind{font:500 11.5px/1.3 var(--ff-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);text-align:center}
-:root[lang=ar] .au-rt-kind,:root[lang=ar] .au-ec-mark,:root[lang=ar] .au-ec-meta small{letter-spacing:0;text-transform:none;font-family:var(--ff-body);font-size:13px}
 .vx-answer.au-rt-card{width:100%;flex:1;gap:10px;padding:14px;text-align:start}
 .au-rt-card .vx-ans-q{padding:9px 11px;font-size:13.5px}
 .au-rt-card .vx-cite,.au-rt-card .vx-src{padding:4px 9px;font-size:11.5px}

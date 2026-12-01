@@ -1,12 +1,8 @@
 @font-face{font-family:"Archivo Wide";src:url(/assets/fonts/archivo-display.woff2) format("woff2");font-weight:600 850;font-display:swap}
 @font-face{font-family:"Inter";src:url(/assets/fonts/inter.woff2) format("woff2");font-weight:400 650;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(/assets/fonts/mono.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Alexandria";src:url(/assets/fonts/alexandria-arabic.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
 @font-face{font-family:"Archivo Fallback";src:local("Arial Black"),local("Arial");size-adjust:104%;ascent-override:88%;descent-override:22%}
 @font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
-
-:root[lang=ar]{--ff-display:"Alexandria","Inter","Inter Fallback",system-ui,sans-serif;--ff-body:"Alexandria","Inter","Inter Fallback",system-ui,sans-serif}:root[lang=ar] .tier-badge{font-family:var(--ff-body);letter-spacing:0}
-:root[lang=ar] body{line-height:1.8}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:110px}
@@ -57,7 +53,6 @@ p{margin:0}
 .theme-icon-light{opacity:0;transform:rotate(-90deg) scale(.5)}
 :root[data-theme=light] .theme-icon-light{opacity:1;transform:none}
 :root[data-theme=light] .theme-icon-dark{opacity:0;transform:rotate(90deg) scale(.5)}
-@media (prefers-color-scheme:light){:root:not([data-theme]) .theme-icon-light{opacity:1;transform:none}:root:not([data-theme]) .theme-icon-dark{opacity:0;transform:rotate(90deg) scale(.5)}}
 @media (prefers-reduced-motion:reduce){[data-theme-toggle] svg{transition:none}}
 .lang-switch{position:relative}
 .lang-switch .nav-link{padding:0 10px;font-family:var(--ff-mono);font-size:12.5px;letter-spacing:.06em}
@@ -93,10 +88,8 @@ p{margin:0}
 
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 12px/1.4 var(--ff-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ember);box-shadow:0 0 12px 2px var(--glow-1)}
-:root[lang=ar] .eyebrow{letter-spacing:0;font-family:var(--ff-body);font-size:13.5px}
 .display{font-family:var(--ff-display);font-weight:800;letter-spacing:-.01em;text-transform:uppercase;line-height:.98;overflow-wrap:break-word;hyphens:auto}
-:root[lang=ar] .display{text-transform:none;letter-spacing:0;line-height:1.25}
-.chip-word{display:inline-block;padding:.02em .28em .06em;border:1px solid var(--chip-line);border-radius:.22em;background:var(--chip-bg);color:var(--accent-text);box-shadow:0 0 40px -6px var(--glow-1),0 0 0 1px rgb(244 237 227/.04) inset}
+.chip-word{display:inline-block;padding:.02em .28em .06em;border:1px solid var(--chip-line);border-radius:.22em;background:var(--chip-bg);color:var(--accent-text);box-shadow:0 0 40px -6px var(--glow-1),0 0 0 1px rgb(238 242 250/.04) inset}
 
 .hero{position:relative;padding:150px 0 48px}
 @media (min-width:900px){.hero{padding:180px 0 72px}}
@@ -134,7 +127,6 @@ p{margin:0}
 .article-cover .m-art{height:100%}
 :root[dir=rtl] .card-cover .m-art,:root[dir=rtl] .article-cover .m-art{transform:scaleX(-1)}
 .display-sentence{text-transform:none;letter-spacing:-.025em;line-height:1.04}
-:root[lang=ar] .display-sentence{letter-spacing:0;line-height:1.3}
 .hero-grid{display:grid;gap:40px;align-items:center}
 @media (min-width:1040px){.hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px}.hero-editorial .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
 .hero-visual{position:relative;min-width:0}
@@ -172,9 +164,7 @@ p{margin:0}
 .section-head h2{font-family:var(--ff-display);font-weight:800;font-size:clamp(28px,3.8vw,46px);letter-spacing:-.01em;margin:16px 0 18px}
 .section-head p{color:var(--text-2);font-size:clamp(16.5px,1.4vw,18.5px);max-width:64ch}
 .section-head.center p{margin-inline:auto}
-:root[lang=ar] .section-head h2{line-height:1.35}
 .kicker{font:500 11.5px/1.4 var(--ff-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
-:root[lang=ar] .kicker{letter-spacing:0;font-family:var(--ff-body)}
 .card{padding:28px}
 .card h3{font-family:var(--ff-display);font-size:19px;font-weight:700;letter-spacing:0;margin-bottom:10px;line-height:1.25}
 .card p{color:var(--text-2);font-size:15.5px}

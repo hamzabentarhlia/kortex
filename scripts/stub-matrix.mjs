@@ -6,7 +6,7 @@ const origin = 'https://www.kortexlab.me';
 
 const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(origin, ''));
-const extra = ['/login/', '/fr/login/', '/ar/login/'];
+const extra = ['/login/', '/fr/login/'];
 const routes = [...new Set([...urls, ...extra])];
 
 const isFile = (p) => existsSync(p) && statSync(p).isFile();

@@ -85,13 +85,11 @@ a.glass:hover{border-color:var(--line-strong);transform:translateY(-2px)}
 .deeper summary svg{width:15px;height:15px;transition:transform .2s}
 .deeper[open] summary svg{transform:rotate(45deg)}
 .deeper .prose{padding-bottom:6px}
-:root[lang=ar] .deeper summary{letter-spacing:0;font-family:var(--ff-body);font-size:14px}
 
 .cta-band{position:relative;margin:40px 0 0;padding:clamp(40px,7vw,96px) 0;overflow:hidden;text-align:center;border-top:1px solid var(--line)}
 .cta-band::before{content:"";position:absolute;inset:-40% -20% auto;height:150%;background:radial-gradient(closest-side at 50% 70%,var(--glow-1),transparent);pointer-events:none}
 .cta-band>*{position:relative}
 .cta-band h2{font-family:var(--ff-display);font-weight:800;font-size:clamp(30px,4.6vw,58px);text-transform:uppercase;line-height:1;max-width:18ch;margin:16px auto 20px}
-:root[lang=ar] .cta-band h2{text-transform:none;line-height:1.3}
 .cta-band p{color:var(--text-2);max-width:54ch;margin-inline:auto}
 .cta-band .hero-actions{justify-content:center}
 
@@ -107,7 +105,6 @@ a.glass:hover{border-color:var(--line-strong);transform:translateY(-2px)}
 .footer-bottom nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 .footer-bottom a{color:var(--text-3);text-decoration:none}
 .footer-bottom a:hover{color:var(--text)}
-:root[lang=ar] .footer-col h2{letter-spacing:0;font-family:var(--ff-body);font-size:13px}
 
 .form{display:grid;gap:18px}
 .form-row{display:grid;gap:18px}
@@ -195,8 +192,7 @@ a.glass:hover{border-color:var(--line-strong);transform:translateY(-2px)}
 .value-strip span{display:block;margin-top:6px;font-size:14px;color:var(--text-2)}
 .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .pill-row span{padding:6px 12px;border:1px solid var(--line);border-radius:var(--radius-pill);font-size:13.5px;color:var(--text-2);background:var(--surface)}
-.login-card{max-width:460px;margin-inline:auto;padding:clamp(24px,5vw,40px)}:root[lang=ar] .mini-table th,:root[lang=ar] .prose th,:root[lang=ar] .tbl .row-group th,:root[lang=ar] .before-after .ba-label{font-family:var(--ff-body);letter-spacing:0;text-transform:none}
-:root[lang=ar] .tier-name,:root[lang=ar] .tbl thead th{letter-spacing:.02em}
+.login-card{max-width:460px;margin-inline:auto;padding:clamp(24px,5vw,40px)}
 .prose,.in-short,.faq-a{overflow-wrap:anywhere}
 .prose code{word-break:break-all}
 .prose pre{max-width:100%;overflow-x:auto;padding:18px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-sunk);font-size:13.5px;line-height:1.55}
@@ -222,7 +218,6 @@ a.glass:hover{border-color:var(--line-strong);transform:translateY(-2px)}
 .tilt:hover{border-color:var(--line-strong)}
 .cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgb(255 107 91/.10),transparent);pointer-events:none;z-index:1;will-change:transform}
 :root[data-theme=light] .cursor-glow{display:none}
-@media (prefers-color-scheme:light){:root:not([data-theme]) .cursor-glow{display:none}}
 .ambient::before{animation:drift1 22s ease-in-out infinite alternate}
 .ambient::after{animation:drift2 26s ease-in-out infinite alternate}
 @keyframes drift1{to{transform:translate(-60px,40px) scale(1.08)}}
