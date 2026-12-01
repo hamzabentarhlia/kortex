@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = new URL('..', import.meta.url).pathname;
+const mono = readFileSync(join(root, 'assets/brand/monogram.svg'), 'utf8').replace('<path ', '<path fill="#FF5A1F" ');
 const data = JSON.parse(readFileSync(join(root, 'data/checklist.json'), 'utf8'));
 
 const copy = {
@@ -69,36 +70,37 @@ const build = (lang) => {
     return `<tr><td>${esc(g[lang])}</td><td class="line">&nbsp;</td><td>${c.of} ${count}</td></tr>`;
   }).join('');
   return `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>
-@font-face{font-family:"Archivo Wide";src:url(file://${root}assets/fonts/archivo-display.woff2) format("woff2");font-weight:600 850}
+@font-face{font-family:"Instrument Serif";src:url(file://${root}assets/fonts/instrument-serif.woff2) format("woff2")}
+@font-face{font-family:"Mono";src:url(file://${root}assets/fonts/mono.woff2) format("woff2")}
 @font-face{font-family:"Inter";src:url(file://${root}assets/fonts/inter.woff2) format("woff2");font-weight:400 650}
 @page{size:A4;margin:16mm 14mm}
 *{box-sizing:border-box}
-body{margin:0;font:10pt/1.45 "Inter",sans-serif;color:#14213D}
+body{margin:0;font:10pt/1.45 "Inter",sans-serif;color:#0E0F11;background:#F6F1E8}
 .cover{min-height:255mm;display:flex;flex-direction:column;justify-content:space-between;page-break-after:always}
-.brand{font:800 14pt "Archivo Wide",sans-serif;letter-spacing:.08em}
-.brand b{display:inline-block;width:9mm;height:9mm;border-radius:2.5mm;background:#FF6B5B;vertical-align:middle;margin-inline-end:3mm}
-h1{font:800 34pt/1.05 "Archivo Wide",sans-serif;margin:0 0 6mm}
-.sub{font-size:15pt;color:#4A5570;margin:0 0 10mm}
+.brand{display:flex;align-items:center;gap:3mm;font:400 15pt "Instrument Serif",serif;letter-spacing:.08em}
+.brand svg{width:9mm;height:9mm}
+h1{font:400 40pt/1 "Instrument Serif",serif;letter-spacing:-.01em;margin:0 0 6mm}
+.sub{font-size:15pt;color:#57534E;margin:0 0 10mm}
 .intro{max-width:140mm;font-size:11pt}
-.bar{height:3mm;width:40mm;background:#FF6B5B;border-radius:2mm;margin:8mm 0}
-h2{font:800 15pt "Archivo Wide",sans-serif;margin:0 0 4mm;color:#14213D;break-after:avoid}
+.bar{height:3mm;width:40mm;background:#FF5A1F;border-radius:0;margin:8mm 0}
+h2{font:400 19pt "Instrument Serif",serif;margin:0 0 4mm;color:#0E0F11;break-after:avoid}
 section{margin-bottom:9mm}
 table{width:100%;border-collapse:collapse;font-size:8.6pt}
-th{text-align:start;font-weight:600;font-size:7.6pt;letter-spacing:.06em;text-transform:uppercase;color:#4A5570;border-bottom:1.4pt solid #14213D;padding:2mm 2mm}
-td{vertical-align:top;border-bottom:.6pt solid #cfc7b9;padding:2.4mm 2mm}
+th{text-align:start;font-weight:600;font-size:7.6pt;letter-spacing:.06em;text-transform:uppercase;color:#57534E;border-bottom:1.4pt solid #0E0F11;padding:2mm 2mm}
+td{vertical-align:top;border-bottom:.6pt solid #D8CFBF;padding:2.4mm 2mm}
 tr{break-inside:avoid}
-td.n{width:7mm;font-weight:700;color:#B3331F}
+td.n{width:7mm;font-weight:700;color:#B8360A}
 td.t{width:44mm;font-weight:600}
 td.s{width:22mm}
-td.s span{display:block;font-size:7.6pt;color:#4A5570}
-td.s span::before{content:"";display:inline-block;width:2.6mm;height:2.6mm;border:.8pt solid #14213D;margin-inline-end:1.6mm;vertical-align:-.3mm}
+td.s span{display:block;font-size:7.6pt;color:#57534E}
+td.s span::before{content:"";display:inline-block;width:2.6mm;height:2.6mm;border:.8pt solid #0E0F11;margin-inline-end:1.6mm;vertical-align:-.3mm}
 .sheet table td{font-size:10pt;padding:3.2mm 2mm}
-.line{width:40mm;border-bottom:.8pt solid #14213D}
-.cta{border:1.4pt solid #FF6B5B;border-radius:3mm;padding:7mm;margin-top:8mm}
+.line{width:40mm;border-bottom:.8pt solid #0E0F11}
+.cta{border:1.4pt solid #FF5A1F;border-radius:3mm;padding:7mm;margin-top:8mm}
 .cta h2{margin-bottom:2mm}
-.foot{margin-top:6mm;font-size:8pt;color:#4A5570}
+.foot{margin-top:6mm;font-size:8pt;color:#57534E}
 </style><body>
-<div class="cover"><div class="brand"><b></b>${c.kicker}</div><div><h1>${esc(c.title)}</h1><p class="sub">${esc(c.sub)}</p><div class="bar"></div><p class="intro">${esc(c.intro)}</p></div><div class="foot">${esc(c.footer)}</div></div>
+<div class="cover"><div class="brand">${mono}ECHOLITH</div><div><h1>${esc(c.title)}</h1><p class="sub">${esc(c.sub)}</p><div class="bar"></div><p class="intro">${esc(c.intro)}</p></div><div class="foot">${esc(c.footer)}</div></div>
 ${groups}
 <section class="sheet"><h2>${c.sheet}</h2><table><thead><tr><th>${c.group}</th><th>${c.total}</th><th></th></tr></thead><tbody>${sheet}</tbody></table>
 <div class="cta"><h2>${esc(c.ctaTitle)}</h2><p>${esc(c.ctaText)}</p><p><strong>${c.ctaLink}</strong></p></div></section>
