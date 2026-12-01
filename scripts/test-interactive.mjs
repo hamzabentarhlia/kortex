@@ -79,8 +79,10 @@ async function open(path, opts = {}) {
   await page.locator('[data-demo-run]').click();
   await page.waitForTimeout(150);
   check('demo reduced motion: final state at once', (await demo.getAttribute('data-state')) === 'done' && (await page.locator('.demo-cards li.is-dealt').count()) === 8);
-  const frozen = await page.evaluate(() => new Promise((r) => { const c = document.querySelector('canvas.kx-field'); const a = c.toDataURL(); setTimeout(() => r(a === c.toDataURL()), 700); }));
-  check('canvas reduced motion: frozen', frozen);
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForTimeout(1200);
+  const still = await page.evaluate(() => ({ gl: !!document.querySelector('.stone-gl'), bg: getComputedStyle(document.querySelector('.stone-still')).backgroundImage }));
+  check('stone reduced motion: no WebGL, the pre-rendered still shows', !still.gl && /stone-(dark|light)/.test(still.bg), JSON.stringify(still));
   check('hero reduced motion: headline words do not animate', (await page.evaluate(() => document.querySelector('.hero h1').getAnimations({ subtree: true }).length)) === 0);
   check('reduced motion: no console errors', errors.length === 0, errors.join(' | '));
   await ctx.close();

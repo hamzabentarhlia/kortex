@@ -1,0 +1,29 @@
+.hero-stone{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:clamp(120px,18vh,200px) 0 clamp(56px,9vh,112px);overflow:hidden}
+.stone-still,.stone-gl{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+.stone-still{background:#0E0F11 url(/assets/img/stone/stone-dark-1600.jpg) 62% 50%/cover no-repeat;background-image:image-set(url(/assets/img/stone/stone-dark-1600.avif) type("image/avif"),url(/assets/img/stone/stone-dark-1600.webp) type("image/webp"),url(/assets/img/stone/stone-dark-1600.jpg) type("image/jpeg"))}
+:root[data-theme=light] .stone-still{background-color:#EDE6DA;background-image:url(/assets/img/stone/stone-light-1600.jpg);background-image:image-set(url(/assets/img/stone/stone-light-1600.avif) type("image/avif"),url(/assets/img/stone/stone-light-1600.webp) type("image/webp"),url(/assets/img/stone/stone-light-1600.jpg) type("image/jpeg"))}
+@media (prefers-color-scheme:light){:root:not([data-theme]) .stone-still{background-color:#EDE6DA;background-image:url(/assets/img/stone/stone-light-1600.jpg);background-image:image-set(url(/assets/img/stone/stone-light-1600.avif) type("image/avif"),url(/assets/img/stone/stone-light-1600.webp) type("image/webp"),url(/assets/img/stone/stone-light-1600.jpg) type("image/jpeg"))}}
+@media (max-width:900px){
+.stone-still{background-image:url(/assets/img/stone/stone-dark-960.jpg);background-image:image-set(url(/assets/img/stone/stone-dark-960.avif) type("image/avif"),url(/assets/img/stone/stone-dark-960.webp) type("image/webp"),url(/assets/img/stone/stone-dark-960.jpg) type("image/jpeg"))}
+:root[data-theme=light] .stone-still{background-image:url(/assets/img/stone/stone-light-960.jpg);background-image:image-set(url(/assets/img/stone/stone-light-960.avif) type("image/avif"),url(/assets/img/stone/stone-light-960.webp) type("image/webp"),url(/assets/img/stone/stone-light-960.jpg) type("image/jpeg"))}
+}
+@media (max-width:900px) and (prefers-color-scheme:light){:root:not([data-theme]) .stone-still{background-image:url(/assets/img/stone/stone-light-960.jpg);background-image:image-set(url(/assets/img/stone/stone-light-960.avif) type("image/avif"),url(/assets/img/stone/stone-light-960.webp) type("image/webp"),url(/assets/img/stone/stone-light-960.jpg) type("image/jpeg"))}}
+.stone-gl{opacity:0;transition:opacity 1.4s var(--ease-out)}
+.stone-gl.on{opacity:1}
+.stone-scrim{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 78%,transparent) 30%,color-mix(in srgb,var(--bg) 20%,transparent) 62%,transparent 80%),linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 60%,transparent) 22%,transparent 46%)}
+.hero-stone-copy{position:relative;width:100%}
+.hero-stone-copy .display{font-size:clamp(3.1rem,9.2vw,9rem);line-height:.9;letter-spacing:-.022em;max-width:11.5ch;margin:22px 0 28px;text-wrap:balance}
+.hero-stone-copy .display em{color:var(--ink)}
+.hero-stone-copy .hero-lead{max-width:40rem;font-size:clamp(17px,1.35vw,20px);color:var(--ink)}
+.hero-stone-copy .hero-note{color:var(--ink-muted)}
+.stone-hint{position:absolute;right:var(--gutter);bottom:clamp(20px,4vh,40px);margin:0;font:500 11px/1 var(--ff-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-muted);opacity:0;transition:opacity .8s}
+.js .stone-hint{opacity:.8}
+.stone-hint-touch{display:none}
+@media (pointer:coarse){.stone-hint-fine{display:none}.stone-hint-touch{display:inline}}
+@media (prefers-reduced-motion:reduce){.stone-hint{display:none}}
+@media (max-width:640px){.hero-stone{min-height:92svh;padding-top:112px}.stone-hint{display:none}}
+.hw{position:relative}
+.hw[data-g]::after{content:attr(data-g);content:attr(data-g)/"";position:absolute;left:0;top:0;opacity:0;pointer-events:none;white-space:pre;user-select:none;-webkit-user-select:none}
+.js:not(.no-entry) h1 .hw[data-g]::after{animation:echo-ghost 1.6s var(--ease-out) both;animation-delay:calc(560ms + min(var(--w,0),10)*60ms)}
+@keyframes echo-ghost{0%{opacity:0;transform:none}16%{opacity:.08;transform:none}100%{opacity:0;transform:translate(6px,6px)}}
+@media (prefers-reduced-motion:reduce){.hw[data-g]::after{display:none}}

@@ -1349,7 +1349,7 @@ def split_headline(body):
                 if not w.strip():
                     return w
                 idx += 1
-                return f'<span class="hw" style="--w:{idx}">{w}</span>'
+                return f'<span class="hw" style="--w:{idx}" data-g="{w}">{w}</span>'
             out.append("".join(word(w) for w in re.split(r"(\s+)", part)))
     new = "".join(out)
     new = new.replace("hw hw-chip", f"hw hw-chip\" style=\"--w:{idx + 3}", 1) if "hw hw-chip" in new else new
@@ -2172,8 +2172,8 @@ def robots_txt():
 
 
 def main():
-    critical = minify_css((SRC / "styles" / "tokens.css").read_text(encoding="utf-8") + (SRC / "styles" / "critical.css").read_text(encoding="utf-8") + (SRC / "styles" / "v2.css").read_text(encoding="utf-8"))
-    site_css = minify_css((SRC / "styles" / "site.css").read_text(encoding="utf-8") + (SRC / "styles" / "v2.css").read_text(encoding="utf-8"))
+    critical = minify_css((SRC / "styles" / "tokens.css").read_text(encoding="utf-8") + (SRC / "styles" / "critical.css").read_text(encoding="utf-8") + (SRC / "styles" / "v2.css").read_text(encoding="utf-8") + (SRC / "styles" / "echolith.css").read_text(encoding="utf-8"))
+    site_css = minify_css((SRC / "styles" / "site.css").read_text(encoding="utf-8") + (SRC / "styles" / "v2.css").read_text(encoding="utf-8") + (SRC / "styles" / "echolith.css").read_text(encoding="utf-8"))
     for f in sorted((SRC / "styles" / "v").glob("*.css")):
         VCSS[f.stem] = minify_css(f.read_text(encoding="utf-8"))
     css_out = OUT / "assets" / "css" / "site.css"
