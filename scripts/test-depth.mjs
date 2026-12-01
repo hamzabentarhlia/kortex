@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv.slice(2).find((a) => a.startsWith('http')) || 'http://localhost:8765';
@@ -28,7 +29,8 @@ async function open(path, opts = {}) {
   await page.locator('.bx-chip[data-cat=measurement]').focus();
   await page.keyboard.press('Enter');
   const shown = await page.locator('.bx-card:not([hidden])').count();
-  check('blog index: category filter by keyboard', shown === 2, `shown ${shown} of ${total}`);
+  const expected = Object.values(JSON.parse(readFileSync(new URL('../data/taxonomy.json', import.meta.url), 'utf8')).posts).filter((c) => c === 'measurement').length;
+  check('blog index: category filter by keyboard', shown === expected && shown < total, `shown ${shown} of ${total}, expected ${expected}`);
   await page.locator('.bx-chip[data-cat=""]').click();
   await page.locator('#bx-q').fill('hreflang');
   await page.waitForTimeout(600);
