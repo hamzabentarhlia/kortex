@@ -2,7 +2,7 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const [root, label] = process.argv.slice(2);
-const origin = 'https://www.kortexlab.me';
+const origin = 'https://echolith.studio';
 
 const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].replace(origin, ''));

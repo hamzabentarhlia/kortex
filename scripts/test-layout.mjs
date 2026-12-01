@@ -5,7 +5,7 @@ const results = [];
 const check = (name, ok, detail = '') => { results.push(ok); console.log(`${ok ? 'pass' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); };
 const IGNORE = /ERR_TUNNEL|cal\.com|googletagmanager|pageclip/i;
 const browser = await chromium.launch();
-const templates = ['/', '/how-it-works/', '/pricing/', '/audit/', '/about/', '/proof/', '/checklist/', '/contact/', '/blog/', '/blog/entity-seo-for-founders/', '/glossary/', '/glossary/entity/', '/compare/', '/compare/kortex-vs-freelance-writer/', '/solutions/', '/solutions/b2b/', '/solutions/from-a-blog/', '/resources/', '/teardowns/', '/teardowns/our-pricing-page/', '/case-studies/', '/security/', '/fr/', '/fr/pricing/', '/fr/solutions/'];
+const templates = ['/', '/how-it-works/', '/pricing/', '/audit/', '/about/', '/proof/', '/checklist/', '/contact/', '/blog/', '/blog/entity-seo-for-founders/', '/glossary/', '/glossary/entity/', '/compare/', '/compare/echolith-vs-freelance-writer/', '/solutions/', '/solutions/b2b/', '/solutions/from-a-blog/', '/resources/', '/teardowns/', '/teardowns/our-pricing-page/', '/case-studies/', '/security/', '/fr/', '/fr/pricing/', '/fr/solutions/'];
 const widths = [375, 768, 1024, 1440, 1920];
 
 async function open(path, w, opts = {}) {
@@ -120,7 +120,7 @@ check('headings never overflow their box (no clipped or mid-word display type)',
 }
 
 {
-  const { ctx, page } = await open('/compare/kortex-vs-freelance-writer/', 1440, { reducedMotion: 'no-preference' });
+  const { ctx, page } = await open('/compare/echolith-vs-freelance-writer/', 1440, { reducedMotion: 'no-preference' });
   await page.locator('.table-wrap').first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(1500);
   const w = await page.evaluate(() => ({ wins: document.querySelectorAll('td.win').length, clip: getComputedStyle(document.querySelector('td.win'), '::after').clipPath }));

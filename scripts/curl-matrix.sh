@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -uo pipefail
 cd "$(dirname "$0")/.."
-BASE="${1:-https://www.kortexlab.me}"
-APEX="${2:-https://kortexlab.me}"
+BASE="${1:-https://echolith.studio}"
+APEX="${2:-https://echolith.studio}"
 probe() {
   local u="$1"
   local head body status loc xr robots canon
@@ -26,7 +26,7 @@ echo "|---|---|---|---|---|---|"
 probe "$APEX/"
 probe "$APEX/pricing/"
 probe "$APEX/login/"
-grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#<loc>https://www.kortexlab.me##; s#</loc>##' | while read -r path; do
+grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#<loc>https://echolith.studio##; s#</loc>##' | while read -r path; do
   probe "$BASE$path"
   [ "$path" != "/" ] && probe "$BASE${path%/}"
 done

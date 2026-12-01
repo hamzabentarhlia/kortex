@@ -13,7 +13,7 @@ def _nav(lang, active):
         "intelligence": ("eye", T(lang, "Intelligence", "Veille", "الرصد")),
     }
     items = "".join(f'<li class="{"is-on" if k == active else ""}">{icon(names[k][0])}<span>{names[k][1]}</span></li>' for k in NAV)
-    return f'<nav class="pt-nav" aria-hidden="true"><span class="pt-logo"><i></i>KORTEX</span><ul>{items}</ul></nav>'
+    return f'<nav class="pt-nav" aria-hidden="true"><span class="pt-logo"><i></i>Echolith</span><ul>{items}</ul></nav>'
 
 
 def _head(lang, title):

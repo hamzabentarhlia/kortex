@@ -460,9 +460,9 @@ def entity_pipeline(lang):
     t = lambda en, fr, ar: T(lang, en, fr, ar)
     mech = t("Source extraction", "Extraction de source", "استخراج المصدر")
     srcs = [
-        ("globe", t("Your site", "Votre site", "موقعك"), [("KORTEX", True), (mech, True)]),
-        ("linkedin", "LinkedIn", [("KORTEX", True), (mech, True)]),
-        ("building", t("Directory listing", "Annuaire", "دليل الشركات"), [("KORTEX", True), (t("Content repurposing", "Recyclage de contenu", "إعادة تدوير المحتوى"), False)]),
+        ("globe", t("Your site", "Votre site", "موقعك"), [("Echolith", True), (mech, True)]),
+        ("linkedin", "LinkedIn", [("Echolith", True), (mech, True)]),
+        ("building", t("Directory listing", "Annuaire", "دليل الشركات"), [("Echolith", True), (t("Content repurposing", "Recyclage de contenu", "إعادة تدوير المحتوى"), False)]),
     ]
     col1 = "".join(
         f'<div class="blog-src st" style="--i:{i}">{ic(a)}<b>{n}</b><span class="blog-sig">{"".join(f"<i class=" + chr(34) + ("is-ok" if ok else "is-off") + chr(34) + ">" + s + "</i>" for s, ok in sig)}</span></div>'

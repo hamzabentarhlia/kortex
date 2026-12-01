@@ -1,9 +1,9 @@
 export function init(vs) {
   const lang = vs.dataset.lang === 'fr' ? 'fr' : 'en';
-  const say = { en: { label: 'Which fits you better', left: 'Other option', mid: 'Both', right: 'KORTEX', both: 'Both fit different needs. Read the two columns side by side.', kortex: 'Choose KORTEX if you want:' }, fr: { label: 'Ce qui vous convient le mieux', left: 'Autre option', mid: 'Les deux', right: 'KORTEX', both: 'Les deux répondent à des besoins différents. Lisez les deux colonnes côte à côte.', kortex: 'Choisissez KORTEX si vous voulez :' } }[lang];
+  const say = { en: { label: 'Which fits you better', left: 'Other option', mid: 'Both', right: 'Echolith', both: 'Both fit different needs. Read the two columns side by side.', ours: 'Choose Echolith if you want:' }, fr: { label: 'Ce qui vous convient le mieux', left: 'Autre option', mid: 'Les deux', right: 'Echolith', both: 'Les deux répondent à des besoins différents. Lisez les deux colonnes côte à côte.', ours: 'Choisissez Echolith si vous voulez :' } }[lang];
   const cols = [...vs.children].filter((c) => c.tagName === 'DIV');
   if (cols.length < 2) return;
-  const better = [...document.querySelectorAll('.prose h2')].find((h) => /better|meilleur|mieux|right call|bon choix/i.test(h.textContent) && !/KORTEX/.test(h.textContent));
+  const better = [...document.querySelectorAll('.prose h2')].find((h) => /better|meilleur|mieux|right call|bon choix/i.test(h.textContent) && !/Echolith/.test(h.textContent));
   const leftText = better && better.nextElementSibling ? better.nextElementSibling.textContent.trim() : '';
   const leftHead = better ? better.textContent.trim() : cols[0].querySelector('h3').textContent.trim();
   const rightItems = [...cols[cols.length - 1].querySelectorAll('li')].map((li) => li.textContent.trim()).slice(0, 3);
@@ -22,7 +22,7 @@ export function init(vs) {
     const v = Number(input.value);
     vs.dataset.lean = v === 0 ? 'left' : v === 2 ? 'right' : 'mid';
     input.setAttribute('aria-valuetext', [say.left, say.mid, say.right][v]);
-    out.textContent = v === 0 ? leftHead + ' ' + leftText : v === 2 ? say.kortex + ' ' + rightItems.join('; ').toLowerCase() + '.' : say.both;
+    out.textContent = v === 0 ? leftHead + ' ' + leftText : v === 2 ? say.ours + ' ' + rightItems.join('; ').toLowerCase() + '.' : say.both;
     if (fire) track('verdict_slide', { lean: vs.dataset.lean, page: location.pathname });
   };
   input.addEventListener('input', () => set(true));

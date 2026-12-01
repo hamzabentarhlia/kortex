@@ -9,7 +9,7 @@ const data = JSON.parse(readFileSync(join(root, 'data/checklist.json'), 'utf8'))
 
 const copy = {
   en: {
-    kicker: 'KORTEX',
+    kicker: 'Echolith',
     title: 'The GEO Audit Checklist',
     sub: 'The 27 checks we run before any engagement',
     intro: 'Give each check a pass, a partial or a fail. Fix the Access group first, then Pages. A pass on every check does not guarantee citations: no engine publishes a full recipe. A fail in Access means the rest cannot work.',
@@ -26,11 +26,11 @@ const copy = {
     of: 'of',
     ctaTitle: 'Want it done for you?',
     ctaText: 'The AI Citation Audit runs these checks on your site and tests 40 buyer questions in ChatGPT, Perplexity, Gemini and Google AI Overviews. 490 euros, delivered in 5 business days, credited in full against your first month.',
-    ctaLink: 'kortexlab.me/audit',
-    footer: 'KORTEX, Fès, Morocco. Hamza Bentarhlia.',
+    ctaLink: 'echolith.studio/audit',
+    footer: 'Echolith, Fès, Morocco. Hamza Bentarhlia.',
   },
   fr: {
-    kicker: 'KORTEX',
+    kicker: 'Echolith',
     title: "La checklist d'audit GEO",
     sub: 'Les 27 contrôles que nous faisons avant toute mission',
     intro: "Donnez à chaque contrôle un résultat : réussi, partiel ou échoué. Corrigez d'abord le groupe Accès, puis les Pages. Tout réussir ne garantit pas d'être cité : aucun moteur ne publie de recette complète. Un échec dans Accès signifie que le reste ne peut pas fonctionner.",
@@ -47,8 +47,8 @@ const copy = {
     of: 'sur',
     ctaTitle: 'Vous préférez le faire faire ?',
     ctaText: "L'audit de citations IA applique ces contrôles à votre site et teste 40 questions d'acheteurs dans ChatGPT, Perplexity, Gemini et Google AI Overviews. 490 euros, livré en 5 jours ouvrés, déduit en totalité de votre premier mois.",
-    ctaLink: 'kortexlab.me/fr/audit',
-    footer: 'KORTEX, Fès, Maroc. Hamza Bentarhlia.',
+    ctaLink: 'echolith.studio/fr/audit',
+    footer: 'Echolith, Fès, Maroc. Hamza Bentarhlia.',
   },
 };
 
@@ -109,11 +109,11 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 mkdirSync(join(root, 'assets/downloads'), { recursive: true });
 for (const lang of ['en', 'fr']) {
-  const file = join(tmpdir(), `kortex-checklist-${lang}.html`);
+  const file = join(tmpdir(), `echolith-checklist-${lang}.html`);
   writeFileSync(file, build(lang));
   await page.goto('file://' + file, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
-  await page.pdf({ path: join(root, `assets/downloads/kortex-geo-audit-checklist-${lang}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true });
+  await page.pdf({ path: join(root, `assets/downloads/echolith-geo-audit-checklist-${lang}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true });
 }
 await browser.close();
 console.log('checklist PDFs written');

@@ -14,14 +14,14 @@ import visuals
 
 SRC = Path(__file__).resolve().parent
 OUT = SRC.parent
-DOMAIN = "https://www.kortexlab.me"
+DOMAIN = "https://echolith.studio"
 LANGS = ["en", "fr"]
 PREFIX = {"en": "", "fr": "/fr"}
 LOCALE = {"en": "en_US", "fr": "fr_FR"}
 LANG_NAME = {"en": "English", "fr": "Français"}
 LANG_SHORT = {"en": "EN", "fr": "FR"}
 LANG_ENGLISH = {"en": "English", "fr": "French"}
-EMAIL = "contact@kortexlab.me"
+EMAIL = "contact@echolith.studio"
 LINKEDIN = "https://www.linkedin.com/in/hamza-bentarhlia/"
 GA_ID = "G-4440VPDMPW"
 CAL_LINK = "hamza-bentarhlia"
@@ -116,14 +116,14 @@ UI = {
         "privacy": "Privacy",
         "terms": "Terms",
         "cookies": "Cookies",
-        "rights": "KORTEX. All rights reserved.",
+        "rights": "Echolith. All rights reserved.",
         "consent_label": "Cookie choice", "consent_text": "We use Google Analytics cookies to count visits, only if you agree. The site works the same either way.", "consent_more": "Cookie details", "consent_yes": "Accept", "consent_no": "Decline", "consent_settings": "Cookie settings",
         "cta_kicker": "Next step",
         "cta_title": "Make your expertise the answer",
         "cta_text": "Tell us where your expertise lives today. We show you where AI engines already mention your field, and what it would take for them to mention you.",
         "cta_terms": "No setup fees. No commitment.",
         "home_crumb": "Home",
-        "photo_alt": "Hamza Bentarhlia, founder of KORTEX",
+        "photo_alt": "Hamza Bentarhlia, founder of Echolith",
         "book_note": "30 minutes, no deck, you leave with three fixes whether we work together or not.",
         "audit": "AI Citation Audit",
         "checklist": "GEO Audit Checklist",
@@ -186,14 +186,14 @@ UI = {
         "privacy": "Confidentialité",
         "terms": "Conditions",
         "cookies": "Cookies",
-        "rights": "KORTEX. Tous droits réservés.",
+        "rights": "Echolith. Tous droits réservés.",
         "consent_label": "Choix des cookies", "consent_text": "Nous utilisons les cookies de Google Analytics pour compter les visites, seulement si vous l'acceptez. Le site fonctionne de la même façon dans les deux cas.", "consent_more": "Détails sur les cookies", "consent_yes": "Accepter", "consent_no": "Refuser", "consent_settings": "Paramètres des cookies",
         "cta_kicker": "Prochaine étape",
         "cta_title": "Faites de votre expertise la réponse",
         "cta_text": "Dites-nous où vit votre expertise aujourd'hui. Nous vous montrons où les moteurs IA parlent déjà de votre domaine, et ce qu'il faudrait pour qu'ils parlent de vous.",
         "cta_terms": "Sans frais d'installation. Sans engagement.",
         "home_crumb": "Accueil",
-        "photo_alt": "Hamza Bentarhlia, fondateur de KORTEX",
+        "photo_alt": "Hamza Bentarhlia, fondateur d'Echolith",
         "book_note": "30 minutes, sans présentation, vous repartez avec trois corrections concrètes, que nous travaillions ensemble ou non.",
         "audit": "Audit de citations IA",
         "checklist": "Checklist d'audit GEO",
@@ -417,7 +417,7 @@ def header(lang, pid):
     return f'''<a class="skip-link" href="#main">{t["skip"]}</a>
 <header class="site-header" data-header>
 <nav class="nav-pill" aria-label="{t["nav_label"]}">
-<a class="brand" href="{url(lang, "home")}" aria-label="KORTEX">{LOGO}<span>KORTEX</span></a>
+<a class="brand" href="{url(lang, "home")}" aria-label="Echolith">{LOGO}<span>Echolith</span></a>
 <ul class="nav-links">{"".join(items)}</ul>
 <div class="nav-actions">{langs}
 <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="{t["theme"]}">{icon("sun", "theme-icon-light")}{icon("moon", "theme-icon-dark")}</button>
@@ -491,7 +491,7 @@ def footer(lang, pid="home"):
 <div class="wrap">
 <div class="footer-nl">{newsletter_block(lang, "footer", "footer")}</div>
 <div class="footer-grid">
-<div class="footer-brand"><a class="brand" href="{url(lang, "home")}">{LOGO}<span>KORTEX</span></a><p>{t["footer_blurb"]}</p><p>{t["footer_place"]}</p>
+<div class="footer-brand"><a class="brand" href="{url(lang, "home")}">{LOGO}<span>Echolith</span></a><p>{t["footer_blurb"]}</p><p>{t["footer_place"]}</p>
 <p><a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p><a class="text-link" href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a></p></div>
 {"".join(cols)}
@@ -552,8 +552,8 @@ def checklist_form(lang, place):
 PROOF = json.loads((Path(__file__).resolve().parent.parent / "data" / "citations.json").read_text(encoding="utf-8"))
 CASES = json.loads((Path(__file__).resolve().parent.parent / "data" / "case-studies.json").read_text(encoding="utf-8"))
 PROOF_TEXT = {
-    "en": {"date": "Date", "engine": "Engine and surface", "question": "Question", "named": "Named", "cited": "Cited", "others": "Others cited", "yes": "Yes", "no": "No", "none": "The first dated run has not been published yet. When it is, the full results land here: every question, every engine, what we found and what we changed.", "caption": "Citation log for kortexlab.me", "changes": "Date", "change": "What changed", "case_none": "No case study is published yet. This page is the layout future case studies will use, and it stays out of the sitemap and the navigation until a real one exists.", "challenge": "Challenge", "approach": "Approach", "results": "Results", "quote": "In the client's words", "asof": "Measured"},
-    "fr": {"date": "Date", "engine": "Moteur et interface", "question": "Question", "named": "Nommé", "cited": "Cité", "others": "Autres cités", "yes": "Oui", "no": "Non", "none": "La première série datée n'est pas encore publiée. Quand elle le sera, les résultats complets arriveront ici : chaque question, chaque moteur, ce que nous avons trouvé et ce que nous avons changé.", "caption": "Journal des citations de kortexlab.me", "changes": "Date", "change": "Ce qui a changé", "case_none": "Aucune étude de cas n'est encore publiée. Cette page est la mise en page que les futures études de cas utiliseront, et elle reste hors du sitemap et de la navigation tant qu'une vraie étude n'existe pas.", "challenge": "Enjeu", "approach": "Approche", "results": "Résultats", "quote": "Dans les mots du client", "asof": "Mesuré"},
+    "en": {"date": "Date", "engine": "Engine and surface", "question": "Question", "named": "Named", "cited": "Cited", "others": "Others cited", "yes": "Yes", "no": "No", "none": "The first dated run has not been published yet. When it is, the full results land here: every question, every engine, what we found and what we changed.", "caption": "Citation log for echolith.studio", "changes": "Date", "change": "What changed", "case_none": "No case study is published yet. This page is the layout future case studies will use, and it stays out of the sitemap and the navigation until a real one exists.", "challenge": "Challenge", "approach": "Approach", "results": "Results", "quote": "In the client's words", "asof": "Measured"},
+    "fr": {"date": "Date", "engine": "Moteur et interface", "question": "Question", "named": "Nommé", "cited": "Cité", "others": "Autres cités", "yes": "Oui", "no": "Non", "none": "La première série datée n'est pas encore publiée. Quand elle le sera, les résultats complets arriveront ici : chaque question, chaque moteur, ce que nous avons trouvé et ce que nous avons changé.", "caption": "Journal des citations de echolith.studio", "changes": "Date", "change": "Ce qui a changé", "case_none": "Aucune étude de cas n'est encore publiée. Cette page est la mise en page que les futures études de cas utiliseront, et elle reste hors du sitemap et de la navigation tant qu'une vraie étude n'existe pas.", "challenge": "Enjeu", "approach": "Approche", "results": "Résultats", "quote": "Dans les mots du client", "asof": "Mesuré"},
 }
 
 
@@ -677,7 +677,7 @@ def demo_block(lang):
 CALC_TEXT = {
     "en": {
         "eyebrow": "Your numbers",
-        "title": "Compare what you spend with what KORTEX costs",
+        "title": "Compare what you spend with what Echolith costs",
         "lead": "Move the sliders to match how you work today. The numbers update as you go, and nothing leaves this page.",
         "assets": "Assets you need per month",
         "rate": "What you pay per asset today",
@@ -685,7 +685,7 @@ CALC_TEXT = {
         "value": "Value of your time",
         "per_hour": "per hour",
         "current": "Your current monthly cost",
-        "kortex": "KORTEX plan for that volume",
+        "ours": "Echolith plan for that volume",
         "production": "Production",
         "time": "your time",
         "from": "from",
@@ -702,7 +702,7 @@ CALC_TEXT = {
     },
     "fr": {
         "eyebrow": "Vos chiffres",
-        "title": "Comparez ce que vous dépensez avec ce que coûte KORTEX",
+        "title": "Comparez ce que vous dépensez avec ce que coûte Echolith",
         "lead": "Réglez les curseurs selon votre façon de travailler aujourd'hui. Les chiffres se mettent à jour en direct, et rien ne quitte cette page.",
         "assets": "Contenus dont vous avez besoin par mois",
         "rate": "Ce que vous payez par contenu aujourd'hui",
@@ -710,7 +710,7 @@ CALC_TEXT = {
         "value": "Valeur de votre temps",
         "per_hour": "de l'heure",
         "current": "Votre coût mensuel actuel",
-        "kortex": "L'offre KORTEX pour ce volume",
+        "ours": "L'offre Echolith pour ce volume",
         "production": "Production",
         "time": "votre temps",
         "from": "dès",
@@ -777,7 +777,7 @@ def calc_block(lang):
         f'</form>'
         f'<div class="calc2-out" aria-live="polite" aria-atomic="true">'
         f'<div class="co-grid"><div class="co-col"><h3>{t["current"]}</h3><p class="co-big" data-current>{m(current)}</p><p class="co-sub">{t["production"]} <span data-production>{m(production)}</span>, {t["time"]} <span data-time>{m(own_time)}</span></p></div>'
-        f'<div class="co-col"><h3>{t["kortex"]}</h3><p class="co-big"><span class="co-from" data-from-label{" hidden" if plan != "TITAN" else ""}>{t["from"]} </span><span data-plan-price>{m(price)}</span></p><p class="co-sub"><strong data-plan-name>{plan}</strong> {t["per_month"]}. <span data-perasset>{t["perasset"][plan]}</span></p></div></div>'
+        f'<div class="co-col"><h3>{t["ours"]}</h3><p class="co-big"><span class="co-from" data-from-label{" hidden" if plan != "TITAN" else ""}>{t["from"]} </span><span data-plan-price>{m(price)}</span></p><p class="co-sub"><strong data-plan-name>{plan}</strong> {t["per_month"]}. <span data-perasset>{t["perasset"][plan]}</span></p></div></div>'
         f'<p class="co-verdict" data-verdict>{verdict}</p>'
         f'<p class="co-note">{t["note"]}</p><p class="co-note" data-fit>{t["fit"]}</p><p class="co-note">{t["price_note"]}</p>'
         f'<a class="btn btn-primary" href="{book}" {BOOK_ATTRS} data-cta="calc" data-calc-book>{t["book"]}{icon("arrow", "flip")}</a>'
@@ -1373,7 +1373,7 @@ def mark_wins(body):
     def table(m):
         tb = m.group(0)
         heads = re.findall(r"<th[^>]*>(.*?)</th>", tb.split("<tbody", 1)[0], flags=re.S)
-        idx = next((i for i, h in enumerate(heads) if "kortex" in strip_tags(h).lower()), None)
+        idx = next((i for i, h in enumerate(heads) if "echolith" in strip_tags(h).lower()), None)
         feat = idx is None and 'class="is-featured"' in tb
         if idx is None and not feat:
             return tb
@@ -1637,13 +1637,13 @@ def schema(lang, pid, meta, body):
         {
             "@type": "Organization",
             "@id": org_id,
-            "name": "KORTEX",
+            "name": "Echolith",
             "url": DOMAIN + "/",
             "logo": {"@type": "ImageObject", "url": DOMAIN + "/logo.svg"},
             "image": DOMAIN + "/assets/og/home-en.jpg",
-            "alternateName": "KORTEX Lab",
+            "alternateName": "Echolith Studio",
             "email": EMAIL,
-            "description": "KORTEX is a GEO, SEO and content creation studio. It turns one source, such as a blog post, YouTube video, podcast episode or webinar, into up to 30+ assets built to be cited by AI answer engines and ranked by search engines.",
+            "description": "Echolith is a GEO, SEO and content creation studio. It turns one source, such as a blog post, YouTube video, podcast episode or webinar, into up to 30+ assets built to be cited by AI answer engines and ranked by search engines.",
             "founder": {"@type": "Person", "@id": person_id, "name": "Hamza Bentarhlia", "jobTitle": "Founder", "image": DOMAIN + "/assets/img/founder-portrait-608.jpg", "sameAs": [LINKEDIN]},
             "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": EMAIL, "url": CAL_URL, "availableLanguage": [LANG_ENGLISH[l] for l in ACTIVE_LANGS]},
             "address": {"@type": "PostalAddress", "addressLocality": "Fès", "addressCountry": "MA"},
@@ -1652,7 +1652,7 @@ def schema(lang, pid, meta, body):
             "sameAs": [LINKEDIN],
             "knowsAbout": ["Generative Engine Optimization", "Answer Engine Optimization", "Search Engine Optimization", "Content strategy", "AI citation tracking"],
         },
-        {"@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": "KORTEX", "inLanguage": ACTIVE_LANGS, "publisher": {"@id": org_id}},
+        {"@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": "Echolith", "inLanguage": ACTIVE_LANGS, "publisher": {"@id": org_id}},
         {
             "@type": "WebPage",
             "@id": page_url + "#webpage",
@@ -1718,7 +1718,7 @@ def schema(lang, pid, meta, body):
         graph.append({
             "@type": "Service",
             "@id": DOMAIN + "/#service",
-            "name": "KORTEX GEO, SEO and content system",
+            "name": "Echolith GEO, SEO and content system",
             "serviceType": "Generative Engine Optimization",
             "provider": {"@id": org_id},
             "areaServed": "Worldwide",
@@ -1784,7 +1784,7 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
 {feed_link(lang, pid)}{hreflang}
 <meta name="theme-color" content="#0B1327">
 <meta property="og:type" content="{meta.get("og_type", "website")}">
-<meta property="og:site_name" content="KORTEX">
+<meta property="og:site_name" content="Echolith">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 {"" if pid == "404" else f'<meta property="og:url" content="{abs_url(lang, pid)}">'}
@@ -2022,7 +2022,7 @@ def output_path(lang, pid):
 def feed_link(lang, pid):
     if pid != "blog" and not pid.startswith("blog/"):
         return ""
-    title = html.escape(f"KORTEX {t_blog_label(lang)}", quote=True)
+    title = html.escape(f"Echolith {t_blog_label(lang)}", quote=True)
     return f'<link rel="alternate" type="application/rss+xml" title="{title}" href="{DOMAIN}{url(lang, "blog")}feed.xml">\n'
 
 
@@ -2046,7 +2046,7 @@ def feed_xml(lang):
     home = abs_url(lang, "blog")
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
-        f"<title>KORTEX {t_blog_label(lang)}</title><link>{home}</link><description>{html.escape(parse_page(source_path(lang, 'blog'))[0]['description'])}</description>"
+        f"<title>Echolith {t_blog_label(lang)}</title><link>{home}</link><description>{html.escape(parse_page(source_path(lang, 'blog'))[0]['description'])}</description>"
         f'<language>{lang}</language><atom:link href="{home}feed.xml" rel="self" type="application/rss+xml"/>'
         + "".join(items)
         + "</channel></rss>\n"
@@ -2089,9 +2089,6 @@ BLOG_SLUGS = {
 }
 
 
-LEGACY_AR = json.loads((DATA_DIR / "legacy-ar.json").read_text(encoding="utf-8"))
-
-
 def redirects():
     table = {
         "tarifs.html": ("fr", "pricing"),
@@ -2105,13 +2102,16 @@ def redirects():
         "fr/free-geo-audit/index.html": ("fr", "contact"),
         "contact_v2.html": ("fr", "contact"),
         "legal/index.html": ("en", "privacy"),
+        "compare/kortex-vs-chatgpt/index.html": ("en", "compare/echolith-vs-chatgpt"),
+        "compare/kortex-vs-freelance-writer/index.html": ("en", "compare/echolith-vs-freelance-writer"),
+        "compare/kortex-vs-in-house-writer/index.html": ("en", "compare/echolith-vs-in-house-writer"),
+        "compare/kortex-vs-seo-agency/index.html": ("en", "compare/echolith-vs-seo-agency"),
+        "fr/compare/kortex-vs-chatgpt/index.html": ("fr", "compare/echolith-vs-chatgpt"),
+        "fr/compare/kortex-vs-freelance-writer/index.html": ("fr", "compare/echolith-vs-freelance-writer"),
+        "fr/compare/kortex-vs-in-house-writer/index.html": ("fr", "compare/echolith-vs-in-house-writer"),
+        "fr/compare/kortex-vs-seo-agency/index.html": ("fr", "compare/echolith-vs-seo-agency"),
         "fr/legal/index.html": ("fr", "privacy"),
     }
-    for pid in LEGACY_AR:
-        out = ("ar/" + url("en", pid).strip("/") + "/index.html").replace("ar//", "ar/")
-        table[out] = ("en", pid)
-    table["ar/free-geo-audit/index.html"] = ("en", "contact")
-    table["ar/legal/index.html"] = ("en", "privacy")
     for en_slug, fr_slug in BLOG_SLUGS.items():
         table[f"blog-{fr_slug}.html"] = ("fr", f"blog/{en_slug}")
         table[f"blog-{en_slug}.html"] = ("en", f"blog/{en_slug}")
@@ -2125,7 +2125,7 @@ def redirect_page(target_lang, pid, old=""):
         lang, path = "en", url("en", pid) if exists("en", pid) else "/"
     full = DOMAIN + path
     return (
-        f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>KORTEX</title>'
+        f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>Echolith</title>'
         f'<link rel="canonical" href="{full}"><meta name="robots" content="noindex, follow">'
         f'<meta http-equiv="refresh" content="0; url={path}"></head>'
         f'<body><p><a href="{path}">{full}</a></p></body></html>\n'
@@ -2134,9 +2134,9 @@ def redirect_page(target_lang, pid, old=""):
 
 def llms_txt():
     lines = [
-        "# KORTEX",
+        "# Echolith",
         "",
-        "> KORTEX is a GEO, SEO and content creation studio based in Fès, Morocco, serving clients worldwide. A client provides one source (a blog post, YouTube video, podcast episode or webinar) and KORTEX turns it into up to 30+ assets built to be cited by AI answer engines such as ChatGPT, Perplexity, Gemini, Google AI Overviews and Claude, and ranked by search engines. Expertise is extracted from the client's own content, never invented, and a person reviews everything before publication.",
+        "> Echolith is a GEO, SEO and content creation studio based in Fès, Morocco, serving clients worldwide. A client provides one source (a blog post, YouTube video, podcast episode or webinar) and Echolith turns it into up to 30+ assets built to be cited by AI answer engines such as ChatGPT, Perplexity, Gemini, Google AI Overviews and Claude, and ranked by search engines. Expertise is extracted from the client's own content, never invented, and a person reviews everything before publication.",
         "",
         "## Plans",
         "- GHOST: €2,500 per month. 1 source per month, 10 assets per source, monthly citation check on 10 buyer questions, delivery in 5 business days.",

@@ -1,5 +1,5 @@
 import { createRequire } from 'node:module';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, existsSync } from 'node:fs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const base = process.argv.slice(2).find((a) => a.startsWith('http')) || 'http://localhost:8765';
 const videos = process.argv.find((a) => a.startsWith('--video='))?.slice(8);
@@ -116,7 +116,7 @@ for (const theme of ['light', 'dark']) {
   await ctx.close();
   const fr = await open('/fr/');
   const fhtml = await fr.page.content();
-  check('language: French page has og:locale fr_FR and reciprocal alternates', fhtml.includes('og:locale" content="fr_FR"') && /hreflang="en" href="https:\/\/www\.kortexlab\.me\/"/.test(fhtml) && /hreflang="x-default"/.test(fhtml));
+  check('language: French page has og:locale fr_FR and reciprocal alternates', fhtml.includes('og:locale" content="fr_FR"') && /hreflang="en" href="https:\/\/echolith\.studio\/"/.test(fhtml) && /hreflang="x-default"/.test(fhtml));
   await fr.ctx.close();
 }
 
@@ -162,9 +162,9 @@ for (const theme of ['light', 'dark']) {
 
 {
   const sm = readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8');
-  check('sitemap: no Arabic URLs', !/kortexlab\.me\/ar\//.test(sm));
-  const stub = readFileSync(new URL('../ar/about/index.html', import.meta.url), 'utf8');
-  check('old Arabic URL is a noindex redirect to the English page', /noindex/.test(stub) && /url=\/about\//.test(stub));
+  check('sitemap: no Arabic URLs', !/echolith\.studio\/ar\//.test(sm));
+  const arMap = readFileSync(new URL('../docs/launch/ar-redirects.csv', import.meta.url), 'utf8').trim().split('\n').slice(1);
+  check('Arabic tree removed from the build, every old /ar/ URL mapped for the redirect layer', !existsSync(new URL('../ar/', import.meta.url)) && arMap.length >= 47 && arMap.every((r) => /^https:\/\/www\.kortexlab\.me\/ar\/.*,https:\/\/echolith\.studio\//.test(r)));
 }
 
 if (videos) {

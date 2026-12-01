@@ -1,4 +1,4 @@
-title: Analyse : notre propre page de tarifs, lue sans JavaScript | KORTEX
+title: Analyse : notre propre page de tarifs, lue sans JavaScript | Echolith
 description: Nous avons lu notre page de tarifs comme un robot et compté ce qu'elle contient : mots, titres, données structurées, FAQ, prix. Ce qui manque.
 h1: Analyse : notre propre page de tarifs, lue sans JavaScript
 summary: Nous avons récupéré notre page de tarifs comme le fait un robot et compté ce qu'elle contient. Ce qui fonctionne, ce qu'un acheteur ne trouverait pas, et les trois changements que nous faisons d'abord.
@@ -20,7 +20,7 @@ in_short: Notre page de tarifs place les prix dans les 300 premiers mots, garde 
 </div>
 <h2>Pourquoi notre propre page</h2>
 <p>Analyser la page d'un autre suppose son accord, et nous n'avons demandé à personne. La première analyse porte donc sur la nôtre. La règle est la même pour toutes : récupérer la page sans scripts, compter ce qui s'y trouve, poser les questions qu'un acheteur poserait et noter ce qu'il faut changer.</p>
-<p>La page, c'est <a href="@pricing">la page de tarifs</a>. Elle compte parce qu'un acheteur qui a entendu parler de KORTEX par un assistant y arrive souvent ensuite, et parce qu'elle porte le plus de chiffres du site.</p>
+<p>La page, c'est <a href="@pricing">la page de tarifs</a>. Elle compte parce qu'un acheteur qui a entendu parler d'Echolith par un assistant y arrive souvent ensuite, et parce qu'elle porte le plus de chiffres du site.</p>
 <h2>Ce que reçoit un robot</h2>
 <p>Nous avons récupéré le HTML construit sans JavaScript et compté. Voici les chiffres, pour la page telle qu'elle était le 14 novembre 2026.</p>
 <div class="table-wrap"><table>
@@ -39,7 +39,7 @@ in_short: Notre page de tarifs place les prix dans les 300 premiers mots, garde 
 </table></div>
 <h2>La même section, avec et sans scripts</h2>
 <p>Le calculateur est le seul bloc interactif de la page, donc le seul qui pourrait cacher du contenu à un robot. Ce n'est pas le cas. Les deux captures ci-dessous montrent la même section, avec JavaScript désactivé puis activé. Les chiffres sont identiques, car le résultat par défaut est écrit dans le HTML à la construction et le script ne prend la main qu'une fois la page chargée. Les captures sont celles de la version anglaise.</p>
-<figure><div class="annot"><picture><source srcset="/assets/img/teardowns/pricing-calc-nojs.webp" type="image/webp"><img src="/assets/img/teardowns/pricing-calc-nojs.jpg" width="1200" height="566" loading="lazy" decoding="async" alt="Le calculateur de tarifs avec JavaScript désactivé : 12 contenus à 250 €, coût mensuel actuel de 4 040 €, SWARM à 5 500 €, avec le verdict en langage simple que SWARM coûte plus à ce volume."></picture><span class="pin" style="left:46.7%;top:6.7%" aria-hidden="true">1</span><span class="pin" style="left:72.5%;top:6.7%" aria-hidden="true">2</span><span class="pin" style="left:46.7%;top:37.6%" aria-hidden="true">3</span><span class="pin" style="left:46.7%;top:84.8%" aria-hidden="true">4</span></div><figcaption>Avec JavaScript désactivé : les valeurs par défaut et le verdict sont dans la page.</figcaption></figure><ol class="annot-key"><li>Coût mensuel actuel : écrit dans le HTML à la construction.</li><li>Offre pour ce volume et son prix : également dans le HTML.</li><li>Le verdict, en texte simple, y compris quand KORTEX coûte plus.</li><li>Le lien de réservation, qui transmet l'offre dans son champ de notes.</li></ol>
+<figure><div class="annot"><picture><source srcset="/assets/img/teardowns/pricing-calc-nojs.webp" type="image/webp"><img src="/assets/img/teardowns/pricing-calc-nojs.jpg" width="1200" height="566" loading="lazy" decoding="async" alt="Le calculateur de tarifs avec JavaScript désactivé : 12 contenus à 250 €, coût mensuel actuel de 4 040 €, SWARM à 5 500 €, avec le verdict en langage simple que SWARM coûte plus à ce volume."></picture><span class="pin" style="left:46.7%;top:6.7%" aria-hidden="true">1</span><span class="pin" style="left:72.5%;top:6.7%" aria-hidden="true">2</span><span class="pin" style="left:46.7%;top:37.6%" aria-hidden="true">3</span><span class="pin" style="left:46.7%;top:84.8%" aria-hidden="true">4</span></div><figcaption>Avec JavaScript désactivé : les valeurs par défaut et le verdict sont dans la page.</figcaption></figure><ol class="annot-key"><li>Coût mensuel actuel : écrit dans le HTML à la construction.</li><li>Offre pour ce volume et son prix : également dans le HTML.</li><li>Le verdict, en texte simple, y compris quand Echolith coûte plus.</li><li>Le lien de réservation, qui transmet l'offre dans son champ de notes.</li></ol>
 <figure><picture><source srcset="/assets/img/teardowns/pricing-calc-js.webp" type="image/webp"><img src="/assets/img/teardowns/pricing-calc-js.jpg" width="1200" height="566" loading="lazy" decoding="async" alt="Le même calculateur avec JavaScript activé, avec les mêmes valeurs et le même verdict, et des curseurs modifiables."></picture><figcaption>Avec JavaScript activé : les mêmes chiffres, avec des curseurs qui recalculent.</figcaption></figure>
 <h2>Ce qu'un acheteur demanderait, et si la page répond</h2>
 <div class="table-wrap"><table>
@@ -66,7 +66,7 @@ in_short: Notre page de tarifs place les prix dans les 300 premiers mots, garde 
 <p>Une analyse lit une page. Elle ne dit pas si un assistant la cite. Pour cela, on pose les questions avec les mots de l'acheteur et on note ce qui revient : <a href="@blog/measure-ai-citations">comment mesurer les citations IA</a> décrit la méthode. Et comme l'indique la documentation de Google, aucun de ces balisages n'est une exigence pour ses fonctions d'IA, ce qui explique pourquoi nous les traitons comme de l'hygiène : <a href="@blog/schema-markup-ai-engines-read">le balisage schema, et ce qu'il ne fera pas</a>.</p>
 <h2>Sources</h2>
 <ul>
-<li><a href="@pricing">Page de tarifs KORTEX</a>, récupérée sans JavaScript le 14 novembre 2026.</li>
+<li><a href="@pricing">Page de tarifs Echolith</a>, récupérée sans JavaScript le 14 novembre 2026.</li>
 <li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Optimizing your website for generative AI features on Google Search, Google Search Central</a> : aucun balisage spécial requis.</li>
 </ul>
 <div id="cta">

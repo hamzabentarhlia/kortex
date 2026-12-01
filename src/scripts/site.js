@@ -273,7 +273,7 @@ function initHeroDepth() {
 
 function initPrefill() {
   const nf = document.querySelector('[data-nf-path]');
-  if (nf) nf.textContent = 'kortexlab.me' + location.pathname;
+  if (nf) nf.textContent = 'echolith.studio' + location.pathname;
   const params = new URLSearchParams(location.search);
   const source = params.get('source');
   const field = document.querySelector('[data-prefill=source]');

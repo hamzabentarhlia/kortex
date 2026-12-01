@@ -9,7 +9,7 @@ const shots = process.argv.find((a) => a.startsWith('--shots='))?.slice(8);
 if (shots) mkdirSync(shots, { recursive: true });
 const templates = {
   home: '/', 'how-it-works': '/how-it-works/', pricing: '/pricing/', 'blog-index': '/blog/', 'blog-post': '/blog/entity-seo-for-founders/', 'glossary-index': '/glossary/', 'glossary-term': '/glossary/entity/',
-  compare: '/compare/kortex-vs-freelance-writer/', solutions: '/solutions/', audience: '/solutions/b2b/', about: '/about/', proof: '/proof/', audit: '/audit/', checklist: '/checklist/', contact: '/contact/', teardown: '/teardowns/our-pricing-page/', '404': '/404.html',
+  compare: '/compare/echolith-vs-freelance-writer/', solutions: '/solutions/', audience: '/solutions/b2b/', about: '/about/', proof: '/proof/', audit: '/audit/', checklist: '/checklist/', contact: '/contact/', teardown: '/teardowns/our-pricing-page/', '404': '/404.html',
 };
 const b = await chromium.launch();
 let overflow = 0, violations = 0;

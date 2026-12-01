@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
 const root = new URL('..', import.meta.url).pathname;
-const origin = 'https://www.kortexlab.me';
+const origin = 'https://echolith.studio';
 const fonts = `
 @font-face{font-family:"Archivo Wide";src:url(file://${root}assets/fonts/archivo-display.woff2) format("woff2");font-weight:600 850}
 @font-face{font-family:"Inter";src:url(file://${root}assets/fonts/inter.woff2) format("woff2");font-weight:400 650}
@@ -52,9 +52,9 @@ h1{font-family:${family},sans-serif;font-weight:800;font-size:${size}px;line-hei
 .foot{display:flex;align-items:center;justify-content:space-between;font-size:24px;color:#A3ACC2}
 .cta{padding:14px 26px;border-radius:999px;background:#FF6B5B;color:#0B1327;font-weight:700;font-size:24px}
 </style><body><div class="glow"></div><div class="frame">
-<div class="top"><div class="brand"><span class="mark"><svg width="26" height="26" viewBox="0 0 32 32"><path d="M11 8.5v15M11 16l9-7.5M13.8 13.6l7.2 9.9" stroke="#0B1327" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span>KORTEX</div>${label ? `<span class="pill">${escape(label)}</span>` : ''}</div>
+<div class="top"><div class="brand"><span class="mark"><svg width="26" height="26" viewBox="0 0 32 32"><path d="M11 8.5v15M11 16l9-7.5M13.8 13.6l7.2 9.9" stroke="#0B1327" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span>Echolith</div>${label ? `<span class="pill">${escape(label)}</span>` : ''}</div>
 <h1>${escape(title)}</h1>
-<div class="foot"><span dir="ltr">kortexlab.me${escape(path === '/' ? '' : path.replace(/\/$/, ''))}</span><span class="cta">${lang === 'fr' ? 'Réserver un appel stratégique' : 'Book a strategy call'}</span></div>
+<div class="foot"><span dir="ltr">echolith.studio${escape(path === '/' ? '' : path.replace(/\/$/, ''))}</span><span class="cta">${lang === 'fr' ? 'Réserver un appel stratégique' : 'Book a strategy call'}</span></div>
 </div></body></html>`;
 };
 
@@ -62,7 +62,7 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 let written = 0;
 for (const job of jobs) {
-  const file = join(tmpdir(), 'kortex-og-card.html');
+  const file = join(tmpdir(), 'echolith-og-card.html');
   writeFileSync(file, card(job));
   await page.goto('file://' + file, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);

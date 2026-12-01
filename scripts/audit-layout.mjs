@@ -6,7 +6,7 @@ const shots = process.argv.find((a) => a.startsWith('--shots='))?.slice(8);
 if (shots) mkdirSync(shots, { recursive: true });
 const templates = {
   home: '/', 'how-it-works': '/how-it-works/', pricing: '/pricing/', 'blog-index': '/blog/', 'blog-post': '/blog/entity-seo-for-founders/', 'glossary-index': '/glossary/', 'glossary-term': '/glossary/entity/',
-  compare: '/compare/kortex-vs-freelance-writer/', 'compare-index': '/compare/', solutions: '/solutions/', audience: '/solutions/b2b/', source: '/solutions/from-a-blog/', about: '/about/', proof: '/proof/', audit: '/audit/', checklist: '/checklist/',
+  compare: '/compare/echolith-vs-freelance-writer/', 'compare-index': '/compare/', solutions: '/solutions/', audience: '/solutions/b2b/', source: '/solutions/from-a-blog/', about: '/about/', proof: '/proof/', audit: '/audit/', checklist: '/checklist/',
   contact: '/contact/', teardown: '/teardowns/our-pricing-page/', resources: '/resources/', '404': '/404.html', fr: '/fr/', 'fr-pricing': '/fr/pricing/',
 };
 const widths = [375, 768, 1024, 1440, 1920];

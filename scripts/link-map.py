@@ -3,7 +3,7 @@ from pathlib import Path
 from collections import defaultdict
 root=Path(__file__).resolve().parent.parent
 sm=(root/"sitemap.xml").read_text()
-urls=re.findall(r"<loc>https://www\.kortexlab\.me([^<]*)</loc>",sm)
+urls=re.findall(r"<loc>https://echolith\.studio([^<]*)</loc>",sm)
 def f(u): return root/u.lstrip("/")/"index.html" if u!="/" else root/"index.html"
 S=set(urls); out=defaultdict(set); inn=defaultdict(set)
 for u in urls:

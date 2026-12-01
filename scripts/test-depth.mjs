@@ -73,13 +73,13 @@ async function open(path, opts = {}) {
   await ctx.close();
 }
 {
-  const { ctx, page, errors } = await open('/compare/kortex-vs-freelance-writer/');
+  const { ctx, page, errors } = await open('/compare/echolith-vs-freelance-writer/');
   await page.locator('.vs').scrollIntoViewIfNeeded();
   await page.waitForTimeout(800);
   const input = page.locator('.vd-bar input');
   await input.focus();
   await page.keyboard.press('ArrowRight');
-  check('compare: verdict slider moves toward KORTEX by keyboard', (await page.locator('.vs').getAttribute('data-lean')) === 'right');
+  check('compare: verdict slider moves toward Echolith by keyboard', (await page.locator('.vs').getAttribute('data-lean')) === 'right');
   await page.keyboard.press('Home');
   check('compare: slider reaches the other option', (await page.locator('.vs').getAttribute('data-lean')) === 'left');
   check('compare: verdict text announced', (await page.locator('.vd-out').textContent()).length > 20);
@@ -235,7 +235,7 @@ async function open(path, opts = {}) {
   check('reduced motion: no animations running on the home page', (await page.evaluate(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect && a.effect.getTiming().iterations === Infinity).length)) === 0);
   await ctx.close();
 }
-for (const path of ['/fr/blog/', '/fr/glossary/', '/fr/glossary/entity/', '/fr/compare/kortex-vs-in-house-writer/', '/fr/solutions/', '/fr/checklist/', '/fr/contact/', '/fr/blog/human-qa-layer/', '/fr/teardowns/', '/teardowns/', '/audit/', '/about/', '/proof/', '/blog/podcast-to-authority/', '/glossary/share-of-model/']) {
+for (const path of ['/fr/blog/', '/fr/glossary/', '/fr/glossary/entity/', '/fr/compare/echolith-vs-in-house-writer/', '/fr/solutions/', '/fr/checklist/', '/fr/contact/', '/fr/blog/human-qa-layer/', '/fr/teardowns/', '/teardowns/', '/audit/', '/about/', '/proof/', '/blog/podcast-to-authority/', '/glossary/share-of-model/']) {
   const { ctx, page, errors } = await open(path);
   await page.waitForTimeout(600);
   await page.mouse.wheel(0, 1800);
