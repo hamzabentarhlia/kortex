@@ -33,7 +33,7 @@ export function init(body) {
 
   const nav = document.createElement('nav');
   nav.className = 'toc';
-  nav.setAttribute('aria-label', document.documentElement.lang === 'fr' ? 'Sommaire' : document.documentElement.lang === 'ar' ? 'المحتويات' : 'Contents');
+  nav.setAttribute('aria-label', document.documentElement.lang === 'fr' ? 'Sommaire' : 'Contents');
   const title = document.createElement('h2');
   title.textContent = nav.getAttribute('aria-label');
   const ol = document.createElement('ol');

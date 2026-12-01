@@ -61,7 +61,6 @@
 @media (min-width:1000px){.prose .blog-fig{margin-inline:-48px}}
 .blog-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:18px}
 .blog-k{font:600 11.5px/1.3 var(--ff-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
-:root[lang=ar] .blog-k{font:700 13px/1.4 var(--ff-body);letter-spacing:0}
 .blog-fig figcaption{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.55;color:var(--text-2)}
 .blog-fig p{margin:0}
 .blog-s{font-size:13.5px;line-height:1.4;color:var(--text)}
@@ -214,7 +213,6 @@
 .blog-rels.is-a .blog-rel::after{inset-inline-start:100%}.blog-rels.is-b .blog-rel::after{inset-inline-end:100%}
 .blog-rel.is-hl::after{background:var(--ember)}
 .blog-verb{font-family:var(--ff-mono);font-size:11.5px;color:var(--accent-text)}
-:root[lang=ar] .blog-verb{font-family:var(--ff-body);font-size:12.5px}
 .blog-noun{display:flex;align-items:center;gap:8px}
 .blog-noun .blog-i{width:26px;height:26px}
 .blog-stgs{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px;margin-bottom:8px}
@@ -301,7 +299,6 @@
 .blog-cv{height:180px}
 .blog-pin{font-size:11px}.blog-pin.is-b{inset-inline-start:auto;inset-inline-end:4px}
 }
-:root[lang=ar] .blog-page p{font-style:normal}
 .prose blockquote.pull{margin:2em 0;padding:6px 0 6px 24px;border-inline-start:3px solid var(--text);font:600 clamp(20px,2.4vw,27px)/1.35 var(--ff-display);color:var(--text)}
 .prose blockquote.pull cite{display:block;margin-top:10px;font:500 13px var(--ff-mono);font-style:normal;letter-spacing:.06em;color:var(--text-3)}
 .prose details.aside{margin:1.8em 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface)}

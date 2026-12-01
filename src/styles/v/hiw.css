@@ -16,7 +16,6 @@
 .hl-copy{display:grid;gap:10px;align-content:start}
 .hl-num{font:800 14px var(--ff-display);color:var(--accent-text)}
 .hl-copy h3{margin:0;font:800 clamp(22px,2.3vw,30px)/1.15 var(--ff-display)}
-:root[lang=ar] .hl-copy h3{line-height:1.4}
 .hl-copy p{margin:0;color:var(--text-2);font-size:15.5px;line-height:1.6;max-width:46ch}
 .hl-art{min-width:0}
 .hl-art>*>*{opacity:calc(.4 + var(--k) * .6);transform:translateY(calc((1 - var(--k)) * 22px));transition:none}
