@@ -1,0 +1,799 @@
+{
+ "home-answers": {
+  "kind": "fanout",
+  "tag": "illustrative",
+  "title": {
+   "en": "One source, many answers",
+   "fr": "Une source, plusieurs réponses"
+  },
+  "cols": [
+   {
+    "en": "Your source",
+    "fr": "Votre source"
+   },
+   {
+    "en": "Asset types",
+    "fr": "Types de contenus"
+   },
+   {
+    "en": "Engines we aim them at",
+    "fr": "Moteurs visés"
+   }
+  ],
+  "source": {
+   "en": "One webinar, video, podcast or post",
+   "fr": "Un webinaire, une vidéo, un podcast ou un article"
+  },
+  "middle": [
+   {
+    "en": "Article",
+    "fr": "Article"
+   },
+   {
+    "en": "FAQ page",
+    "fr": "Page FAQ"
+   },
+   {
+    "en": "Comparison page",
+    "fr": "Comparatif"
+   },
+   {
+    "en": "Glossary entry",
+    "fr": "Entrée de glossaire"
+   },
+   {
+    "en": "LinkedIn posts",
+    "fr": "Posts LinkedIn"
+   }
+  ],
+  "ends": [
+   "ChatGPT",
+   "Perplexity",
+   "Gemini",
+   {
+    "en": "Google AI Overviews",
+    "fr": "AI Overviews de Google"
+   }
+  ],
+  "links": [
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    4,
+    1
+   ]
+  ],
+  "accent": [
+   1,
+   1
+  ],
+  "caption": {
+   "en": "Illustrative. Which engine we aim each format at first. Any engine can quote any format, so we measure all four every month.",
+   "fr": "Illustratif. Le moteur que nous visons en premier pour chaque format. Tout moteur peut citer tout format, donc nous mesurons les quatre chaque mois."
+  }
+ },
+ "hiw-pipeline": {
+  "kind": "flow",
+  "title": {
+   "en": "The five-stage pipeline and the tools at each stage",
+   "fr": "Les cinq étapes et les outils de chacune"
+  },
+  "nodes": [
+   {
+    "label": {
+     "en": "Extract",
+     "fr": "Extraire"
+    },
+    "sub": {
+     "en": "Transcribe the source and pull out claims, numbers, examples and questions.",
+     "fr": "Transcrire la source et en tirer affirmations, chiffres, exemples et questions."
+    },
+    "tools": "Whisper, n8n"
+   },
+   {
+    "label": {
+     "en": "Structure",
+     "fr": "Structurer"
+    },
+    "sub": {
+     "en": "Sort the pieces into one brief per buyer question.",
+     "fr": "Ranger les éléments dans un brief par question d'acheteur."
+    },
+    "tools": "Gemini"
+   },
+   {
+    "label": {
+     "en": "Produce",
+     "fr": "Produire"
+    },
+    "sub": {
+     "en": "Draft each asset in the format that answers best.",
+     "fr": "Rédiger chaque contenu dans le format qui répond le mieux."
+    },
+    "tools": "Gemini, n8n"
+   },
+   {
+    "label": {
+     "en": "Review",
+     "fr": "Relire"
+    },
+    "sub": {
+     "en": "An editor checks every claim. You approve.",
+     "fr": "Un éditeur vérifie chaque affirmation. Vous validez."
+    },
+    "tools": {
+     "en": "Human editor",
+     "fr": "Éditeur humain"
+    }
+   },
+   {
+    "label": {
+     "en": "Measure",
+     "fr": "Mesurer"
+    },
+    "sub": {
+     "en": "Ask the engines your buyers' questions each month.",
+     "fr": "Poser chaque mois aux moteurs les questions de vos acheteurs."
+    },
+    "tools": {
+     "en": "Search Console, engine checks",
+     "fr": "Search Console, tests moteurs"
+    }
+   }
+  ],
+  "accent": 3,
+  "caption": {
+   "en": "The pipeline every plan runs. Agents do the volume; a person signs off before anything ships.",
+   "fr": "Le pipeline de chaque offre. Les agents font le volume ; une personne valide avant toute publication."
+  }
+ },
+ "pricing-ladder": {
+  "kind": "ladder",
+  "title": {
+   "en": "From a first call to TITAN: what changes at each step",
+   "fr": "Du premier appel à TITAN : ce qui change à chaque marche"
+  },
+  "steps": [
+   {
+    "kicker": {
+     "en": "Start",
+     "fr": "Départ"
+    },
+    "label": {
+     "en": "Call",
+     "fr": "Appel"
+    },
+    "price": {
+     "en": "30 minutes",
+     "fr": "30 minutes"
+    },
+    "change": {
+     "en": "Three fixes for your site, whether we work together or not.",
+     "fr": "Trois corrections pour votre site, que nous travaillions ensemble ou non."
+    }
+   },
+   {
+    "kicker": {
+     "en": "Test",
+     "fr": "Test"
+    },
+    "label": {
+     "en": "Audit",
+     "fr": "Audit"
+    },
+    "price": "€490",
+    "change": {
+     "en": "40 buyer questions, four engines, a 90-day plan. Credited against your first month.",
+     "fr": "40 questions d'acheteurs, quatre moteurs, un plan à 90 jours. Déduit du premier mois."
+    }
+   },
+   {
+    "kicker": {
+     "en": "Plan",
+     "fr": "Offre"
+    },
+    "label": "GHOST",
+    "price": {
+     "en": "€2,500 / month",
+     "fr": "2 500 € / mois"
+    },
+    "change": {
+     "en": "1 source, 10 assets, monthly citation check on 10 questions.",
+     "fr": "1 source, 10 contenus, vérification mensuelle sur 10 questions."
+    }
+   },
+   {
+    "kicker": {
+     "en": "Recommended",
+     "fr": "Recommandé"
+    },
+    "label": "SWARM",
+    "price": {
+     "en": "€5,500 / month",
+     "fr": "5 500 € / mois"
+    },
+    "change": {
+     "en": "20 to 24 assets, schema and internal linking, monthly strategy call.",
+     "fr": "20 à 24 contenus, schema et maillage interne, appel stratégique mensuel."
+    }
+   },
+   {
+    "kicker": {
+     "en": "Scale",
+     "fr": "Échelle"
+    },
+    "label": "TITAN",
+    "price": {
+     "en": "from €12,000 / month",
+     "fr": "dès 12 000 € / mois"
+    },
+    "change": {
+     "en": "2+ sources, 28+ assets each, full tracking with competitors, off-site work.",
+     "fr": "2 sources ou plus, 28+ contenus chacune, suivi complet avec concurrents, travail hors site."
+    }
+   }
+  ],
+  "accent": 3,
+  "caption": {
+   "en": "No setup fees. Month to month with 30 days' notice. You own 100 percent of the content.",
+   "fr": "Sans frais d'installation. Au mois, avec 30 jours de préavis. Vous possédez 100 % des contenus."
+  }
+ },
+ "about-timeline": {
+  "kind": "timeline",
+  "title": {
+   "en": "From Fès to clients worldwide",
+   "fr": "De Fès aux clients du monde entier"
+  },
+  "events": [
+   {
+    "when": "859",
+    "label": {
+     "en": "al-Qarawiyyin opens",
+     "fr": "Ouverture d'al-Qarawiyyin"
+    },
+    "text": {
+     "en": "Fès starts copying, teaching and citing texts by name.",
+     "fr": "Fès commence à copier, enseigner et citer les textes par leur nom."
+    }
+   },
+   {
+    "when": {
+     "en": "Step 1",
+     "fr": "Étape 1"
+    },
+    "label": {
+     "en": "Customer retention",
+     "fr": "Rétention client"
+    },
+    "text": {
+     "en": "North American market: people stay with whoever answers at the right moment.",
+     "fr": "Marché nord-américain : on reste chez celui qui répond au bon moment."
+    }
+   },
+   {
+    "when": {
+     "en": "Step 2",
+     "fr": "Étape 2"
+    },
+    "label": {
+     "en": "Sales and BI",
+     "fr": "Ventes et BI"
+    },
+    "text": {
+     "en": "A useful answer earns attention a cold message never gets.",
+     "fr": "Une réponse utile obtient l'attention qu'un message à froid n'a jamais."
+    }
+   },
+   {
+    "when": {
+     "en": "Step 3",
+     "fr": "Étape 3"
+    },
+    "label": {
+     "en": "Automation",
+     "fr": "Automatisation"
+    },
+    "text": {
+     "en": "An n8n and Odoo pipeline does in hours what took weeks.",
+     "fr": "Un pipeline n8n et Odoo fait en heures ce qui prenait des semaines."
+    }
+   },
+   {
+    "when": {
+     "en": "Today",
+     "fr": "Aujourd'hui"
+    },
+    "label": "Echolith",
+    "text": {
+     "en": "Built in Fès, working with experts worldwide.",
+     "fr": "Né à Fès, au service d'experts du monde entier."
+    }
+   }
+  ],
+  "accent": 4,
+  "caption": {
+   "en": "The founder's path, set against the city the studio is named for.",
+   "fr": "Le parcours du fondateur, face à la ville qui inspire le nom du studio."
+  }
+ },
+ "thanks-next": {
+  "kind": "flow",
+  "title": {
+   "en": "What happens after you write to us",
+   "fr": "Ce qui se passe après votre message"
+  },
+  "nodes": [
+   {
+    "label": {
+     "en": "Received",
+     "fr": "Reçu"
+    },
+    "sub": {
+     "en": "Your details reach our inbox.",
+     "fr": "Vos informations arrivent dans notre boîte."
+    }
+   },
+   {
+    "label": {
+     "en": "We read your site",
+     "fr": "Nous lisons votre site"
+    },
+    "sub": {
+     "en": "Before we reply, so the call starts with something useful.",
+     "fr": "Avant de répondre, pour que l'appel commence par du concret."
+    }
+   },
+   {
+    "label": {
+     "en": "Times by email",
+     "fr": "Créneaux par e-mail"
+    },
+    "sub": {
+     "en": "You pick a 30-minute strategy call.",
+     "fr": "Vous choisissez un appel stratégique de 30 minutes."
+    }
+   }
+  ],
+  "accent": 2,
+  "caption": {
+   "en": "No automated sequence. A person reads your message and replies.",
+   "fr": "Pas de séquence automatique. Une personne lit votre message et répond."
+  }
+ },
+ "audit-next": {
+  "kind": "flow",
+  "title": {
+   "en": "How the AI Citation Audit runs",
+   "fr": "Le déroulé de l'audit de citations IA"
+  },
+  "nodes": [
+   {
+    "label": {
+     "en": "Fit check",
+     "fr": "Vérification"
+    },
+    "sub": {
+     "en": "An email to confirm the audit suits you.",
+     "fr": "Un e-mail pour confirmer que l'audit vous convient."
+    }
+   },
+   {
+    "label": {
+     "en": "The test",
+     "fr": "Le test"
+    },
+    "sub": {
+     "en": "40 buyer questions across four engines, logged.",
+     "fr": "40 questions d'acheteurs sur quatre moteurs, consignées."
+    }
+   },
+   {
+    "label": {
+     "en": "The report",
+     "fr": "Le rapport"
+    },
+    "sub": {
+     "en": "Delivered in five business days.",
+     "fr": "Livré en cinq jours ouvrés."
+    }
+   },
+   {
+    "label": {
+     "en": "Walkthrough",
+     "fr": "Restitution"
+    },
+    "sub": {
+     "en": "30 minutes on the report and the 90-day plan.",
+     "fr": "30 minutes sur le rapport et le plan à 90 jours."
+    }
+   }
+  ],
+  "accent": 2,
+  "caption": {
+   "en": "€490, credited in full against your first month on any plan.",
+   "fr": "490 €, déduits en totalité du premier mois, quelle que soit l'offre."
+  }
+ },
+ "login-flow": {
+  "kind": "flow",
+  "title": {
+   "en": "How client access works",
+   "fr": "Comment fonctionne l'accès client"
+  },
+  "nodes": [
+   {
+    "label": {
+     "en": "Invitation",
+     "fr": "Invitation"
+    },
+    "sub": {
+     "en": "We send a link to your account email.",
+     "fr": "Nous envoyons un lien à l'e-mail de votre compte."
+    }
+   },
+   {
+    "label": {
+     "en": "Sign in",
+     "fr": "Connexion"
+    },
+    "sub": {
+     "en": "Open the link from that inbox.",
+     "fr": "Ouvrez le lien depuis cette boîte."
+    }
+   },
+   {
+    "label": {
+     "en": "Workspace",
+     "fr": "Espace client"
+    },
+    "sub": {
+     "en": "Drafts, approvals, deliverables and citation reports.",
+     "fr": "Brouillons, validations, livrables et rapports de citations."
+    }
+   }
+  ],
+  "accent": 2,
+  "caption": {
+   "en": "Lost the invitation? Email us from your account address and we send a new link.",
+   "fr": "Invitation perdue ? Écrivez-nous depuis l'adresse du compte et nous renvoyons un lien."
+  }
+ },
+ "resources-path": {
+  "kind": "flow",
+  "title": {
+   "en": "A reading path, in order",
+   "fr": "Un parcours de lecture, dans l'ordre"
+  },
+  "nodes": [
+   {
+    "label": {
+     "en": "Understand",
+     "fr": "Comprendre"
+    },
+    "sub": {
+     "en": "GEO vs SEO for B2B",
+     "fr": "GEO ou SEO en B2B"
+    }
+   },
+   {
+    "label": {
+     "en": "Act",
+     "fr": "Agir"
+    },
+    "sub": {
+     "en": "How to get cited",
+     "fr": "Comment être cité"
+    }
+   },
+   {
+    "label": {
+     "en": "Measure",
+     "fr": "Mesurer"
+    },
+    "sub": {
+     "en": "How to measure citations",
+     "fr": "Mesurer les citations"
+    }
+   },
+   {
+    "label": {
+     "en": "Check",
+     "fr": "Vérifier"
+    },
+    "sub": {
+     "en": "The 27-check GEO Audit Checklist",
+     "fr": "La checklist d'audit GEO en 27 points"
+    }
+   }
+  ],
+  "accent": 2,
+  "caption": {
+   "en": "Start on the left if you are new to AI search; start at Measure if you already publish.",
+   "fr": "Commencez à gauche si la recherche IA est nouvelle pour vous ; commencez par Mesurer si vous publiez déjà."
+  }
+ },
+ "teardown-method": {
+  "kind": "flow",
+  "title": {
+   "en": "How a teardown is done",
+   "fr": "Comment se fait une analyse"
+  },
+  "nodes": [
+   {
+    "label": {
+     "en": "Fetch without scripts",
+     "fr": "Récupérer sans scripts"
+    },
+    "sub": {
+     "en": "Read the HTML a crawler receives.",
+     "fr": "Lire le HTML que reçoit un robot."
+    }
+   },
+   {
+    "label": {
+     "en": "Count, do not rate",
+     "fr": "Compter, pas noter"
+    },
+    "sub": {
+     "en": "Words, headings, schema types, Q and A pairs.",
+     "fr": "Mots, titres, types de schema, paires question-réponse."
+    }
+   },
+   {
+    "label": {
+     "en": "Ask buyer questions",
+     "fr": "Poser les questions"
+    },
+    "sub": {
+     "en": "What would a buyer want here? Is it said?",
+     "fr": "Que veut un acheteur ici ? Est-ce dit ?"
+    }
+   },
+   {
+    "label": {
+     "en": "Change first",
+     "fr": "À changer d'abord"
+    },
+    "sub": {
+     "en": "A short list ordered by effort and effect.",
+     "fr": "Une liste courte, par effort et effet."
+    }
+   }
+  ],
+  "accent": 3,
+  "caption": {
+   "en": "The same four steps for every page we read, ours included.",
+   "fr": "Les mêmes quatre étapes pour chaque page lue, les nôtres comprises."
+  }
+ },
+ "checklist-groups": {
+  "kind": "bars",
+  "tag": null,
+  "title": {
+   "en": "27 checks in five groups",
+   "fr": "27 points en cinq groupes"
+  },
+  "unit": {
+   "en": " checks",
+   "fr": " points"
+  },
+  "rows": [
+   {
+    "label": {
+     "en": "Access",
+     "fr": "Accès"
+    },
+    "value": 6
+   },
+   {
+    "label": {
+     "en": "Pages",
+     "fr": "Pages"
+    },
+    "value": 6
+   },
+   {
+    "label": {
+     "en": "Entity and trust",
+     "fr": "Entité et confiance"
+    },
+    "value": 6
+   },
+   {
+    "label": {
+     "en": "Structured data",
+     "fr": "Données structurées"
+    },
+    "value": 4
+   },
+   {
+    "label": {
+     "en": "Measurement",
+     "fr": "Mesure"
+    },
+    "value": 5
+   }
+  ],
+  "accent": 0,
+  "caption": {
+   "en": "Run them in this order. Access comes first: if a page cannot be fetched, nothing else counts.",
+   "fr": "Dans cet ordre. L'accès d'abord : si une page ne peut pas être récupérée, le reste ne compte pas."
+  }
+ },
+ "case-shape": {
+  "kind": "flow",
+  "title": {
+   "en": "How every case study is written",
+   "fr": "Comment chaque étude de cas est écrite"
+  },
+  "nodes": [
+   {
+    "label": {
+     "en": "Starting point",
+     "fr": "Point de départ"
+    },
+    "sub": {
+     "en": "The baseline citation check, dated.",
+     "fr": "La vérification de départ, datée."
+    }
+   },
+   {
+    "label": {
+     "en": "What we did",
+     "fr": "Ce que nous avons fait"
+    },
+    "sub": {
+     "en": "Sources, assets, changes, in order.",
+     "fr": "Sources, contenus, changements, dans l'ordre."
+    }
+   },
+   {
+    "label": {
+     "en": "What changed",
+     "fr": "Ce qui a changé"
+    },
+    "sub": {
+     "en": "Same questions, same engines, later runs.",
+     "fr": "Mêmes questions, mêmes moteurs, passages suivants."
+    }
+   },
+   {
+    "label": {
+     "en": "What did not",
+     "fr": "Ce qui n'a pas bougé"
+    },
+    "sub": {
+     "en": "Questions where nothing moved, and why we think so.",
+     "fr": "Les questions sans effet, et notre explication."
+    }
+   }
+  ],
+  "accent": 2,
+  "caption": {
+   "en": "No case study is published without the client's approval and the raw logs behind it.",
+   "fr": "Aucune étude de cas n'est publiée sans l'accord du client et les relevés bruts."
+  }
+ },
+ "audit-sample": {
+  "kind": "bars",
+  "tag": "example",
+  "max": 40,
+  "unit": " / 40",
+  "title": {
+   "en": "Sample report: questions where the brand is cited, by engine",
+   "fr": "Rapport type : questions où la marque est citée, par moteur"
+  },
+  "rows": [
+   {
+    "label": "ChatGPT",
+    "value": 6
+   },
+   {
+    "label": "Perplexity",
+    "value": 11
+   },
+   {
+    "label": "Gemini",
+    "value": 4
+   },
+   {
+    "label": {
+     "en": "Google AI Overviews",
+     "fr": "AI Overviews de Google"
+    },
+    "value": 3
+   }
+  ],
+  "accent": 1,
+  "caption": {
+   "en": "Example with invented numbers for a fictional brand. Your report shows the same view for your 40 questions, plus who is cited instead of you.",
+   "fr": "Exemple avec des chiffres inventés pour une marque fictive. Votre rapport montre la même vue pour vos 40 questions, avec les sources citées à votre place."
+  }
+ },
+ "measure-trend": {
+  "kind": "line",
+  "tag": "example",
+  "ymax": 10,
+  "title": {
+   "en": "Citation rate over six monthly runs, ten questions",
+   "fr": "Taux de citation sur six passages mensuels, dix questions"
+  },
+  "x": [
+   {
+    "en": "Run 1",
+    "fr": "Passage 1"
+   },
+   "2",
+   "3",
+   "4",
+   "5",
+   "6"
+  ],
+  "series": [
+   {
+    "name": {
+     "en": "You",
+     "fr": "Vous"
+    },
+    "values": [
+     1,
+     2,
+     2,
+     3,
+     4,
+     4
+    ]
+   },
+   {
+    "name": {
+     "en": "Main competitor",
+     "fr": "Concurrent principal"
+    },
+    "values": [
+     5,
+     5,
+     4,
+     4,
+     4,
+     3
+    ]
+   }
+  ],
+  "accent": 0,
+  "caption": {
+   "en": "Example data. Read the trend across runs, not one month: run 3 looks flat, runs 4 to 6 show the change.",
+   "fr": "Données d'exemple. Lisez la tendance sur plusieurs passages, pas un mois : le passage 3 semble plat, les passages 4 à 6 montrent le changement."
+  }
+ }
+}

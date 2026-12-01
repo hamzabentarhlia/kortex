@@ -1475,7 +1475,7 @@ def draw_icons(body):
     return re.sub(r'<div class="glass audience">.*?<div class="card-icon">.*?</div>', block, body, flags=re.S)
 
 
-FORCE_STACK = {"story-title", "source-title", "receive-title", "samples-title", "steps-title", "who-title", "how-title", "labnotes-title"}
+FORCE_STACK = {"answers-title", "ladder-title", "name-title", "story-title", "source-title", "receive-title", "samples-title", "steps-title", "who-title", "how-title", "labnotes-title"}
 
 
 INVERT_SECTION = {
