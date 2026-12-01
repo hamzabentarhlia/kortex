@@ -2,7 +2,13 @@
 .sdw-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .sdw-src{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-muted)}
 .sdw-src svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
-.sd-row{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr 1fr;gap:12px;align-items:start}
+.sd-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(272px,312px);gap:14px;align-items:start;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 16px;scrollbar-width:thin;overscroll-behavior-x:contain;cursor:grab}
+.sd-row.is-grab{cursor:grabbing;scroll-snap-type:none}
+.sd{scroll-snap-align:start}
+.sd-vid{margin:-15px -15px 4px;border-radius:var(--v-r) var(--v-r) 0 0;border:0;border-bottom:1px solid var(--line)}
+.sd-vid .vid-btn{width:44px;height:44px;top:8px;right:8px}
+.js .vx .sd-row[data-fan].is-ready .sd{transform:translate(var(--fx,0px),var(--fy,0px)) rotate(var(--fr,0deg));transition:opacity .3s var(--ease),transform 1s var(--ease-out);transition-delay:0s,calc(380ms + var(--fi,0) * 80ms)}
+.js .vx.is-in .sd-row[data-fan].is-ready .sd{transform:none}
 .sd{display:grid;gap:9px;align-content:start;padding:15px;border:1px solid var(--line-strong);border-radius:var(--v-r);background:var(--surface);box-shadow:var(--v-shadow);font-size:13px;line-height:1.5;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
 .sd:nth-child(even){margin-top:26px}
 @media (hover:hover) and (pointer:fine){.sd:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--chip-line);box-shadow:var(--v-glow),var(--v-shadow)}}
@@ -27,4 +33,4 @@
 .sd-subj small{font-size:11px;font-weight:500;color:var(--ink-muted)}
 .sd-script li{display:grid;grid-template-columns:auto 1fr;gap:8px;color:var(--ink-muted)}
 .sd-script li span{font:500 11px/1.9 var(--ff-mono);color:var(--ink-muted)}
-@media (max-width:1100px){.sd-row{grid-template-columns:repeat(5,minmax(240px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}.sd{scroll-snap-align:start}.sd:nth-child(even){margin-top:0}}
+@media (max-width:1100px){.sd:nth-child(even){margin-top:0}}

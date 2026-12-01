@@ -197,8 +197,6 @@ a.glass:hover{border-color:var(--line-strong);transform:translateY(-2px)}
 .prose code{word-break:break-all}
 .prose pre{max-width:100%;overflow-x:auto;padding:18px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--bg-sunk);font-size:13.5px;line-height:1.55}
 .prose pre code{padding:0;background:none;word-break:normal}
-@view-transition{navigation:auto}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.28s}
 :root{interpolate-size:allow-keywords}
 .faq details::details-content{block-size:0;overflow:hidden;transition:block-size .35s var(--ease),content-visibility .35s allow-discrete}
 .faq details[open]::details-content{block-size:auto}

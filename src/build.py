@@ -1460,13 +1460,22 @@ def highlight_headings(body):
     return re.sub(r'(<div (?:data-n="\d+" )?class="section-head[^"]*"[^>]*>.*?<h2 [^>]*>)([^<]*?)</h2>', one, body, flags=re.S)
 
 
+def echo_headings(body):
+    def one(m):
+        if "data-g=" in m.group(2):
+            return m.group(0)
+        text = html.escape(html.unescape(strip_tags(m.group(3))).strip(), quote=True)
+        return f'{m.group(1)}<h2{m.group(2)} data-g="{text}">{m.group(3)}</h2>'
+    return re.sub(r'(<div (?:data-n="\d+" )?class="section-head[^"]*"[^>]*>(?:(?!</div>).)*?)<h2([^>]*)>(.*?)</h2>', one, body, flags=re.S)
+
+
 def draw_icons(body):
     def block(m):
         return re.sub(r"<(path|circle|rect|line|polyline|polygon)\b", r'<\1 pathLength="1"', m.group(0))
     return re.sub(r'<div class="glass audience">.*?<div class="card-icon">.*?</div>', block, body, flags=re.S)
 
 
-FORCE_STACK = {"samples-title", "steps-title", "who-title", "how-title", "labnotes-title"}
+FORCE_STACK = {"story-title", "source-title", "receive-title", "samples-title", "steps-title", "who-title", "how-title", "labnotes-title"}
 
 
 INVERT_SECTION = {
@@ -2043,8 +2052,10 @@ def render(lang, pid, critical, css_v, js_v):
     body = split_headline(body)
     body = mark_wins(body)
     body = highlight_headings(body)
+    body = echo_headings(body)
     body = draw_icons(body)
-    body = body.replace('<div class="sd-row">', '<div class="sd-row" data-module="rowdrag" tabindex="0" role="region" aria-label="Sample assets, scroll sideways">')
+    row_label = {"en": "Sample assets, drag or use the arrow keys", "fr": "Exemples de contenus, faites glisser ou utilisez les flèches"}[lang]
+    body = re.sub(r'<div class="sd-row"( data-fan)?>', lambda m: f'<div class="sd-row"{m.group(1) or ""} data-module="rowdrag" data-verb="drag" tabindex="0" role="region" aria-label="{row_label}">', body)
     body = hiw_logs(body, lang, pid)
     direction = ""
     band = "" if meta.get("band") == "no" else cta_band(lang, invert=not has_invert)

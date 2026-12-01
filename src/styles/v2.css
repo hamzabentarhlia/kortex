@@ -141,7 +141,6 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opa
 .toc a[aria-current=true]{border-inline-start-color:transparent}
 .icon-btn{width:44px;height:44px}
 
-::view-transition-old(root),::view-transition-new(root){animation-duration:240ms}
 @keyframes kx-live{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
 @media (prefers-reduced-motion:no-preference){.vx-chip::before,.pt-st-live::before{animation:kx-live 2.4s ease-in-out infinite}}
 .tab-hidden *,.tab-hidden *::before,.tab-hidden *::after{animation-play-state:paused!important}

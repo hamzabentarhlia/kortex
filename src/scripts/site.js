@@ -278,6 +278,12 @@ function initHeroDepth() {
   }, { passive: true });
 }
 
+function initCursor() {
+  if (reduceMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const v = new URL(import.meta.url).search;
+  import('/assets/js/cursor.js' + v).then((m) => m.init()).catch(() => { });
+}
+
 function initPrefill() {
   const nf = document.querySelector('[data-nf-path]');
   if (nf) nf.textContent = 'echolith.studio' + location.pathname;
@@ -761,5 +767,6 @@ initFinder();
 initSlide();
 initModules();
 initThanks();
+initCursor();
 const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1));
 [initStory, initCalc, initCal, initTracking, initPlanView, initPointerFx, initTicks, initTyping, initHeroDepth].forEach((fn) => idle(() => fn()));

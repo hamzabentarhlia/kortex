@@ -5,7 +5,7 @@
   --line:rgb(237 230 218/.10);--line-strong:rgb(237 230 218/.20);
   --accent:#FF5A1F;--accent-hover:#FF7A47;--on-accent:#0E0F11;--accent-text:#FF5A1F;
   --success:#8FD3A8;
-  --glow:rgb(255 90 31/.28);--glow-soft:rgb(255 90 31/.12);
+  --glow:rgb(255 90 31/.28);--glow-soft:rgb(255 90 31/.09);
   --grain-opacity:.05;
   --highlight:rgb(237 230 218/.05);
   --chip-bg:rgb(255 90 31/.12);--chip-line:rgb(255 122 71/.5);
@@ -29,7 +29,7 @@
   --line:rgb(14 15 17/.12);--line-strong:rgb(14 15 17/.22);
   --accent-text:#B8360A;
   --success:#2F6B47;
-  --glow:rgb(255 90 31/.18);--glow-soft:rgb(255 90 31/.08);
+  --glow:rgb(255 90 31/.18);--glow-soft:rgb(255 90 31/.045);
   --grain-opacity:.035;
   --highlight:rgb(255 255 255/.55);
   --chip-bg:rgb(255 90 31/.10);--chip-line:rgb(184 54 10/.4);
@@ -46,7 +46,7 @@
     --line:rgb(14 15 17/.12);--line-strong:rgb(14 15 17/.22);
     --accent-text:#B8360A;
     --success:#2F6B47;
-    --glow:rgb(255 90 31/.18);--glow-soft:rgb(255 90 31/.08);
+    --glow:rgb(255 90 31/.18);--glow-soft:rgb(255 90 31/.045);
     --grain-opacity:.035;
     --highlight:rgb(255 255 255/.55);
     --chip-bg:rgb(255 90 31/.10);--chip-line:rgb(184 54 10/.4);
