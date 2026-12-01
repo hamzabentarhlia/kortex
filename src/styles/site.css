@@ -218,7 +218,6 @@ a.glass:hover{border-color:var(--line-strong);transform:translateY(-2px)}
 .tilt:hover{border-color:var(--line-strong)}
 .cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgb(255 107 91/.10),transparent);pointer-events:none;z-index:1;will-change:transform}
 :root[data-theme=light] .cursor-glow{display:none}
-@media (prefers-color-scheme:light){:root:not([data-theme]) .cursor-glow{display:none}}
 .ambient::before{animation:drift1 22s ease-in-out infinite alternate}
 .ambient::after{animation:drift2 26s ease-in-out infinite alternate}
 @keyframes drift1{to{transform:translate(-60px,40px) scale(1.08)}}

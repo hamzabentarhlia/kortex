@@ -7,7 +7,7 @@ export function init(host) {
   const ctx = cv.getContext('2d');
   if (!ctx) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  let w = 0, h = 0, nodes = [], raf = 0, visible = true, ink = '244,237,227';
+  let w = 0, h = 0, nodes = [], raf = 0, visible = true, ink = '238,242,250';
   const pointer = { x: -999, y: -999 };
 
   const readInk = () => {

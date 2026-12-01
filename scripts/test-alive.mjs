@@ -74,7 +74,14 @@ for (const scheme of ['light', 'dark']) {
   await page.reload({ waitUntil: 'domcontentloaded' });
   check(`theme (${scheme}): choice is set before first paint on reload`, await page.evaluate(() => !!document.documentElement.dataset.theme));
   const metas = await page.evaluate(() => [...document.querySelectorAll('meta[name=theme-color]')].length);
-  check(`theme (${scheme}): two theme-color metas`, metas === 2);
+  check(`theme (${scheme}): one theme-color meta`, metas === 1);
+  await ctx.close();
+}
+
+{
+  const { ctx, page } = await open('/', { colorScheme: 'light' });
+  const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  check('theme: dark by default even when the OS prefers light', bg === 'rgb(11, 19, 39)', bg);
   await ctx.close();
 }
 

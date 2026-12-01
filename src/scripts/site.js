@@ -39,24 +39,16 @@ function initModules() {
 function currentTheme() {
   const set = root.dataset.theme;
   if (set) return set;
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  return 'dark';
 }
 
-const THEME_COLORS = { light: '#F4EDE3', dark: '#0B1327' };
+const THEME_COLORS = { light: '#F5F7FB', dark: '#0B1327' };
 
 function syncThemeColor(theme) {
   document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.setAttribute('content', THEME_COLORS[theme]); });
 }
 
 function initTheme() {
-  if (!root.dataset.theme) {
-    const mq = window.matchMedia('(prefers-color-scheme: light)');
-    mq.addEventListener('change', () => {
-      if (root.dataset.theme) return;
-      document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(currentTheme() === 'light')));
-      syncThemeColor(currentTheme());
-    });
-  }
   syncThemeColor(currentTheme());
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     const sync = () => btn.setAttribute('aria-pressed', String(currentTheme() === 'light'));
