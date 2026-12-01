@@ -226,7 +226,7 @@ def linechart(f, lang):
         is_acc = si == f.get("accent", 0)
         body += f'<polyline class="fx-l{" fx-acc-l" if is_acc else " fx-l2"}" pathLength="1" style="--i:{si}" points="{pts}"/>'
         last = [(i, v) for i, v in enumerate(s["values"]) if v is not None][-1]
-        body += f'<text class="fx-s" x="{min(990, 70 + last[0] * step):.1f}" y="{300 - 260 * last[1] / ymax - 10:.1f}" text-anchor="end">{esc(tx(s["name"], lang))}</text>'
+        body += f'<text class="fx-s" x="{min(990, 70 + last[0] * step):.1f}" y="{300 - 260 * last[1] / ymax + (-12 if is_acc else 24):.1f}" text-anchor="end">{esc(tx(s["name"], lang))}</text>'
     wide = svg("0 0 1000 340", body, tx(f["title"], lang), desc_of(f, lang), "fx-wide")
     narrow = svg("0 0 1000 340", body, tx(f["title"], lang), desc_of(f, lang), "fx-narrow fx-scale")
     return wide + narrow
@@ -315,4 +315,4 @@ def make(fid):
     return render
 
 
-VISUALS = {"fig-" + k: make(k) for k in DATA}
+VISUALS = {"fig-" + k: make(k) for k in list(DATA) + ["proof-chart"]}

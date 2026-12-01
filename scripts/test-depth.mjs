@@ -169,19 +169,26 @@ async function open(path, opts = {}) {
 }
 {
   const { ctx, page, errors } = await open('/how-it-works/');
-  const fill = page.locator('.hl-fill i').first();
-  await page.locator('.hl').scrollIntoViewIfNeeded();
-  const read = () => page.evaluate(() => getComputedStyle(document.querySelector('.hl')).getPropertyValue('--p'));
+  await page.locator('.story').scrollIntoViewIfNeeded();
+  await page.waitForSelector('.story.is-live');
+  const read = () => page.evaluate(() => getComputedStyle(document.querySelector('.story')).getPropertyValue('--p'));
+  const top = await page.evaluate(() => document.querySelector('.story-track').getBoundingClientRect().top + scrollY);
+  await page.evaluate((y) => scrollTo({ top: y + 200, behavior: 'instant' }), top);
+  await page.waitForTimeout(300);
   const a = await read();
-  await page.mouse.wheel(0, 900);
-  await page.waitForTimeout(700);
+  await page.evaluate((y) => scrollTo({ top: y + 1800, behavior: 'instant' }), top);
+  await page.waitForTimeout(300);
   const b = await read();
-  check('how it works: pipeline progress follows the scroll', a !== b, `${a} to ${b}`);
-  check('how it works: five stages', (await page.locator('.hl-station').count()) === 5);
+  const pinned = await page.evaluate(() => getComputedStyle(document.querySelector('.story-stage')).position);
+  check('how it works: scroll story progress follows the scroll on a pinned stage', a !== b && pinned === 'sticky', `${a} to ${b}, ${pinned}`);
+  check('how it works: five stages', (await page.locator('.sy-step').count()) === 5);
+  check('how it works: pipeline figure names the tools', /Whisper/.test(await page.locator('.fig-flow').first().textContent()));
   check('how it works: no console errors', errors.length === 0, errors.join(' | '));
   await ctx.close();
   const r = await open('/how-it-works/', { reducedMotion: 'reduce' });
-  check('how it works reduced motion: stages not pinned', (await r.page.evaluate(() => getComputedStyle(document.querySelector('.hl-sticky')).position)) === 'static');
+  await r.page.locator('.story').scrollIntoViewIfNeeded();
+  await r.page.waitForTimeout(600);
+  check('how it works reduced motion: story not pinned, finished diagram shown', (await r.page.evaluate(() => getComputedStyle(document.querySelector('.story-stage')).position)) === 'static' && !(await r.page.evaluate(() => document.querySelector('.story').classList.contains('is-live'))));
   await r.ctx.close();
 }
 {

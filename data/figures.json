@@ -795,5 +795,69 @@
    "en": "Example data. Read the trend across runs, not one month: run 3 looks flat, runs 4 to 6 show the change.",
    "fr": "Données d'exemple. Lisez la tendance sur plusieurs passages, pas un mois : le passage 3 semble plat, les passages 4 à 6 montrent le changement."
   }
+ },
+ "geo-vs-seo": {
+  "kind": "anatomy",
+  "title": {
+   "en": "What changed for B2B, and what did not",
+   "fr": "Ce qui a changé en B2B, et ce qui n'a pas changé"
+  },
+  "blocks": [
+   {
+    "label": {
+     "en": "Crawl, index, snippet",
+     "fr": "Exploration, index, extrait"
+    },
+    "note": {
+     "en": "Unchanged. Google lists no extra technical requirement for AI Overviews or AI Mode.",
+     "fr": "Inchangé. Google n'exige aucune condition technique en plus pour AI Overviews ou AI Mode."
+    }
+   },
+   {
+    "label": {
+     "en": "Quality systems",
+     "fr": "Systèmes de qualité"
+    },
+    "note": {
+     "en": "Unchanged. The same core ranking and quality systems sit underneath.",
+     "fr": "Inchangé. Les mêmes systèmes de classement et de qualité sont en dessous."
+    }
+   },
+   {
+    "label": {
+     "en": "One question, many searches",
+     "fr": "Une question, plusieurs recherches"
+    },
+    "note": {
+     "en": "Changed. Query fan-out can surface your page for a sub-question.",
+     "fr": "Changé. Le query fan-out peut faire ressortir votre page sur une sous-question."
+    }
+   },
+   {
+    "label": {
+     "en": "Worth retrieving",
+     "fr": "Valoir d'être récupéré"
+    },
+    "note": {
+     "en": "Changed. Specific, first-hand pages get picked as supporting links.",
+     "fr": "Changé. Les pages précises et de première main deviennent des liens de soutien."
+    }
+   },
+   {
+    "label": {
+     "en": "Measurement",
+     "fr": "Mesure"
+    },
+    "note": {
+     "en": "Changed. Search Console counts AI features under Web; other engines need a manual log.",
+     "fr": "Changé. Search Console compte les fonctions IA sous Web ; les autres moteurs demandent un relevé manuel."
+    }
+   }
+  ],
+  "accent": 2,
+  "caption": {
+   "en": "The bottom two layers are the same SEO foundation. The top three are where a B2B team's work changes.",
+   "fr": "Les deux couches du bas sont le même socle SEO. Les trois du haut sont là où le travail d'une équipe B2B change."
+  }
  }
 }

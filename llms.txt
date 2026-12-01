@@ -33,9 +33,11 @@ Founder: Hamza Bentarhlia. Contact: contact@echolith.studio. Book a strategy cal
 - [Answer-first content](https://echolith.studio/glossary/answer-first-content/): Answer-first content opens each page or section with a direct, complete answer before adding detail. Why AI engines quote it more easily.
 - [Citation](https://echolith.studio/glossary/citation/): A citation is the link an AI answer shows to its source. How it differs from being named, why it matters for your brand, and how to log it each month.
 - [Citation rate](https://echolith.studio/glossary/citation-rate/): Citation rate is the share of tracked questions for which an AI engine names or links your brand in its answer. How it is measured and why it varies.
+- [Citation share](https://echolith.studio/glossary/citation-share/): Citation share is the portion of sources AI answers link for your buyer questions that point to your pages. How to count it, and how it differs from rate.
 - [Content decay](https://echolith.studio/glossary/content-decay/): Content decay is the slow loss of accuracy, relevance and visibility of a page over time. Why it matters for citations and how to review.
 - [E-E-A-T](https://echolith.studio/glossary/e-e-a-t/): E-E-A-T stands for experience, expertise, authoritativeness and trustworthiness. What Google says it is, what it is not, and how to show it on a B2B site.
 - [Entity](https://echolith.studio/glossary/entity/): An entity is a person, company, product, place or concept that a machine can identify without ambiguity. Why consistent entities help AI engines cite you.
+- [Entity consistency](https://echolith.studio/glossary/entity-consistency/): Entity consistency means describing your company the same way everywhere: name, founder, city, offer. Why machines need it, and an hour-long check.
 - [Generative Engine Optimization (GEO)](https://echolith.studio/glossary/generative-engine-optimization/): Generative Engine Optimization (GEO) structures content so AI answer engines can understand it, quote it and name you as the source. Definition, examples.
 - [Google AI Overviews](https://echolith.studio/glossary/ai-overviews/): Google AI Overviews are AI-written summaries shown at the top of some Google results, with links to the sources used. How they affect visibility.
 - [Grounding](https://echolith.studio/glossary/grounding/): Grounding anchors an AI answer in retrieved, checkable sources. Why answers show citations, and what it means for the pages you publish and update.
@@ -49,6 +51,7 @@ Founder: Hamza Bentarhlia. Contact: contact@echolith.studio. Book a strategy cal
 - [Schema markup](https://echolith.studio/glossary/schema-markup/): Schema markup is structured data that tells machines what a page contains: an article, a product, an FAQ, an organization. Why it helps AI and search.
 - [Search Engine Optimization (SEO)](https://echolith.studio/glossary/search-engine-optimization/): Search Engine Optimization (SEO) makes pages easy for search engines to crawl, understand and rank. Why it still matters when AI engines answer questions.
 - [Share of model](https://echolith.studio/glossary/share-of-model/): Share of model is a loose term for how often an AI model names or cites a brand next to others. A plain way to compute it, and why decimals mislead.
+- [Source authority](https://echolith.studio/glossary/source-authority/): Source authority is how far an engine can trust a source on a subject. What engines say about it, the signals a reader can see, and what you can change.
 - [Topical authority](https://echolith.studio/glossary/topical-authority/): Topical authority is the degree to which search and AI engines see a site as a reliable source on a subject, built by covering it deeply and consistently.
 - [Zero-click search](https://echolith.studio/glossary/zero-click-search/): Zero-click search is a search that ends on the results page or in the answer, with no visit to a site. What it changes for content.
 

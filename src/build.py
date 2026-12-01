@@ -613,6 +613,24 @@ PROOF_TEXT = {
 }
 
 
+PROOF_CHART_TEXT = {
+    "en": ("Questions where echolith.studio is cited, by monthly run", "No runs logged yet", "The first monthly run of the 40-question test on our own site appears here, with the raw log below it.", "Run", "Real data from the log below. Empty until the first run is logged; nothing here is estimated."),
+    "fr": ("Questions où echolith.studio est cité, par passage mensuel", "Aucun passage consigné pour l'instant", "Le premier passage mensuel du test à 40 questions sur notre propre site s'affichera ici, avec le relevé brut en dessous.", "Passage", "Données réelles issues du relevé ci-dessous. Vide jusqu'au premier passage consigné ; rien n'est estimé ici."),
+}
+
+
+def proof_chart(lang):
+    t = PROOF_CHART_TEXT[lang]
+    runs = PROOF["runs"]
+    dates = sorted({r["date"] for r in runs})
+    engines = sorted({r["engine"] for r in runs})
+    series = [{"name": e, "values": [sum(1 for r in runs if r["date"] == d and r["engine"] == e and r["cited"]) for d in dates]} for e in engines]
+    xs = dates or [f"{t[3]} {i}" for i in range(1, 7)]
+    fig = {"kind": "line", "tag": "real" if runs else None, "ymax": 40, "title": t[0], "x": xs, "series": series, "empty": t[1], "empty_sub": t[2], "caption": t[4], "accent": 0}
+    visuals.figs.DATA["proof-chart"] = fig
+    return visuals.render("fig-proof-chart", lang) if "fig-proof-chart" in visuals.REGISTRY else ""
+
+
 def proof_log(lang):
     t = PROOF_TEXT.get(lang, PROOF_TEXT["en"])
     runs = PROOF["runs"]
@@ -1105,6 +1123,23 @@ def labnotes_block(lang):
     )
 
 GLOSS_EXTRA = json.loads((DATA_DIR / "glossary-extra.json").read_text(encoding="utf-8"))
+GLOSS_TABLE = json.loads((DATA_DIR / "glossary-table.json").read_text(encoding="utf-8"))
+GT_TEXT = {"en": ("Term", "Means", "Example", "Why AI cares", "The term at a glance"), "fr": ("Terme", "Signifie", "Exemple", "Pourquoi l'IA y tient", "Le terme en bref")}
+
+
+def gloss_table(lang, pid, meta):
+    slug = pid.split("/", 1)[1]
+    ex = GLOSS_TABLE.get(slug, {}).get(lang)
+    why = GLOSS_EXTRA.get(slug, {}).get(lang)
+    if not ex or not why:
+        return ""
+    t = GT_TEXT[lang]
+    term = strip_tags(meta.get("h1", meta["title"]))
+    means = meta.get("summary", meta["description"])
+    return (
+        f'<div class="table-wrap gl-table"><table><caption>{t[4]}</caption><thead><tr><th scope="col">{t[0]}</th><th scope="col">{t[1]}</th><th scope="col">{t[2]}</th><th scope="col">{t[3]}</th></tr></thead>'
+        f"<tbody><tr><td>{html.escape(term)}</td><td>{html.escape(means)}</td><td>{html.escape(ex)}</td><td>{html.escape(why)}</td></tr></tbody></table></div>\n"
+    )
 TAXONOMY = json.loads((DATA_DIR / "taxonomy.json").read_text(encoding="utf-8"))
 SOURCE_MIX = json.loads((DATA_DIR / "source-mix.json").read_text(encoding="utf-8"))
 
@@ -1428,6 +1463,8 @@ def hiw_logs(body, lang, pid):
 def mark_wins(body):
     def table(m):
         tb = m.group(0)
+        if 'class="win"' in tb:
+            return tb
         heads = re.findall(r"<th[^>]*>(.*?)</th>", tb.split("<tbody", 1)[0], flags=re.S)
         idx = next((i for i, h in enumerate(heads) if "echolith" in strip_tags(h).lower()), None)
         feat = idx is None and 'class="is-featured"' in tb
@@ -1447,6 +1484,33 @@ def mark_wins(body):
         head, _, rest = tb.partition("<tbody")
         rest = re.sub(r"<tr>.*?</tr>", row, rest, flags=re.S)
         return head + "<tbody" + rest
+    return re.sub(r"<table\b.*?</table>", table, body, flags=re.S)
+
+
+WIN_TEXT = {"en": "better fit", "fr": "meilleure option"}
+
+
+def data_tables(body, lang):
+    def table(m):
+        tb = m.group(0)
+        if re.match(r"<table[^>]*class=", tb):
+            return tb
+        head, sep, rest = tb.partition("<tbody")
+        labels = [strip_tags(h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", head, flags=re.S)]
+        def row(r):
+            cells = re.findall(r"<t[dh][^>]*>.*?</t[dh]>", r.group(0), flags=re.S)
+            out = []
+            for i, c in enumerate(cells):
+                if i == 0 and c.startswith("<td"):
+                    c = re.sub(r"^<td([^>]*)>(.*)</td>$", r'<th scope="row"\1>\2</th>', c, flags=re.S)
+                elif c.startswith("<td") and i < len(labels):
+                    c = c.replace("<td", f'<td data-label="{html.escape(labels[i], quote=True)}"', 1)
+                if 'class="win"' in c.split(">", 1)[0]:
+                    c = c[: c.rfind("</td>")] + f'<span class="visually-hidden"> ({WIN_TEXT[lang]})</span></td>'
+                out.append(c)
+            return "<tr>" + "".join(out) + "</tr>"
+        rest = re.sub(r"<tr>.*?</tr>", row, rest, flags=re.S)
+        return head.replace("<table", '<table class="dt"', 1) + sep + rest
     return re.sub(r"<table\b.*?</table>", table, body, flags=re.S)
 
 
@@ -1475,7 +1539,7 @@ def draw_icons(body):
     return re.sub(r'<div class="glass audience">.*?<div class="card-icon">.*?</div>', block, body, flags=re.S)
 
 
-FORCE_STACK = {"answers-title", "ladder-title", "name-title", "story-title", "source-title", "receive-title", "samples-title", "steps-title", "who-title", "how-title", "labnotes-title"}
+FORCE_STACK = {"answers-title", "climb-title", "name-title", "story-title", "source-title", "receive-title", "samples-title", "steps-title", "who-title", "how-title", "labnotes-title"}
 
 
 INVERT_SECTION = {
@@ -1563,7 +1627,7 @@ def resolve(body, lang):
     body = body.replace("{{teaser}}", teaser_block(lang, "teaser"))
     body = body.replace("{{calc}}", calc_block(lang))
     body = body.replace("{{checklist_items}}", checklist_items(lang))
-    body = body.replace("{{proof_log}}", proof_log(lang)).replace("{{proof_screens}}", proof_screens(lang)).replace("{{proof_changelog}}", proof_changelog(lang)).replace("{{case_studies}}", case_studies(lang))
+    body = body.replace("{{proof_chart}}", proof_chart(lang)).replace("{{proof_log}}", proof_log(lang)).replace("{{proof_screens}}", proof_screens(lang)).replace("{{proof_changelog}}", proof_changelog(lang)).replace("{{case_studies}}", case_studies(lang))
     body = body.replace("{{checklist_form_top}}", checklist_form(lang, "top")).replace("{{checklist_form_bottom}}", checklist_form(lang, "bottom"))
     body = body.replace("@@contact_action", CONTACT_ACTION).replace("@@leads_action", LEADS_ACTION)
     body = body.replace("@@linkedin", LINKEDIN)
@@ -1628,6 +1692,8 @@ def listing(lang, hub):
 
 
 def article_wrap(lang, pid, meta, body):
+    if meta.get("kind") == "term":
+        body = gloss_table(lang, pid, meta) + body
     t = LIST_TEXT[lang]
     hub = pid.split("/")[0]
     hub_label = UI[lang].get(hub, hub)
@@ -2051,6 +2117,7 @@ def render(lang, pid, critical, css_v, js_v):
     body, has_invert = anatomy(body, pid)
     body = split_headline(body)
     body = mark_wins(body)
+    body = data_tables(body, lang)
     body = highlight_headings(body)
     body = echo_headings(body)
     body = draw_icons(body)
