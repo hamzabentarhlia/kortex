@@ -16,6 +16,7 @@ Founder: Hamza Bentarhlia. Contact: contact@echolith.studio. Book a strategy cal
 - [Pricing](https://echolith.studio/pricing/): Echolith plans: GHOST €2,500, SWARM €5,500 and TITAN from €12,000 per month. A monthly citation check in every plan, no setup fees, 30 days' notice.
 - [AI Citation Audit](https://echolith.studio/audit/): A €490 audit that tests your brand on 40 real buyer questions in ChatGPT, Perplexity, Gemini and Google AI Overviews. Delivered in 5 business days.
 - [The GEO Audit Checklist](https://echolith.studio/checklist/): The 27 checks we run before any engagement, across access, pages, entity and trust, structured data and measurement. Read the list, get the PDF.
+- [The echo test](https://echolith.studio/stone/): Paste a paragraph and see how citation-ready it is: direct answer, specific claims, named sources, numbers with context, question headings. Runs in your browser.
 - [Citation log](https://echolith.studio/proof/): Our own AI citation log: the 40-question method, a dated results table and a changelog of what we changed on echolith.studio. Published as we run it.
 - [Solutions](https://echolith.studio/solutions/): Echolith works for B2B companies, creators and e-commerce brands, starting from a blog post, video, podcast or webinar. Find the entry point that fits you.
 - [GEO for B2B companies](https://echolith.studio/solutions/b2b/): For SaaS, consulting, agencies and industrial firms. Echolith turns your expertise into content that AI engines cite while buyers build their shortlist.

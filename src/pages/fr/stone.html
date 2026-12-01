@@ -1,0 +1,52 @@
+title: Le test d'écho : les moteurs d'IA reprendront-ils votre texte ? | Echolith
+description: Collez un paragraphe et voyez s'il est prêt à être cité : réponse directe, affirmations précises, sources nommées, chiffres en contexte. Tout se passe dans votre navigateur.
+h1: Le test d'écho
+crumb: Le test d'écho
+---
+<section class="page-hero" aria-labelledby="et-h1">
+<div class="wrap">
+<span class="eyebrow">Le test d'écho</span>
+<h1 id="et-h1" class="display">Les moteurs d'IA reprendront-ils ce paragraphe ?</h1>
+<p class="hero-lead">Collez un paragraphe que vous avez écrit. La page le vérifie selon cinq règles simples de « citabilité » et montre quoi corriger. Tout se passe dans votre navigateur : rien de ce que vous collez n'est envoyé.</p>
+</div>
+</section>
+<section class="section et-sec" aria-labelledby="et-tool-title" style="padding-top:0">
+<div class="wrap">
+<h2 id="et-tool-title" class="visually-hidden">Lancer le test</h2>
+<form class="et glass" data-module="echotest" data-ix="et" data-lang="fr" novalidate>
+<label class="et-label" for="et-text">Votre paragraphe, ou une courte section de page avec son titre</label>
+<textarea id="et-text" name="text" rows="9" maxlength="6000" spellcheck="true" placeholder="À quelle fréquence une PME industrielle doit-elle revoir ses fournisseurs ? Revoyez les fournisseurs critiques chaque trimestre et les autres une fois par an..."></textarea>
+<div class="et-actions"><button class="btn btn-primary" type="submit">Lancer le test d'écho</button><button class="btn btn-ghost" type="button" data-et-sample>Essayer un exemple</button><span class="et-count" data-et-count>0 mot</span></div>
+<noscript><p class="et-note">Le test d'écho a besoin de JavaScript pour noter votre texte. Les cinq règles sont dans le tableau ci-dessous : vous pouvez noter un paragraphe à la main.</p></noscript>
+<div class="et-out" data-et-out hidden>
+<div class="et-score" aria-live="polite"><span class="et-n" data-et-score>0</span><span class="et-of">/ 10</span><p data-et-verdict></p></div>
+<ol class="et-checks" data-et-checks></ol>
+<div class="et-mark-wrap"><p class="et-label">Votre texte, avec ce que le test a trouvé</p><div class="et-mark" data-et-mark></div><p class="et-legend"><span class="et-k et-k-ans">Réponse d'ouverture</span><span class="et-k et-k-num">Chiffre en contexte</span><span class="et-k et-k-src">Source nommée</span><span class="et-k et-k-q">Titre en question</span></p></div>
+</div>
+</form>
+<div class="et-next" data-et-next hidden>
+<div class="glass card"><span class="kicker">Étape suivante</span><h3>Envie du vrai test, sur les vrais moteurs ?</h3><p>L'audit de citations IA pose 40 de vos questions d'acheteurs à ChatGPT, Perplexity, Gemini et AI Overviews de Google, et dit quoi corriger d'abord. 490 €, déduits de votre premier mois.</p><a class="btn btn-primary" href="@audit" data-track="echo-audit">Voir l'audit{{icon:arrow|flip}}</a></div>
+{{newsletter}}
+</div>
+</div>
+</section>
+<section class="section section-tint" aria-labelledby="et-rules-title">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">Comment le score est calculé</span><h2 id="et-rules-title">Cinq règles, deux points chacune</h2><p>Chaque règle vaut 2 points si elle est respectée, 1 si elle l'est en partie, 0 sinon. Les règles sont volontairement simples, pour que vous puissiez les vérifier vous-même.</p></div>
+<div class="table-wrap"><table><caption>Les cinq règles du test d'écho</caption><thead><tr><th scope="col">Règle</th><th scope="col">Ce qu'elle cherche</th><th scope="col">Pourquoi cela aide un passage à être cité</th></tr></thead><tbody>
+<tr><td>Réponse directe d'emblée</td><td>Une première phrase de 6 à 35 mots qui affirme quelque chose, pas une question ni une entrée en matière du type « De nos jours »</td><td>Un moteur qui cite une phrase a besoin qu'elle tienne debout seule</td></tr>
+<tr><td>Affirmations précises</td><td>Part des phrases qui contiennent un chiffre, une date ou un nom propre. 40 % ou plus valide la règle, 20 % la valide en partie</td><td>Une affirmation précise se vérifie ; une affirmation vague ressemble à toutes les autres pages</td></tr>
+<tr><td>Sources nommées</td><td>Des formules comme « selon », « d'après », « une étude de », « données de », un lien ou une année entre parenthèses. Deux ou plus valident, une seule vaut un point</td><td>L'attribution permet au lecteur et au moteur de vérifier d'où vient une affirmation</td></tr>
+<tr><td>Chiffres en contexte</td><td>Des chiffres accompagnés d'une unité ou d'un nom : %, €, jours, clients, questions. Les chiffres isolés comptent contre vous</td><td>« 12 » ne veut rien dire ; « 12 jours » ou « 12 % des commandes » se reprend correctement</td></tr>
+<tr><td>Titres en forme de question</td><td>Une ligne courte qui pose la question d'un acheteur : Comment, Quel, Pourquoi, Faut-il, ou qui finit par un point d'interrogation</td><td>Les acheteurs posent des questions complètes aux assistants ; un titre qui en reprend une aide le passage à s'y aligner</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="section" aria-labelledby="et-limits-title">
+<div class="wrap narrow">
+<div class="section-head"><span class="eyebrow">À lire avant de croire le score</span><h2 id="et-limits-title">Une heuristique, pas un moteur d'IA</h2></div>
+<p>Le test d'écho n'interroge ni ChatGPT, ni Perplexity, ni Gemini, ni Google. Il cherche les traits simples qui rendent un passage facile à citer et à vérifier, rien de plus. Un 10 sur 10 ne garantit pas d'être cité : le choix d'un moteur dépend aussi de l'indexation de votre page, de ce qui existe déjà sur le sujet et du fonctionnement du moteur ce jour-là. Un score faible, lui, donne une liste de corrections utile.</p>
+<p>Rien de ce que vous collez ne quitte votre navigateur. Cet outil n'a pas de serveur, et le texte disparaît quand vous fermez l'onglet.</p>
+<p>À lire aussi : <a href="@blog/get-cited-by-chatgpt-perplexity-gemini">comment être cité</a>, <a href="@glossary/answer-first-content">le contenu qui répond d'abord</a>, <a href="@glossary/information-gain">le gain d'information</a> et <a href="@checklist">la checklist d'audit GEO</a>.</p>
+</div>
+</section>

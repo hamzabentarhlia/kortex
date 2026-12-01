@@ -62,6 +62,7 @@ PAGES = {
     "blog": "/blog/",
     "teardowns": "/teardowns/",
     "contact": "/contact/",
+    "stone": "/stone/",
     "privacy": "/legal/privacy/",
     "terms": "/legal/terms/",
     "cookies": "/legal/cookies/",
@@ -85,6 +86,7 @@ UI = {
         "by_source": "By source",
         "pricing": "Pricing",
         "resources": "Resources",
+        "stone": "The echo test",
         "blog": "Blog",
         "teardowns": "Teardowns",
         "glossary": "Glossary",
@@ -155,6 +157,7 @@ UI = {
         "by_source": "Par source",
         "pricing": "Tarifs",
         "resources": "Ressources",
+        "stone": "Le test d'écho",
         "blog": "Blog",
         "teardowns": "Analyses",
         "glossary": "Glossaire",
@@ -372,7 +375,7 @@ def dropdown(lang, key, label, groups, current):
 
 
 SOLUTION_GROUPS = lambda t: [(t["by_audience"], ["b2b", "creators", "ecommerce"]), (t["by_source"], ["from-blog", "from-youtube", "from-podcast", "from-webinar"])]
-RESOURCE_GROUPS = [(None, ["resources", "blog", "glossary", "compare", "about"])]
+RESOURCE_GROUPS = [(None, ["resources", "blog", "stone", "glossary", "compare", "about"])]
 
 
 def lang_links(lang, pid, mobile=False):
@@ -2288,7 +2291,7 @@ def llms_txt():
         "",
         "## Key pages",
     ]
-    for pid in ["home", "how-it-works", "pricing", "audit", "checklist", "proof", "solutions", "b2b", "creators", "ecommerce", "resources", "compare", "glossary", "blog", "about", "contact"]:
+    for pid in ["home", "how-it-works", "pricing", "audit", "checklist", "stone", "proof", "solutions", "b2b", "creators", "ecommerce", "resources", "compare", "glossary", "blog", "about", "contact"]:
         if exists("en", pid):
             meta, _ = parse_page(source_path("en", pid))
             lines.append(f"- [{strip_tags(meta.get('h1', meta['title']))}]({abs_url('en', pid)}): {meta['description']}")

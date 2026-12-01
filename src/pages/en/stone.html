@@ -1,0 +1,52 @@
+title: The echo test: will AI engines repeat your writing? | Echolith
+description: Paste a paragraph and see how citation-ready it is: direct answer, specific claims, named sources, numbers with context, question headings. Runs in your browser.
+h1: The echo test
+crumb: The echo test
+---
+<section class="page-hero" aria-labelledby="et-h1">
+<div class="wrap">
+<span class="eyebrow">The echo test</span>
+<h1 id="et-h1" class="display">Will AI engines repeat this paragraph?</h1>
+<p class="hero-lead">Paste a paragraph you wrote. The page checks it against five plain citation-readiness rules and shows what to fix. It runs in your browser: nothing you paste is sent anywhere.</p>
+</div>
+</section>
+<section class="section et-sec" aria-labelledby="et-tool-title" style="padding-top:0">
+<div class="wrap">
+<h2 id="et-tool-title" class="visually-hidden">Run the test</h2>
+<form class="et glass" data-module="echotest" data-ix="et" data-lang="en" novalidate>
+<label class="et-label" for="et-text">Your paragraph, or a short page section with its heading</label>
+<textarea id="et-text" name="text" rows="9" maxlength="6000" spellcheck="true" placeholder="How often should a mid-size manufacturer review its suppliers? Review critical suppliers every quarter and the rest once a year..."></textarea>
+<div class="et-actions"><button class="btn btn-primary" type="submit">Run the echo test</button><button class="btn btn-ghost" type="button" data-et-sample>Try a sample</button><span class="et-count" data-et-count>0 words</span></div>
+<noscript><p class="et-note">The echo test needs JavaScript to score your text. The five rules are in the table below, so you can score a paragraph by hand.</p></noscript>
+<div class="et-out" data-et-out hidden>
+<div class="et-score" aria-live="polite"><span class="et-n" data-et-score>0</span><span class="et-of">/ 10</span><p data-et-verdict></p></div>
+<ol class="et-checks" data-et-checks></ol>
+<div class="et-mark-wrap"><p class="et-label">Your text, with what the test found</p><div class="et-mark" data-et-mark></div><p class="et-legend"><span class="et-k et-k-ans">Opening answer</span><span class="et-k et-k-num">Number with context</span><span class="et-k et-k-src">Named source</span><span class="et-k et-k-q">Question heading</span></p></div>
+</div>
+</form>
+<div class="et-next" data-et-next hidden>
+<div class="glass card"><span class="kicker">Next step</span><h3>Want the real test, on real engines?</h3><p>The AI Citation Audit runs 40 of your buyer questions across ChatGPT, Perplexity, Gemini and Google AI Overviews and tells you what to fix first. €490, credited against your first month.</p><a class="btn btn-primary" href="@audit" data-track="echo-audit">See the audit{{icon:arrow|flip}}</a></div>
+{{newsletter}}
+</div>
+</div>
+</section>
+<section class="section section-tint" aria-labelledby="et-rules-title">
+<div class="wrap">
+<div class="section-head"><span class="eyebrow">How it scores</span><h2 id="et-rules-title">Five rules, two points each</h2><p>Each rule scores 2 for a pass, 1 for a partial and 0 for a fail. The rules are simple on purpose, so you can check them yourself.</p></div>
+<div class="table-wrap"><table><caption>The five echo test rules</caption><thead><tr><th scope="col">Rule</th><th scope="col">What it looks for</th><th scope="col">Why it helps a passage get quoted</th></tr></thead><tbody>
+<tr><td>Direct answer up top</td><td>A first sentence of 6 to 35 words that states something, not a question or a warm-up such as "In today's world"</td><td>An engine quoting one sentence needs that sentence to stand on its own</td></tr>
+<tr><td>Specific claims</td><td>Share of sentences that carry a number, a date or a proper name. 40 percent or more passes, 20 percent is partial</td><td>Specific statements can be checked; vague ones are interchangeable with any other page</td></tr>
+<tr><td>Named sources</td><td>Phrases such as "according to", "a study by", "data from", a link or a year in brackets. Two or more pass, one is partial</td><td>Attribution lets a reader and an engine verify where a claim comes from</td></tr>
+<tr><td>Numbers with context</td><td>Numbers next to a unit or a noun such as percent, €, days, clients or questions. Bare numbers count against you</td><td>"12" means nothing; "12 days" or "12 percent of orders" can be repeated correctly</td></tr>
+<tr><td>Question-shaped headings</td><td>A short line that asks what a buyer asks: How, What, Why, Which, Should, or ends with a question mark</td><td>Buyers ask assistants full questions; a heading that matches one helps a passage line up with it</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="section" aria-labelledby="et-limits-title">
+<div class="wrap narrow">
+<div class="section-head"><span class="eyebrow">Read this before you trust the score</span><h2 id="et-limits-title">A heuristic, not an AI engine</h2></div>
+<p>The echo test does not query ChatGPT, Perplexity, Gemini or Google. It looks for plain features that make a passage easy to quote and easy to check, and nothing else. A 10 out of 10 does not mean you will be cited: whether an engine picks your page also depends on whether it is indexed, what else exists on the subject and how the engine works that day. A low score is a useful list of edits.</p>
+<p>Nothing you paste leaves your browser. The page has no server for this tool, and the text is gone when you close the tab.</p>
+<p>Related: <a href="@blog/get-cited-by-chatgpt-perplexity-gemini">how to get cited</a>, <a href="@glossary/answer-first-content">answer-first content</a>, <a href="@glossary/information-gain">information gain</a> and <a href="@checklist">the GEO Audit Checklist</a>.</p>
+</div>
+</section>
