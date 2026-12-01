@@ -74,23 +74,22 @@ for (const scheme of ['light', 'dark']) {
   await page.reload({ waitUntil: 'domcontentloaded' });
   check(`theme (${scheme}): choice is set before first paint on reload`, await page.evaluate(() => !!document.documentElement.dataset.theme));
   const metas = await page.evaluate(() => [...document.querySelectorAll('meta[name=theme-color]')].length);
-  check(`theme (${scheme}): one theme-color meta`, metas === 1);
+  check(`theme (${scheme}): two theme-color metas, one per scheme`, metas === 2);
   await ctx.close();
 }
 
-{
-  const { ctx, page } = await open('/', { colorScheme: 'light' });
+for (const [scheme, want] of [['dark', 'rgb(14, 15, 17)'], ['light', 'rgb(237, 230, 218)']]) {
+  const { ctx, page } = await open('/', { colorScheme: scheme });
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  check('theme: dark by default even when the OS prefers light', bg === 'rgb(11, 19, 39)', bg);
+  check(`theme: system ${scheme} with no saved choice renders ${want === 'rgb(14, 15, 17)' ? 'basalt' : 'limestone'}`, bg === want, bg);
   await ctx.close();
 }
 
 for (const theme of ['light', 'dark']) {
   const { ctx, page } = await open('/pricing/', { colorScheme: theme });
   await page.addInitScript(() => { try { localStorage.setItem('kx-theme', theme); } catch (e) { } });
-  const band = await page.evaluate(() => { const b = document.querySelector('.band-invert'); const c = getComputedStyle(b).backgroundColor; return c; });
-  const m = band.match(/\d+/g).map(Number);
-  check(`inverted band legible in ${theme}: background is navy`, m[2] > m[0] && m[0] < 40, band);
+  const band = await page.evaluate(() => { const b = document.querySelector('.band-invert'); const s = getComputedStyle(document.body); return { band: getComputedStyle(b).backgroundColor, ink: getComputedStyle(b).color, page: s.color }; });
+  check(`one-role rule in ${theme}: accented band keeps the page theme`, band.ink === band.page, JSON.stringify(band));
   await ctx.close();
 }
 

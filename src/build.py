@@ -11,6 +11,7 @@ from pathlib import Path
 
 import art
 import visuals
+import brand
 
 SRC = Path(__file__).resolve().parent
 OUT = SRC.parent
@@ -254,7 +255,9 @@ ICONS = {
     "x": '<path d="M7 7l10 10M17 7L7 17"/>',
 }
 
-LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="kxg" cx="70%" cy="75%" r="70%"><stop offset="0" stop-color="#FF8576"/><stop offset=".55" stop-color="#FF6B5B"/><stop offset="1" stop-color="#FF6B5B"/></radialGradient></defs><rect width="32" height="32" rx="9" fill="url(#kxg)"/><path d="M11 8.5v15M11 16l9-7.5M13.8 13.6l7.2 9.9" stroke="#14213D" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>'
+LOGO = f'<svg class="mono" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">{brand.MONOGRAM_BARS}</svg>'
+WORDMARK = f'<svg class="wm" viewBox="{brand.WORDMARK_VIEWBOX}" fill="currentColor" aria-hidden="true"><path id="wm-path" d="{brand.WORDMARK_PATH}"/></svg>'
+WORDMARK_USE = f'<svg class="wm" viewBox="{brand.WORDMARK_VIEWBOX}" fill="currentColor" aria-hidden="true"><use href="#wm-path"/></svg>'
 
 
 art.ICON_PATHS = ICONS
@@ -417,7 +420,7 @@ def header(lang, pid):
     return f'''<a class="skip-link" href="#main">{t["skip"]}</a>
 <header class="site-header" data-header>
 <nav class="nav-pill" aria-label="{t["nav_label"]}">
-<a class="brand" href="{url(lang, "home")}" aria-label="Echolith">{LOGO}<span>Echolith</span></a>
+<a class="brand" href="{url(lang, "home")}" aria-label="Echolith">{LOGO}{WORDMARK}</a>
 <ul class="nav-links">{"".join(items)}</ul>
 <div class="nav-actions">{langs}
 <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="{t["theme"]}">{icon("sun", "theme-icon-light")}{icon("moon", "theme-icon-dark")}</button>
@@ -491,7 +494,7 @@ def footer(lang, pid="home"):
 <div class="wrap">
 <div class="footer-nl">{newsletter_block(lang, "footer", "footer")}</div>
 <div class="footer-grid">
-<div class="footer-brand"><a class="brand" href="{url(lang, "home")}">{LOGO}<span>Echolith</span></a><p>{t["footer_blurb"]}</p><p>{t["footer_place"]}</p>
+<div class="footer-brand"><a class="brand" href="{url(lang, "home")}" aria-label="Echolith">{LOGO}{WORDMARK_USE}</a><p>{t["footer_blurb"]}</p><p>{t["footer_place"]}</p>
 <p><a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p><a class="text-link" href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a></p></div>
 {"".join(cols)}
@@ -1770,7 +1773,7 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
     if "en" in alts:
         hreflang += f'<link rel="alternate" hreflang="x-default" href="{abs_url("en", pid)}">'
     robots = ('<meta name="robots" content="noindex, nofollow">' if pid == "login" else '<meta name="robots" content="noindex, follow">') if meta.get("noindex") else ""
-    fonts = ["archivo-display", "inter"]
+    fonts = ["instrument-serif"]
     preload = "".join(f'<link rel="preload" href="/assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in fonts)
     og_alt = "".join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in alts if l != lang)
     title = html.escape(meta["title"], quote=True)
@@ -1782,7 +1785,8 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
 <meta name="description" content="{desc}">
 {robots}{"" if pid == "404" else f'<link rel="canonical" href="{abs_url(lang, pid)}">'}
 {feed_link(lang, pid)}{hreflang}
-<meta name="theme-color" content="#0B1327">
+<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EDE6DA" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="{meta.get("og_type", "website")}">
 <meta property="og:site_name" content="Echolith">
 <meta property="og:title" content="{title}">
@@ -1796,7 +1800,7 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{image}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <script>(function(d){{d.classList.add("js");try{{var t=localStorage.getItem("kx-theme");if(t==="light"||t==="dark")d.dataset.theme=t}}catch(e){{}}try{{if(sessionStorage.getItem("kx-in"))d.classList.add("no-entry");else sessionStorage.setItem("kx-in","1")}}catch(e){{}}}})(document.documentElement)</script>

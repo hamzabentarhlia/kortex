@@ -10,10 +10,12 @@ const readBlock = (selector) => {
   return tokens;
 };
 
-const themes = {
-  dark: readBlock(':root'),
-  light: readBlock(':root[data-theme=light]'),
-};
+const dark = readBlock(':root,:root[data-theme=dark]');
+const lightOnly = readBlock(':root[data-theme=light]');
+const systemLight = readBlock('  :root:not([data-theme])');
+const themes = { dark, light: { ...dark, ...lightOnly } };
+const drift = Object.keys(lightOnly).filter((k) => systemLight[k] !== lightOnly[k]);
+if (drift.length) { console.log('FAIL system-light block differs from data-theme=light: ' + drift.join(', ')); process.exitCode = 1; }
 
 const channel = (value) => {
   const v = value / 255;
@@ -31,23 +33,18 @@ const ratio = (a, b) => {
 };
 
 const pairs = [
-  ['text', 'bg', 4.5],
-  ['text', 'surface-solid', 4.5],
-  ['text', 'surface-2', 4.5],
-  ['text-2', 'bg', 4.5],
-  ['text-2', 'surface-solid', 4.5],
-  ['text-2', 'surface-2', 4.5],
-  ['text-3', 'bg', 4.5],
-  ['text-3', 'surface-solid', 4.5],
-  ['text-3', 'surface-2', 4.5],
+  ['ink', 'bg', 7],
+  ['ink', 'surface', 7],
+  ['ink', 'surface-2', 4.5],
+  ['ink-muted', 'bg', 4.5],
+  ['ink-muted', 'surface', 4.5],
+  ['ink-muted', 'surface-2', 4.5],
   ['accent-text', 'bg', 4.5],
-  ['accent-text', 'surface-solid', 4.5],
-  ['accent-text', 'surface-2', 4.5],
-  ['on-ember', 'ember', 4.5],
-  ['on-ember', 'ember-hover', 4.5],
+  ['accent-text', 'surface', 4.5],
+  ['on-accent', 'accent', 4.5],
+  ['on-accent', 'accent-hover', 4.5],
   ['success', 'bg', 4.5],
-  ['success', 'surface-solid', 4.5],
-  ['accent-text', 'bg', 3],
+  ['success', 'surface', 4.5],
 ];
 
 let failures = 0;

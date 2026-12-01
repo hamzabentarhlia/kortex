@@ -39,16 +39,23 @@ function initModules() {
 function currentTheme() {
   const set = root.dataset.theme;
   if (set) return set;
-  return 'dark';
+  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
 
-const THEME_COLORS = { light: '#F5F7FB', dark: '#0B1327' };
+const THEME_COLORS = { light: '#EDE6DA', dark: '#0E0F11' };
 
 function syncThemeColor(theme) {
   document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.setAttribute('content', THEME_COLORS[theme]); });
 }
 
 function initTheme() {
+  if (!root.dataset.theme) {
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+      if (root.dataset.theme) return;
+      document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(currentTheme() === 'light')));
+      syncThemeColor(currentTheme());
+    });
+  }
   syncThemeColor(currentTheme());
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     const sync = () => btn.setAttribute('aria-pressed', String(currentTheme() === 'light'));
@@ -563,7 +570,7 @@ function loadCal() {
     window.Cal('init', 'kx', { origin: 'https://cal.com' });
     window.Cal.ns.kx('ui', {
       theme: currentTheme(),
-      cssVarsPerTheme: { light: { 'cal-brand': '#FF6B5B' }, dark: { 'cal-brand': '#FF6B5B' } },
+      cssVarsPerTheme: { light: { 'cal-brand': '#FF5A1F' }, dark: { 'cal-brand': '#FF5A1F' } },
       hideEventTypeDetails: false,
       layout: 'month_view',
     });
