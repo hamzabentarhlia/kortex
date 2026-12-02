@@ -159,7 +159,7 @@ If a line is wrong, check the rule order in 3.2 and 3.3 before changing anything
 | Cal.com | Rename the event titles to Echolith. The host `cal.com/hamza-bentarhlia` stays. |
 | LinkedIn | Company page name to Echolith, website URL to `https://echolith.studio`. Founder headline and featured links. |
 | Directories and profiles | Every listing that names KORTEX or links `kortexlab.me`: same name, founder, city and one-line description everywhere (see the entity consistency glossary entry). |
-| IndexNow | The key file is already served at the new domain root. After launch, run `python3 src/indexnow.py` to submit the new URLs. |
+| IndexNow | The `IndexNow` workflow submits the sitemap automatically two minutes after the merge. If HTTPS on `echolith.studio` was not ready by then, the submission fails harmlessly: re-run it from Actions, IndexNow, Run workflow, after step 2.4. The key file is served at the new domain root. |
 
 ## Rollback
 
