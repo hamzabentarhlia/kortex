@@ -48,6 +48,8 @@ const isLight = () => {
   return t ? t === 'light' : matchMedia('(prefers-color-scheme: light)').matches;
 };
 
+const BAKE = 0.5;
+
 export function init(host) {
   const still = host.dataset.still;
   const saveData = navigator.connection && navigator.connection.saveData;
@@ -64,6 +66,9 @@ function run(host, still) {
   cv.setAttribute('aria-hidden', 'true');
   const gl = cv.getContext('webgl', { antialias: false, alpha: false, preserveDrawingBuffer: !!still, powerPreference: 'low-power' });
   if (!gl) return;
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+  if (!still && /swiftshader|llvmpipe|software|basic render/i.test(renderer)) return;
   const base = program(gl, BASE);
   const main = program(gl, FS);
   if (!base || !main) return;
@@ -86,15 +91,16 @@ function run(host, still) {
   const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
 
   const bake = () => {
+    const bw = Math.max(1, Math.round(w * BAKE)), bh = Math.max(1, Math.round(h * BAKE));
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, bw, bh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
     [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
     gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-    gl.viewport(0, 0, w, h);
+    gl.viewport(0, 0, bw, bh);
     gl.useProgram(base);
-    gl.uniform2f(U.bR, w, h);
+    gl.uniform2f(U.bR, bw, bh);
     gl.uniform1f(U.bL, light ? 1 : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);

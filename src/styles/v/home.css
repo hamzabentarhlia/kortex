@@ -67,15 +67,15 @@
 .hpipe.run .hp-tile{animation:hpfan .55s var(--ease) both;animation-delay:calc(1.2s + var(--i) * .09s)}
 .hpipe.run .hp-answer{animation:hprise .7s var(--ease) both;animation-delay:1.9s}
 .hpipe.run .hp-cite{animation:hpglow 1.4s var(--ease) both;animation-delay:2.5s}
-@keyframes hpin{from{opacity:.35;transform:scale(.94)}}
+@keyframes hpin{from{transform:scale(.94)}}
 @keyframes hpmark{to{transform:scaleX(1)}}
-@keyframes hpslide{from{opacity:.35;transform:translateX(-14px)}}
+@keyframes hpslide{from{transform:translateX(-14px)}}
 [dir=rtl] .hpipe.run .hp-pulls li{animation-name:hpslider}
-@keyframes hpslider{from{opacity:.35;transform:translateX(14px)}}
-@keyframes hpfan{from{opacity:.35;transform:translateX(-22px) scale(.94)}}
+@keyframes hpslider{from{transform:translateX(14px)}}
+@keyframes hpfan{from{transform:translateX(-22px) scale(.94)}}
 [dir=rtl] .hpipe.run .hp-tile{animation-name:hpfanr}
-@keyframes hpfanr{from{opacity:.35;transform:translateX(22px) scale(.94)}}
-@keyframes hprise{from{opacity:.35;transform:translateY(22px)}}
+@keyframes hpfanr{from{transform:translateX(22px) scale(.94)}}
+@keyframes hprise{from{transform:translateY(22px)}}
 @keyframes hpglow{0%{transform:scale(1)}35%{transform:scale(1.08)}100%{transform:scale(1)}}
 .hp-mark::after{animation-fill-mode:both}
 @media (max-width:760px){.hp-stage{grid-template-columns:1fr;row-gap:12px}.hp-col-a,.hp-col-b,.hp-answer{grid-column:1;grid-row:auto}.hp-beam{display:none}.hp-answer{margin-inline-start:0}.hpipe[data-active] .hp-pulls{display:none}.hp-player,.hp-slide{aspect-ratio:16/7}.hp-wave{height:64px}}

@@ -1,7 +1,7 @@
 @font-face{font-family:"Instrument Serif";src:url(/assets/fonts/instrument-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Inter";src:url(/assets/fonts/inter.woff2) format("woff2");font-weight:400 650;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(/assets/fonts/mono.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Instrument Fallback";src:local("Georgia"),local("Times New Roman");size-adjust:90%;ascent-override:96%;descent-override:26%;line-gap-override:0%}
+@font-face{font-family:"Instrument Fallback";src:local("Times New Roman"),local("Liberation Serif"),local("Times");size-adjust:82.5%;ascent-override:120%;descent-override:37.6%;line-gap-override:0%}
 @font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:107%;ascent-override:90%;descent-override:22%;line-gap-override:0%}
 
 *,*::before,*::after{box-sizing:border-box}

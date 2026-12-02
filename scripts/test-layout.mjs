@@ -137,13 +137,14 @@ check('headings never overflow their box (no clipped or mid-word display type)',
   const { ctx, page } = await open('/', 1440, { reducedMotion: 'no-preference' });
   await page.waitForTimeout(1800);
   await page.waitForTimeout(1500);
-  const webgl = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl'));
+  const webgl = await page.evaluate(() => { const gl = document.createElement('canvas').getContext('webgl'); if (!gl) return false; const i = gl.getExtension('WEBGL_debug_renderer_info'); return !/swiftshader|llvmpipe|software|basic render/i.test(i ? String(gl.getParameter(i.UNMASKED_RENDERER_WEBGL)) : ''); });
   const box = await page.locator('.hero-stone').boundingBox();
   await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.4, { steps: 4 });
   await page.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.6, { steps: 6 });
   await page.waitForTimeout(400);
   const on = await page.evaluate(() => !!document.querySelector('.stone-gl.on'));
-  check('signature moment: the echo stone renders over its still and answers the pointer', webgl ? on : true, `webgl ${webgl}, canvas ${on}`);
+  const still = await page.evaluate(() => /stone-(dark|light)/.test(getComputedStyle(document.querySelector('.stone-still')).backgroundImage));
+  check('signature moment: the echo stone renders on a hardware GPU, the still everywhere else', (webgl ? on : !on) && still, `hardware webgl ${webgl}, canvas ${on}, still ${still}`);
   await ctx.close();
 }
 

@@ -13,7 +13,7 @@
   --nav-bg:rgb(14 15 17/.6);--nav-bg-scrolled:rgb(14 15 17/.9);
   --canvas-node:rgb(237 230 218/.42);--canvas-link:rgb(255 90 31/.35);--selection:rgb(255 90 31/.38);
   --accent-edge:transparent;
-  --ff-display:"Instrument Serif","Instrument Fallback",Georgia,serif;
+  --ff-display:"Instrument Serif","Instrument Fallback",serif;
   --ff-body:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ff-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --radius:18px;--radius-sm:10px;--radius-pill:999px;
