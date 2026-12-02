@@ -1,0 +1,277 @@
+{
+  "policy": "Every image and video needs a verifiable license: the owner's own work, or a stock image whose license page URL is recorded here. Allowed subjects: stone, carved plaster, Fès architecture and texture, hands at work on craft, studio and desk scenes without identifiable faces. No stock people posed as clients, team or testimonials, no logos of non-clients, no public figures. Owner photos go in media/owner/<slot>.jpg and the build swaps them into the matching slot.",
+  "grade": "Photography gets the shared grade (src/styles/echolith.css .grade): desaturated toward basalt and limestone with molten highlights, so every photo reads as one shoot.",
+  "images": [
+    {
+      "file": "assets/img/stone/stone-dark-1600.{avif,webp,jpg}",
+      "variants": [
+        960,
+        1600
+      ],
+      "width": 1600,
+      "height": 1000,
+      "alt_en": "",
+      "alt_fr": "",
+      "decorative": true,
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/render-stone.mjs and scripts/encode-stills.py",
+      "usage": [
+        "hero fallback, dark theme",
+        "photo slots"
+      ]
+    },
+    {
+      "file": "assets/img/stone/stone-light-1600.{avif,webp,jpg}",
+      "variants": [
+        960,
+        1600
+      ],
+      "width": 1600,
+      "height": 1000,
+      "alt_en": "",
+      "alt_fr": "",
+      "decorative": true,
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/render-stone.mjs and scripts/encode-stills.py",
+      "usage": [
+        "hero fallback, light theme",
+        "photo slots"
+      ]
+    },
+    {
+      "file": "assets/img/founder-portrait-*.{avif,webp,jpg}",
+      "alt_en": "Hamza Bentarhlia, founder of Echolith",
+      "alt_fr": "Hamza Bentarhlia, fondateur d'Echolith",
+      "decorative": false,
+      "credit": "Hamza Bentarhlia",
+      "license": "Owner's own photograph, supplied by the founder",
+      "source": "owner",
+      "usage": [
+        "/about/",
+        "home founder section",
+        "article author blocks"
+      ]
+    },
+    {
+      "file": "assets/img/founder-wide-*.{avif,webp,jpg}",
+      "alt_en": "Hamza Bentarhlia, founder of Echolith",
+      "alt_fr": "Hamza Bentarhlia, fondateur d'Echolith",
+      "decorative": false,
+      "credit": "Hamza Bentarhlia",
+      "license": "Owner's own photograph, supplied by the founder",
+      "source": "owner",
+      "usage": [
+        "/about/",
+        "home founder section",
+        "article author blocks"
+      ]
+    },
+    {
+      "file": "assets/img/founder-avatar-*.{avif,webp,jpg}",
+      "alt_en": "Hamza Bentarhlia, founder of Echolith",
+      "alt_fr": "Hamza Bentarhlia, fondateur d'Echolith",
+      "decorative": false,
+      "credit": "Hamza Bentarhlia",
+      "license": "Owner's own photograph, supplied by the founder",
+      "source": "owner",
+      "usage": [
+        "/about/",
+        "home founder section",
+        "article author blocks"
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "name": "ambient-stone",
+      "light": "ambient-stone-light",
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": true,
+      "alt_en": "",
+      "alt_fr": "",
+      "caption_en": "",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/media/ambient.html rendered with scripts/media/record.mjs from the hero shader",
+      "usage": [
+        "/ and /fr/ (Fès story band, background)",
+        "/about/ and /fr/about/ (story band, background)"
+      ],
+      "speech": false
+    },
+    {
+      "name": "dashboard-en",
+      "light": "dashboard-en-light",
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "Example walkthrough of the client workspace with demo data: the dashboard, a FAQ deliverable opened and approved, then the citation check by engine and a line of questions cited per run.",
+      "alt_fr": "",
+      "caption_en": "Example, demo data. The client workspace: open a deliverable, approve it, then read the citation check.",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/media/dashboard.html (demo data from data/demo.json and src/visuals/portal.py), recorded with scripts/media/record.mjs",
+      "usage": [
+        "/ (workspace section)",
+        "/how-it-works/"
+      ],
+      "speech": false
+    },
+    {
+      "name": "dashboard-fr",
+      "light": "dashboard-fr-light",
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "",
+      "alt_fr": "Exemple de parcours dans l'espace client avec des données de démo : le tableau de bord, une FAQ ouverte puis validée, enfin la vérification des citations par moteur et la courbe des questions citées par passage.",
+      "caption_en": "",
+      "caption_fr": "Exemple, données de démo. L'espace client : ouvrir un livrable, le valider, puis lire la vérification des citations.",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/media/dashboard.html?lang=fr, recorded with scripts/media/record.mjs",
+      "usage": [
+        "/fr/ (espace client)",
+        "/fr/how-it-works/"
+      ],
+      "speech": false
+    },
+    {
+      "name": "asset-article",
+      "light": "asset-article-light",
+      "width": 1080,
+      "height": 720,
+      "heights": [
+        720,
+        480
+      ],
+      "decorative": false,
+      "alt_en": "An article being assembled: title, paragraphs, a subheading, a pull quote and two source chips.",
+      "alt_fr": "Un article qui se construit : titre, paragraphes, intertitre, citation mise en avant et deux sources.",
+      "caption_en": "",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/media/asset.html?k=article, recorded with scripts/media/record.mjs",
+      "usage": [
+        "/ (what you receive)"
+      ],
+      "speech": false
+    },
+    {
+      "name": "asset-faq",
+      "light": "asset-faq-light",
+      "width": 1080,
+      "height": 720,
+      "heights": [
+        720,
+        480
+      ],
+      "decorative": false,
+      "alt_en": "A FAQ page being assembled: questions appear and one opens to show its answer.",
+      "alt_fr": "Une page FAQ qui se construit : les questions apparaissent et l'une s'ouvre sur sa réponse.",
+      "caption_en": "",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/media/asset.html?k=faq, recorded with scripts/media/record.mjs",
+      "usage": [
+        "/ (what you receive)"
+      ],
+      "speech": false
+    },
+    {
+      "name": "asset-comparison",
+      "light": "asset-comparison-light",
+      "width": 1080,
+      "height": 720,
+      "heights": [
+        720,
+        480
+      ],
+      "decorative": false,
+      "alt_en": "A comparison page being assembled: two columns fill row by row and the better fit is outlined.",
+      "alt_fr": "Un comparatif qui se construit : deux colonnes se remplissent ligne par ligne et la meilleure option est entourée.",
+      "caption_en": "",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/media/asset.html?k=comparison, recorded with scripts/media/record.mjs",
+      "usage": [
+        "/ (what you receive)"
+      ],
+      "speech": false
+    },
+    {
+      "name": "asset-post",
+      "light": "asset-post-light",
+      "width": 1080,
+      "height": 720,
+      "heights": [
+        720,
+        480
+      ],
+      "decorative": false,
+      "alt_en": "A LinkedIn post being assembled: author line, text, an image and reactions.",
+      "alt_fr": "Un post LinkedIn qui se construit : auteur, texte, image et réactions.",
+      "caption_en": "",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/media/asset.html?k=post, recorded with scripts/media/record.mjs",
+      "usage": [
+        "/ (what you receive)"
+      ],
+      "speech": false
+    }
+  ],
+  "needed_shots": [
+    {
+      "slot": "fes-plaster",
+      "subject": "Carved plaster (gebs) detail in a Fès medersa or riad, raking light, no people",
+      "use": "home Fès band and /about/ story",
+      "ratio": "3:2, 2400px wide or more"
+    },
+    {
+      "slot": "fes-stone",
+      "subject": "Weathered stone or zellige edge texture in the Fès medina, close crop",
+      "use": "/about/ timeline header",
+      "ratio": "16:9"
+    },
+    {
+      "slot": "hands-craft",
+      "subject": "Hands at work on a craft (chisel on plaster, calligraphy pen, leather), face not visible",
+      "use": "/about/ method band",
+      "ratio": "4:5"
+    },
+    {
+      "slot": "studio-desk",
+      "subject": "The founder's desk: laptop with the client workspace open, notebook, natural light, no screen data from real clients",
+      "use": "/how-it-works/ and /contact/",
+      "ratio": "3:2"
+    },
+    {
+      "slot": "founder-natural",
+      "subject": "2 to 3 natural-light founder photos, not corporate headshots (walking in the medina, at the desk, mid-conversation)",
+      "use": "/about/, home founder section, article author blocks",
+      "ratio": "4:5 and 16:9"
+    }
+  ]
+}

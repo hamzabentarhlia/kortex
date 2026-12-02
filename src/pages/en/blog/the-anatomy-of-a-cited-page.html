@@ -1,0 +1,60 @@
+title: The anatomy of a cited page: what AI engines quote has in common | Echolith
+description: Pages that AI answers quote share a structure: question-shaped headings, the answer first, specific claims with sources. An annotated example to copy.
+h1: The anatomy of a cited page: what the pages AI engines quote have in common
+summary: Pages that AI answers quote tend to share a structure: a question-shaped heading, the answer first, specific claims with sources, a comparison and a short FAQ. An annotated example page, part by part.
+kind: article
+kicker: Article
+date: 2026-12-01
+modified: 2026-12-01
+in_short: There is no published recipe for being cited, and Google says no special markup or file is needed. What the pages that get quoted tend to share is plain: the heading matches the buyer's question, the answer comes in the first two sentences, each key claim is specific and attributed, options are compared in a table, follow-up questions are answered, and an author and a date say who stands behind it. Below is an example page built that way, annotated part by part.
+---
+<div id="takeaways">
+<span>Key takeaways</span>
+<ul>
+<li>No engine publishes a recipe. Google says there are no extra technical requirements for its AI features beyond being indexed and snippet-eligible.</li>
+<li>Six parts recur: a question-shaped heading, a two-sentence answer, one specific claim with its source, a comparison table, a short FAQ, and an author with a date.</li>
+<li>Each part gives an engine something it can lift on its own and check.</li>
+<li>Structured data should describe what the page shows, not add to it.</li>
+<li>Test any paragraph against the same rules with the echo test.</li>
+</ul>
+</div>
+<h2>Start from what is documented</h2>
+<p>Google's page on AI features says there are no additional technical requirements to appear in AI Overviews or AI Mode: a page needs to be indexed and eligible to be shown with a snippet. Its optimization guide adds that you do not need new machine-readable files to appear in Search. So the anatomy below is not a trick. It is a way of writing that makes a page easy to quote and easy to check, which is what an engine needs when it lifts a passage into an answer.</p>
+<p>Example: two pages answer "how often should suppliers be reviewed". One spends 400 words on why supplier risk matters before giving a frequency. The other gives the frequency in its first sentence. Only the second has a sentence that works out of context.</p>
+{{v:fig-cited-anatomy}}
+<h2>The example page</h2>
+<p>This page is an <strong>Example</strong> built for this article, for a fictional supplier-risk company. The numbers in it are invented for illustration. The numbered markers match the notes below it.</p>
+<figure class="spec"><div class="spec-bar"><i></i><i></i><i></i><span>acme.example/guides/supplier-review-frequency</span></div><div class="spec-page">
+<h3><span class="spec-n">1</span>How often should a mid-size manufacturer review its suppliers?</h3>
+<p><span class="spec-n is-acc">2</span>Review critical suppliers every quarter and the rest once a year, and check payment delays every month in between. Late payments are the earliest warning sign we see, often months before a missed delivery.</p>
+<p><span class="spec-n">3</span>In our 2025 review of 300 supplier files, 41 percent of failures showed late payments at least 90 days before the missed delivery (Acme supplier review, 2025, method on our data page).</p>
+<table><caption>Annual audit or continuous monitoring</caption><thead><tr><th scope="col">Question</th><th scope="col">Annual audit</th><th scope="col">Continuous monitoring</th></tr></thead><tbody><tr><td><span class="spec-n">4</span>Catches early signs</td><td>Rarely</td><td class="win">Yes, monthly</td></tr><tr><td>Cost for 30 suppliers</td><td class="win">Lower</td><td>Higher</td></tr></tbody></table>
+<p><span class="spec-n">5</span><strong>Should small suppliers be reviewed too?</strong> Yes, if they are single-source for a part you cannot replace within a month.</p>
+<p class="spec-meta"><span class="spec-n">6</span>By Jane Doe, supply chain lead, 12 years in procurement · Updated 12 March 2026 · Sources: Acme supplier review 2025</p>
+</div>
+<ol class="spec-notes"><li>The heading is the buyer's full question, in their words.</li><li>The answer, in two sentences that stand alone. This is the passage most likely to be lifted.</li><li>One specific claim: a number, its unit, its period and where it comes from.</li><li>A comparison table with the better option marked per row, including the row the other option wins.</li><li>A follow-up question answered directly.</li><li>A named author with relevant experience, a real update date and the sources.</li></ol>
+<figcaption>Example page built for this article. Company, author and numbers are fictional.</figcaption></figure>
+<h2>Part by part, and why each one helps</h2>
+<p><strong>The heading as the question.</strong> Buyers ask assistants full questions. A heading that matches one helps a passage line up with it. Example: "How often should a mid-size manufacturer review its suppliers?" rather than "Supplier review best practices".</p>
+<p><strong>The answer first.</strong> An answer that needs the three paragraphs before it cannot be quoted cleanly. Example: the two sentences under marker 2 make sense on their own, pasted anywhere. See <a href="@glossary/answer-first-content">answer-first content</a>.</p>
+<p><strong>One specific, attributed claim.</strong> Specific claims can be checked; vague ones are interchangeable with every other page. Example: "41 percent of failures, 90 days before" with its source beats "many failures show early signs".</p>
+<p><strong>A comparison table.</strong> Buyers compare options; a table lets an engine and a reader scan the differences. Mark the better option per row, and be honest when the other option wins a row. Example: the annual audit is cheaper, and the table says so.</p>
+<p><strong>A short FAQ.</strong> The follow-up questions a buyer asks next, each answered in one or two sentences. Example: whether small suppliers need reviewing.</p>
+<p><strong>Author, date, sources.</strong> Google strongly encourages accurate authorship information such as bylines, and lists changing dates to look fresh without substantial changes as a warning sign. Example: a real author with relevant experience, and a date that moves only when the content does.</p>
+<h2>Structured data: describe, do not decorate</h2>
+<p>Markup such as FAQPage or Organization helps machines read what a page already shows. It should match the visible content. Example: the FAQ on the example page would carry FAQPage markup with the same question and answer, word for word. More in <a href="@blog/schema-markup-ai-engines-read">the schema markup worth adding</a>.</p>
+<h2>What this anatomy does not do</h2>
+<p>It does not guarantee a citation. Engines choose among many pages, and the same question can show different sources on different days. What the structure does is remove the reasons not to quote you. Check a paragraph against the same rules with <a href="@stone">the echo test</a>, and measure the result monthly with <a href="@blog/measure-ai-citations">a fixed question list</a>.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">AI features and your website, Google Search Central</a>: no extra technical requirements; indexed and snippet-eligible.</li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Optimizing your website for generative AI features on Google Search, Google Search Central</a>: no new machine-readable files needed.</li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" rel="noopener">Creating helpful, reliable, people-first content, Google Search Central</a>: bylines encouraged; changing dates without substantial change is a warning sign.</li>
+</ul>
+<h2 id="faq">Common questions about cited pages</h2><div><details><summary>How long should a page be to get cited?</summary><div><p>As long as the answer needs. The passage that gets quoted is usually two or three sentences; the rest of the page is there to support and prove it.</p></div></details><details><summary>Do I need FAQ markup?</summary><div><p>Not to be eligible. Markup helps machines read what the page already shows, and it must match the visible text.</p></div></details><details><summary>Should every page follow this structure?</summary><div><p>Pages that answer a buyer question, yes. A brand story or a case study has a different job.</p></div></details><details><summary>Can I use invented numbers as examples?</summary><div><p>Only if the page says so clearly, as this article does. Unlabelled invented numbers are a fast way to lose trust.</p></div></details></div>
+<div id="cta">
+<p>Method</p>
+<h2>Want your key pages checked against this anatomy?</h2>
+<p>The AI Citation Audit tests your brand on 40 buyer questions across four engines and tells you which pages to fix first.</p>
+<a href="@audit">See the audit</a>
+</div>

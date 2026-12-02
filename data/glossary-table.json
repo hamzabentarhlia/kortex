@@ -1,0 +1,102 @@
+{
+ "ai-overviews": {
+  "en": "A buyer searches \"supplier audit frequency\" and Google shows a three-paragraph summary with four source links above the results.",
+  "fr": "Un acheteur cherche « fréquence d'audit fournisseur » et Google affiche un résumé de trois paragraphes avec quatre liens au-dessus des résultats."
+ },
+ "answer-engine-optimization": {
+  "en": "Rewriting a pricing FAQ so Perplexity quotes your answer to \"how much does supplier monitoring cost\".",
+  "fr": "Réécrire une FAQ tarifaire pour que Perplexity cite votre réponse à « combien coûte le suivi fournisseur »."
+ },
+ "answer-first-content": {
+  "en": "A page that opens with \"Review critical suppliers every quarter\" before explaining why.",
+  "fr": "Une page qui commence par « Revoyez vos fournisseurs critiques chaque trimestre » avant d'expliquer pourquoi."
+ },
+ "citation-rate": {
+  "en": "You track ten questions; Gemini links your site in three. Your Gemini citation rate is 3 out of 10 that month.",
+  "fr": "Vous suivez dix questions ; Gemini cite votre site dans trois. Votre taux de citation Gemini est de 3 sur 10 ce mois-là."
+ },
+ "citation": {
+  "en": "An answer lists four linked sources under its text. Each of those four pages is cited.",
+  "fr": "Une réponse liste quatre sources sous son texte. Chacune de ces quatre pages est citée."
+ },
+ "content-decay": {
+  "en": "A 2024 pricing guide still quoting last year's rates, now outranked and no longer linked by assistants.",
+  "fr": "Un guide tarifaire de 2024 qui cite encore les tarifs de l'an dernier, désormais dépassé et plus cité par les assistants."
+ },
+ "e-e-a-t": {
+  "en": "A process guide written by the engineer who ran the audits, with photos from the site visit.",
+  "fr": "Un guide de méthode écrit par l'ingénieur qui a mené les audits, avec les photos de la visite."
+ },
+ "entity": {
+  "en": "\"Echolith\", the studio in Fès founded by Hamza Bentarhlia, described the same way on every profile.",
+  "fr": "« Echolith », le studio de Fès fondé par Hamza Bentarhlia, décrit de la même façon sur chaque profil."
+ },
+ "generative-engine-optimization": {
+  "en": "Turning a webinar into a FAQ page and a comparison that ChatGPT and Perplexity can quote.",
+  "fr": "Transformer un webinaire en page FAQ et en comparatif que ChatGPT et Perplexity peuvent citer."
+ },
+ "grounding": {
+  "en": "Perplexity fetches three pages before answering and links each claim to the page it came from.",
+  "fr": "Perplexity récupère trois pages avant de répondre et relie chaque affirmation à sa page d'origine."
+ },
+ "hreflang": {
+  "en": "The French pricing page and the English one point to each other, plus an x-default for everyone else.",
+  "fr": "La page tarifs en français et celle en anglais se pointent mutuellement, avec un x-default pour les autres."
+ },
+ "information-gain": {
+  "en": "Your own failure rates from 300 supplier reviews, a number no other page has.",
+  "fr": "Vos propres taux de défaillance tirés de 300 revues fournisseurs, un chiffre qu'aucune autre page n'a."
+ },
+ "knowledge-graph": {
+  "en": "Echolith linked to its founder, its city and its services as connected facts rather than loose text.",
+  "fr": "Echolith relié à son fondateur, à sa ville et à ses services sous forme de faits connectés plutôt que de texte libre."
+ },
+ "llms-txt": {
+  "en": "A /llms.txt file listing your key pages and plans in plain Markdown.",
+  "fr": "Un fichier /llms.txt qui liste vos pages clés et vos offres en Markdown simple."
+ },
+ "prompt-level-demand": {
+  "en": "\"Which supplier risk tool works for a 200-person manufacturer in France?\" instead of \"supplier risk software\".",
+  "fr": "« Quel outil de risque fournisseur convient à une PME industrielle de 200 personnes en France ? » plutôt que « logiciel risque fournisseur »."
+ },
+ "query-fan-out": {
+  "en": "\"Best way to monitor suppliers\" becomes separate searches for cost, tools, frequency and warning signs.",
+  "fr": "« Meilleure façon de suivre ses fournisseurs » devient des recherches séparées sur le coût, les outils, la fréquence et les signaux."
+ },
+ "retrieval-augmented-generation": {
+  "en": "The assistant searches, reads two guides and a FAQ, then writes its answer from them.",
+  "fr": "L'assistant cherche, lit deux guides et une FAQ, puis rédige sa réponse à partir d'eux."
+ },
+ "schema-markup": {
+  "en": "FAQPage and Organization JSON-LD on a service page, matching what the page shows.",
+  "fr": "Du JSON-LD FAQPage et Organization sur une page de service, conforme à ce que la page affiche."
+ },
+ "search-engine-optimization": {
+  "en": "Fixing a noindex tag that kept the pricing page out of Google for six months.",
+  "fr": "Corriger une balise noindex qui a tenu la page tarifs hors de Google pendant six mois."
+ },
+ "share-of-model": {
+  "en": "Across 40 questions, ChatGPT names you 9 times and your main competitor 15 times.",
+  "fr": "Sur 40 questions, ChatGPT vous nomme 9 fois et votre principal concurrent 15 fois."
+ },
+ "topical-authority": {
+  "en": "Twelve linked pages on supplier risk, from definitions to pricing, instead of one long post.",
+  "fr": "Douze pages liées sur le risque fournisseur, des définitions aux tarifs, plutôt qu'un long article."
+ },
+ "zero-click-search": {
+  "en": "A buyer reads the AI summary, gets the answer and closes the tab without visiting any site.",
+  "fr": "Un acheteur lit le résumé IA, obtient sa réponse et ferme l'onglet sans visiter aucun site."
+ },
+ "citation-share": {
+  "en": "Across 40 answers, engines link 60 sources in total; 9 are your pages, so your citation share is 15 percent.",
+  "fr": "Sur 40 réponses, les moteurs citent 60 sources au total ; 9 sont vos pages, soit une part de citations de 15 %."
+ },
+ "source-authority": {
+  "en": "A standards body's page and a practitioner's dated field report both cited, a thin listicle skipped.",
+  "fr": "La page d'un organisme de normalisation et le compte rendu daté d'un praticien sont cités, une liste creuse est ignorée."
+ },
+ "entity-consistency": {
+  "en": "Same company name, founder, city and one-line description on your site, LinkedIn and directory profiles.",
+  "fr": "Même nom, même fondateur, même ville et même description d'une ligne sur votre site, LinkedIn et les annuaires."
+ }
+}

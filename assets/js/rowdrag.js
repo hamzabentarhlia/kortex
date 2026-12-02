@@ -1,5 +1,17 @@
 export function init(row) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vx0 = row.closest('.vx');
+  if (row.hasAttribute('data-fan') && !reduce && vx0 && !vx0.classList.contains('is-in')) {
+    const cards = [...row.children];
+    const n = cards.length;
+    cards.forEach((c, i) => {
+      c.style.setProperty('--fx', (cards[0].offsetLeft - c.offsetLeft + i * 7) + 'px');
+      c.style.setProperty('--fy', i * 5 + 'px');
+      c.style.setProperty('--fr', ((i - (n - 1) / 2) * 2.4).toFixed(1) + 'deg');
+      c.style.setProperty('--fi', i);
+    });
+    row.classList.add('is-ready');
+  }
   let down = false, sx = 0, sl = 0, vx = 0, last = 0, lt = 0, raf = 0, moved = false;
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
   const glide = () => {

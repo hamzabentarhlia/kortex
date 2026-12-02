@@ -5,7 +5,7 @@ const results = [];
 const check = (name, ok, detail = '') => { results.push(ok); console.log(`${ok ? 'pass' : 'FAIL'}  ${name}${detail ? '  ' + detail : ''}`); };
 const IGNORE = /ERR_TUNNEL|cal\.com|googletagmanager|pageclip/i;
 const browser = await chromium.launch();
-const templates = ['/', '/how-it-works/', '/pricing/', '/audit/', '/about/', '/proof/', '/checklist/', '/contact/', '/blog/', '/blog/entity-seo-for-founders/', '/glossary/', '/glossary/entity/', '/compare/', '/compare/kortex-vs-freelance-writer/', '/solutions/', '/solutions/b2b/', '/solutions/from-a-blog/', '/resources/', '/teardowns/', '/teardowns/our-pricing-page/', '/case-studies/', '/security/', '/fr/', '/fr/pricing/', '/fr/solutions/'];
+const templates = ['/', '/how-it-works/', '/pricing/', '/audit/', '/about/', '/proof/', '/checklist/', '/contact/', '/blog/', '/blog/entity-seo-for-founders/', '/glossary/', '/glossary/entity/', '/compare/', '/compare/echolith-vs-freelance-writer/', '/solutions/', '/solutions/b2b/', '/solutions/from-a-blog/', '/resources/', '/teardowns/', '/teardowns/our-pricing-page/', '/case-studies/', '/security/', '/fr/', '/fr/pricing/', '/fr/solutions/'];
 const widths = [375, 768, 1024, 1440, 1920];
 
 async function open(path, w, opts = {}) {
@@ -120,7 +120,7 @@ check('headings never overflow their box (no clipped or mid-word display type)',
 }
 
 {
-  const { ctx, page } = await open('/compare/kortex-vs-freelance-writer/', 1440, { reducedMotion: 'no-preference' });
+  const { ctx, page } = await open('/compare/echolith-vs-freelance-writer/', 1440, { reducedMotion: 'no-preference' });
   await page.locator('.table-wrap').first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(1500);
   const w = await page.evaluate(() => ({ wins: document.querySelectorAll('td.win').length, clip: getComputedStyle(document.querySelector('td.win'), '::after').clipPath }));
@@ -136,13 +136,15 @@ check('headings never overflow their box (no clipped or mid-word display type)',
 {
   const { ctx, page } = await open('/', 1440, { reducedMotion: 'no-preference' });
   await page.waitForTimeout(1800);
-  const v = await page.evaluate(() => { const h = document.querySelector('.hero-visual'); return !!h && !!h.querySelector('.hp-col-a'); });
-  const box = await page.locator('.hero-visual').boundingBox();
-  await page.mouse.move(box.x + box.width * 0.1, box.y + box.height * 0.1, { steps: 4 });
-  await page.mouse.move(box.x + box.width * 0.95, box.y + box.height * 0.95, { steps: 6 });
-  await page.waitForTimeout(600);
-  const t = await page.evaluate(() => getComputedStyle(document.querySelector('.hero-visual .hp-col-a')).translate);
-  check('signature moment: hero diagram layers follow the pointer', v && t !== 'none' && t !== '0px', t);
+  await page.waitForTimeout(1500);
+  const webgl = await page.evaluate(() => { const gl = document.createElement('canvas').getContext('webgl'); if (!gl) return false; const i = gl.getExtension('WEBGL_debug_renderer_info'); return !/swiftshader|llvmpipe|software|basic render/i.test(i ? String(gl.getParameter(i.UNMASKED_RENDERER_WEBGL)) : ''); });
+  const box = await page.locator('.hero-stone').boundingBox();
+  await page.mouse.move(box.x + box.width * 0.6, box.y + box.height * 0.4, { steps: 4 });
+  await page.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.6, { steps: 6 });
+  await page.waitForTimeout(400);
+  const on = await page.evaluate(() => !!document.querySelector('.stone-gl.on'));
+  const still = await page.evaluate(() => /stone-(dark|light)/.test(getComputedStyle(document.querySelector('.stone-still')).backgroundImage));
+  check('signature moment: the echo stone renders on a hardware GPU, the still everywhere else', (webgl ? on : !on) && still, `hardware webgl ${webgl}, canvas ${on}, still ${still}`);
   await ctx.close();
 }
 

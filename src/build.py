@@ -11,17 +11,18 @@ from pathlib import Path
 
 import art
 import visuals
+import brand
 
 SRC = Path(__file__).resolve().parent
 OUT = SRC.parent
-DOMAIN = "https://www.kortexlab.me"
+DOMAIN = "https://echolith.studio"
 LANGS = ["en", "fr"]
 PREFIX = {"en": "", "fr": "/fr"}
 LOCALE = {"en": "en_US", "fr": "fr_FR"}
 LANG_NAME = {"en": "English", "fr": "Français"}
 LANG_SHORT = {"en": "EN", "fr": "FR"}
 LANG_ENGLISH = {"en": "English", "fr": "French"}
-EMAIL = "contact@kortexlab.me"
+EMAIL = "contact@echolith.studio"
 LINKEDIN = "https://www.linkedin.com/in/hamza-bentarhlia/"
 GA_ID = "G-4440VPDMPW"
 CAL_LINK = "hamza-bentarhlia"
@@ -61,6 +62,7 @@ PAGES = {
     "blog": "/blog/",
     "teardowns": "/teardowns/",
     "contact": "/contact/",
+    "stone": "/stone/",
     "privacy": "/legal/privacy/",
     "terms": "/legal/terms/",
     "cookies": "/legal/cookies/",
@@ -84,6 +86,7 @@ UI = {
         "by_source": "By source",
         "pricing": "Pricing",
         "resources": "Resources",
+        "stone": "The echo test",
         "blog": "Blog",
         "teardowns": "Teardowns",
         "glossary": "Glossary",
@@ -104,7 +107,7 @@ UI = {
         "from-youtube": ("From a YouTube video", "Talks, tutorials, interviews"),
         "from-podcast": ("From a podcast", "Episodes and guest interviews"),
         "from-webinar": ("From a webinar", "Live sessions and recorded demos"),
-        "footer_blurb": "GEO, SEO and content studio. One source becomes a month of content that AI answer engines can quote and search engines can rank.",
+        "footer_blurb": "What you say, set in stone. A GEO, SEO and content studio: one source becomes a month of pages that AI engines quote and search engines rank.",
         "footer_place": "Based in Fès, Morocco. Working with clients worldwide.",
         "stack_line": "Built in Fès. Runs on n8n, Whisper, Gemini, Odoo.",
         "col_product": "Product",
@@ -116,14 +119,14 @@ UI = {
         "privacy": "Privacy",
         "terms": "Terms",
         "cookies": "Cookies",
-        "rights": "KORTEX. All rights reserved.",
+        "rights": "Echolith. All rights reserved.",
         "consent_label": "Cookie choice", "consent_text": "We use Google Analytics cookies to count visits, only if you agree. The site works the same either way.", "consent_more": "Cookie details", "consent_yes": "Accept", "consent_no": "Decline", "consent_settings": "Cookie settings",
         "cta_kicker": "Next step",
         "cta_title": "Make your expertise the answer",
         "cta_text": "Tell us where your expertise lives today. We show you where AI engines already mention your field, and what it would take for them to mention you.",
         "cta_terms": "No setup fees. No commitment.",
         "home_crumb": "Home",
-        "photo_alt": "Hamza Bentarhlia, founder of KORTEX",
+        "photo_alt": "Hamza Bentarhlia, founder of Echolith",
         "book_note": "30 minutes, no deck, you leave with three fixes whether we work together or not.",
         "audit": "AI Citation Audit",
         "checklist": "GEO Audit Checklist",
@@ -154,6 +157,7 @@ UI = {
         "by_source": "Par source",
         "pricing": "Tarifs",
         "resources": "Ressources",
+        "stone": "Le test d'écho",
         "blog": "Blog",
         "teardowns": "Analyses",
         "glossary": "Glossaire",
@@ -174,7 +178,7 @@ UI = {
         "from-youtube": ("À partir d'une vidéo YouTube", "Conférences, tutoriels, interviews"),
         "from-podcast": ("À partir d'un podcast", "Épisodes et interviews d'invités"),
         "from-webinar": ("À partir d'un webinaire", "Sessions live et démos enregistrées"),
-        "footer_blurb": "Studio GEO, SEO et contenu. Une source devient un mois de contenus que les moteurs de réponse IA peuvent citer et que les moteurs de recherche peuvent classer.",
+        "footer_blurb": "Ce que vous dites, gravé dans la pierre. Un studio GEO, SEO et contenu : une source devient un mois de pages que les moteurs d'IA citent et que la recherche classe.",
         "footer_place": "Basé à Fès, au Maroc. Clients dans le monde entier.",
         "stack_line": "Construit à Fès. Fonctionne avec n8n, Whisper, Gemini, Odoo.",
         "col_product": "Offre",
@@ -186,14 +190,14 @@ UI = {
         "privacy": "Confidentialité",
         "terms": "Conditions",
         "cookies": "Cookies",
-        "rights": "KORTEX. Tous droits réservés.",
+        "rights": "Echolith. Tous droits réservés.",
         "consent_label": "Choix des cookies", "consent_text": "Nous utilisons les cookies de Google Analytics pour compter les visites, seulement si vous l'acceptez. Le site fonctionne de la même façon dans les deux cas.", "consent_more": "Détails sur les cookies", "consent_yes": "Accepter", "consent_no": "Refuser", "consent_settings": "Paramètres des cookies",
         "cta_kicker": "Prochaine étape",
         "cta_title": "Faites de votre expertise la réponse",
         "cta_text": "Dites-nous où vit votre expertise aujourd'hui. Nous vous montrons où les moteurs IA parlent déjà de votre domaine, et ce qu'il faudrait pour qu'ils parlent de vous.",
         "cta_terms": "Sans frais d'installation. Sans engagement.",
         "home_crumb": "Accueil",
-        "photo_alt": "Hamza Bentarhlia, fondateur de KORTEX",
+        "photo_alt": "Hamza Bentarhlia, fondateur d'Echolith",
         "book_note": "30 minutes, sans présentation, vous repartez avec trois corrections concrètes, que nous travaillions ensemble ou non.",
         "audit": "Audit de citations IA",
         "checklist": "Checklist d'audit GEO",
@@ -218,6 +222,8 @@ UI = {
 }
 
 ICONS = {
+    "pausebars": '<path d="M9 6v12M15 6v12"/>',
+    "playtri": '<path d="M8 5.5v13l10.5-6.5z"/>',
     "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
     "chevron": '<path d="M6 9l6 6 6-6"/>',
     "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -254,7 +260,9 @@ ICONS = {
     "x": '<path d="M7 7l10 10M17 7L7 17"/>',
 }
 
-LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><radialGradient id="kxg" cx="70%" cy="75%" r="70%"><stop offset="0" stop-color="#FF8576"/><stop offset=".55" stop-color="#FF6B5B"/><stop offset="1" stop-color="#FF6B5B"/></radialGradient></defs><rect width="32" height="32" rx="9" fill="url(#kxg)"/><path d="M11 8.5v15M11 16l9-7.5M13.8 13.6l7.2 9.9" stroke="#14213D" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>'
+LOGO = f'<svg class="mono" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">{brand.MONOGRAM_BARS}</svg>'
+WORDMARK = f'<svg class="wm" viewBox="{brand.WORDMARK_VIEWBOX}" fill="currentColor" aria-hidden="true"><path id="wm-path" d="{brand.WORDMARK_PATH}"/></svg>'
+WORDMARK_USE = f'<svg class="wm" viewBox="{brand.WORDMARK_VIEWBOX}" fill="currentColor" aria-hidden="true"><use href="#wm-path"/></svg>'
 
 
 art.ICON_PATHS = ICONS
@@ -367,7 +375,7 @@ def dropdown(lang, key, label, groups, current):
 
 
 SOLUTION_GROUPS = lambda t: [(t["by_audience"], ["b2b", "creators", "ecommerce"]), (t["by_source"], ["from-blog", "from-youtube", "from-podcast", "from-webinar"])]
-RESOURCE_GROUPS = [(None, ["resources", "blog", "glossary", "compare", "about"])]
+RESOURCE_GROUPS = [(None, ["resources", "blog", "stone", "glossary", "compare", "about"])]
 
 
 def lang_links(lang, pid, mobile=False):
@@ -417,7 +425,7 @@ def header(lang, pid):
     return f'''<a class="skip-link" href="#main">{t["skip"]}</a>
 <header class="site-header" data-header>
 <nav class="nav-pill" aria-label="{t["nav_label"]}">
-<a class="brand" href="{url(lang, "home")}" aria-label="KORTEX">{LOGO}<span>KORTEX</span></a>
+<a class="brand" href="{url(lang, "home")}" aria-label="Echolith">{LOGO}{WORDMARK}</a>
 <ul class="nav-links">{"".join(items)}</ul>
 <div class="nav-actions">{langs}
 <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="{t["theme"]}">{icon("sun", "theme-icon-light")}{icon("moon", "theme-icon-dark")}</button>
@@ -466,6 +474,57 @@ def photo(lang, kind, eager=False):
     )
 
 
+MEDIA = json.loads((OUT / "media" / "manifest.json").read_text(encoding="utf-8"))
+VIDEOS = {v["name"]: v for v in MEDIA["videos"]}
+AV1_LEVEL = {1080: "av01.0.08M.08", 720: "av01.0.05M.08", 480: "av01.0.04M.08"}
+VID_TEXT = {"en": ("Pause video", "Play video"), "fr": ("Mettre la vidéo en pause", "Lire la vidéo")}
+
+
+def video(lang, name, cls=""):
+    v = VIDEOS[name]
+    hi, lo = v["heights"]
+    src = lambda h, c: f'/media/video/{name}-{h}.{c}.mp4'
+    sources = (
+        f'<source src="{src(hi, "av1")}" data-h="{hi}" data-c="av1" type=\'video/mp4; codecs="{AV1_LEVEL[hi]}"\' media="(min-width: 1000px)">'
+        f'<source src="{src(lo, "av1")}" data-h="{lo}" data-c="av1" type=\'video/mp4; codecs="{AV1_LEVEL[lo]}"\'>'
+        f'<source src="{src(hi, "h264")}" data-h="{hi}" data-c="h264" type="video/mp4" media="(min-width: 1000px)">'
+        f'<source src="{src(lo, "h264")}" data-h="{lo}" data-c="h264" type="video/mp4">'
+    )
+    alt, cap = v.get(f"alt_{lang}", ""), v.get(f"caption_{lang}", "")
+    a11y = 'aria-hidden="true" tabindex="-1"' if v["decorative"] else f'aria-label="{html.escape(alt, quote=True)}"'
+    light = f' data-light="{v["light"]}"' if v.get("light") else ""
+    pause, play = VID_TEXT[lang]
+    btn = f'<button class="vid-btn" type="button" data-vid-toggle aria-label="{pause}" data-play="{play}" data-pause="{pause}" hidden>{icon("pausebars", "i-pause")}{icon("playtri", "i-play")}</button>'
+    figcap = f"<figcaption>{html.escape(cap)}</figcaption>" if cap else ""
+    kind = " vid-bg" if v["decorative"] else ""
+    return (
+        f'<figure class="vid{kind}{" " + cls if cls else ""}" data-module="video" data-name="{name}"{light}>'
+        f'<video muted playsinline loop preload="none" poster="/media/video/{name}-poster.webp" width="{v["width"]}" height="{v["height"]}" {a11y}>{sources}</video>'
+        f"{btn}{figcap}</figure>"
+    )
+
+
+SLOT_SIZES = [640, 1280, 1920]
+FES_MARK = "FÈS · 34.03° N · 5.00° W"
+
+
+def photo_slot(lang, slot, cls=""):
+    found = [w for w in SLOT_SIZES if (OUT / "assets" / "img" / "owner" / f"{slot}-{w}.jpg").exists()]
+    if not found:
+        return f'<figure class="slot slot-stone{" " + cls if cls else ""}" aria-hidden="true"><span class="slot-mark">{FES_MARK}</span></figure>'
+    from PIL import Image
+
+    w, h = Image.open(OUT / "assets" / "img" / "owner" / f"{slot}-{found[-1]}.jpg").size
+    meta = next((s for s in MEDIA["needed_shots"] if s["slot"] == slot), {})
+    alt = html.escape(meta.get(f"alt_{lang}", ""), quote=True)
+    srcset = lambda ext: ", ".join(f"/assets/img/owner/{slot}-{x}.{ext} {x}w" for x in found)
+    sizes = "(min-width: 1200px) 1100px, 100vw"
+    return (
+        f'<figure class="slot grade{" " + cls if cls else ""}"><picture><source type="image/avif" srcset="{srcset("avif")}" sizes="{sizes}">'
+        f'<source type="image/webp" srcset="{srcset("webp")}" sizes="{sizes}"><img src="/assets/img/owner/{slot}-{found[-1]}.jpg" srcset="{srcset("jpg")}" sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"></picture></figure>'
+    )
+
+
 def footer_lang(lang, pid, t):
     if len(alternates(pid)) < 2:
         return ""
@@ -491,7 +550,7 @@ def footer(lang, pid="home"):
 <div class="wrap">
 <div class="footer-nl">{newsletter_block(lang, "footer", "footer")}</div>
 <div class="footer-grid">
-<div class="footer-brand"><a class="brand" href="{url(lang, "home")}">{LOGO}<span>KORTEX</span></a><p>{t["footer_blurb"]}</p><p>{t["footer_place"]}</p>
+<div class="footer-brand"><a class="brand" href="{url(lang, "home")}" aria-label="Echolith">{LOGO}{WORDMARK_USE}</a><p>{t["footer_blurb"]}</p><p>{t["footer_place"]}</p>
 <p><a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p><a class="text-link" href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a></p></div>
 {"".join(cols)}
@@ -552,9 +611,27 @@ def checklist_form(lang, place):
 PROOF = json.loads((Path(__file__).resolve().parent.parent / "data" / "citations.json").read_text(encoding="utf-8"))
 CASES = json.loads((Path(__file__).resolve().parent.parent / "data" / "case-studies.json").read_text(encoding="utf-8"))
 PROOF_TEXT = {
-    "en": {"date": "Date", "engine": "Engine and surface", "question": "Question", "named": "Named", "cited": "Cited", "others": "Others cited", "yes": "Yes", "no": "No", "none": "The first dated run has not been published yet. When it is, the full results land here: every question, every engine, what we found and what we changed.", "caption": "Citation log for kortexlab.me", "changes": "Date", "change": "What changed", "case_none": "No case study is published yet. This page is the layout future case studies will use, and it stays out of the sitemap and the navigation until a real one exists.", "challenge": "Challenge", "approach": "Approach", "results": "Results", "quote": "In the client's words", "asof": "Measured"},
-    "fr": {"date": "Date", "engine": "Moteur et interface", "question": "Question", "named": "Nommé", "cited": "Cité", "others": "Autres cités", "yes": "Oui", "no": "Non", "none": "La première série datée n'est pas encore publiée. Quand elle le sera, les résultats complets arriveront ici : chaque question, chaque moteur, ce que nous avons trouvé et ce que nous avons changé.", "caption": "Journal des citations de kortexlab.me", "changes": "Date", "change": "Ce qui a changé", "case_none": "Aucune étude de cas n'est encore publiée. Cette page est la mise en page que les futures études de cas utiliseront, et elle reste hors du sitemap et de la navigation tant qu'une vraie étude n'existe pas.", "challenge": "Enjeu", "approach": "Approche", "results": "Résultats", "quote": "Dans les mots du client", "asof": "Mesuré"},
+    "en": {"date": "Date", "engine": "Engine and surface", "question": "Question", "named": "Named", "cited": "Cited", "others": "Others cited", "yes": "Yes", "no": "No", "none": "The first dated run has not been published yet. When it is, the full results land here: every question, every engine, what we found and what we changed.", "caption": "Citation log for echolith.studio", "changes": "Date", "change": "What changed", "case_none": "No case study is published yet. This page is the layout future case studies will use, and it stays out of the sitemap and the navigation until a real one exists.", "challenge": "Challenge", "approach": "Approach", "results": "Results", "quote": "In the client's words", "asof": "Measured"},
+    "fr": {"date": "Date", "engine": "Moteur et interface", "question": "Question", "named": "Nommé", "cited": "Cité", "others": "Autres cités", "yes": "Oui", "no": "Non", "none": "La première série datée n'est pas encore publiée. Quand elle le sera, les résultats complets arriveront ici : chaque question, chaque moteur, ce que nous avons trouvé et ce que nous avons changé.", "caption": "Journal des citations de echolith.studio", "changes": "Date", "change": "Ce qui a changé", "case_none": "Aucune étude de cas n'est encore publiée. Cette page est la mise en page que les futures études de cas utiliseront, et elle reste hors du sitemap et de la navigation tant qu'une vraie étude n'existe pas.", "challenge": "Enjeu", "approach": "Approche", "results": "Résultats", "quote": "Dans les mots du client", "asof": "Mesuré"},
 }
+
+
+PROOF_CHART_TEXT = {
+    "en": ("Questions where echolith.studio is cited, by monthly run", "No runs logged yet", "The first monthly run of the 40-question test on our own site appears here, with the raw log below it.", "Run", "Real data from the log below. Empty until the first run is logged; nothing here is estimated."),
+    "fr": ("Questions où echolith.studio est cité, par passage mensuel", "Aucun passage consigné pour l'instant", "Le premier passage mensuel du test à 40 questions sur notre propre site s'affichera ici, avec le relevé brut en dessous.", "Passage", "Données réelles issues du relevé ci-dessous. Vide jusqu'au premier passage consigné ; rien n'est estimé ici."),
+}
+
+
+def proof_chart(lang):
+    t = PROOF_CHART_TEXT[lang]
+    runs = PROOF["runs"]
+    dates = sorted({r["date"] for r in runs})
+    engines = sorted({r["engine"] for r in runs})
+    series = [{"name": e, "values": [sum(1 for r in runs if r["date"] == d and r["engine"] == e and r["cited"]) for d in dates]} for e in engines]
+    xs = dates or [f"{t[3]} {i}" for i in range(1, 7)]
+    fig = {"kind": "line", "tag": "real" if runs else None, "ymax": 40, "title": t[0], "x": xs, "series": series, "empty": t[1], "empty_sub": t[2], "caption": t[4], "accent": 0}
+    visuals.figs.DATA["proof-chart"] = fig
+    return visuals.render("fig-proof-chart", lang) if "fig-proof-chart" in visuals.REGISTRY else ""
 
 
 def proof_log(lang):
@@ -677,7 +754,7 @@ def demo_block(lang):
 CALC_TEXT = {
     "en": {
         "eyebrow": "Your numbers",
-        "title": "Compare what you spend with what KORTEX costs",
+        "title": "Compare what you spend with what Echolith costs",
         "lead": "Move the sliders to match how you work today. The numbers update as you go, and nothing leaves this page.",
         "assets": "Assets you need per month",
         "rate": "What you pay per asset today",
@@ -685,7 +762,7 @@ CALC_TEXT = {
         "value": "Value of your time",
         "per_hour": "per hour",
         "current": "Your current monthly cost",
-        "kortex": "KORTEX plan for that volume",
+        "ours": "Echolith plan for that volume",
         "production": "Production",
         "time": "your time",
         "from": "from",
@@ -702,7 +779,7 @@ CALC_TEXT = {
     },
     "fr": {
         "eyebrow": "Vos chiffres",
-        "title": "Comparez ce que vous dépensez avec ce que coûte KORTEX",
+        "title": "Comparez ce que vous dépensez avec ce que coûte Echolith",
         "lead": "Réglez les curseurs selon votre façon de travailler aujourd'hui. Les chiffres se mettent à jour en direct, et rien ne quitte cette page.",
         "assets": "Contenus dont vous avez besoin par mois",
         "rate": "Ce que vous payez par contenu aujourd'hui",
@@ -710,7 +787,7 @@ CALC_TEXT = {
         "value": "Valeur de votre temps",
         "per_hour": "de l'heure",
         "current": "Votre coût mensuel actuel",
-        "kortex": "L'offre KORTEX pour ce volume",
+        "ours": "L'offre Echolith pour ce volume",
         "production": "Production",
         "time": "votre temps",
         "from": "dès",
@@ -777,7 +854,7 @@ def calc_block(lang):
         f'</form>'
         f'<div class="calc2-out" aria-live="polite" aria-atomic="true">'
         f'<div class="co-grid"><div class="co-col"><h3>{t["current"]}</h3><p class="co-big" data-current>{m(current)}</p><p class="co-sub">{t["production"]} <span data-production>{m(production)}</span>, {t["time"]} <span data-time>{m(own_time)}</span></p></div>'
-        f'<div class="co-col"><h3>{t["kortex"]}</h3><p class="co-big"><span class="co-from" data-from-label{" hidden" if plan != "TITAN" else ""}>{t["from"]} </span><span data-plan-price>{m(price)}</span></p><p class="co-sub"><strong data-plan-name>{plan}</strong> {t["per_month"]}. <span data-perasset>{t["perasset"][plan]}</span></p></div></div>'
+        f'<div class="co-col"><h3>{t["ours"]}</h3><p class="co-big"><span class="co-from" data-from-label{" hidden" if plan != "TITAN" else ""}>{t["from"]} </span><span data-plan-price>{m(price)}</span></p><p class="co-sub"><strong data-plan-name>{plan}</strong> {t["per_month"]}. <span data-perasset>{t["perasset"][plan]}</span></p></div></div>'
         f'<p class="co-verdict" data-verdict>{verdict}</p>'
         f'<p class="co-note">{t["note"]}</p><p class="co-note" data-fit>{t["fit"]}</p><p class="co-note">{t["price_note"]}</p>'
         f'<a class="btn btn-primary" href="{book}" {BOOK_ATTRS} data-cta="calc" data-calc-book>{t["book"]}{icon("arrow", "flip")}</a>'
@@ -980,7 +1057,7 @@ def article_cta(lang, pid, body):
     return re.sub(contact, replacement, body, count=1)
 
 
-AUDIT_POSTS = {"llms-txt-what-to-do", "schema-markup-ai-engines-read", "measure-ai-citations", "get-cited-by-chatgpt-perplexity-gemini", "webinar-to-content-system", "content-audit-ai-retrieval", "answer-engine-visibility-guide", "entity-seo-for-founders", "repurposing-mistakes-that-kill-authority", "geo-in-french-and-arabic"}
+AUDIT_POSTS = {"the-anatomy-of-a-cited-page", "geo-for-francophone-markets", "content-decay-in-ai-answers", "b2b-buyer-questions-map", "llms-txt-what-to-do", "schema-markup-ai-engines-read", "measure-ai-citations", "get-cited-by-chatgpt-perplexity-gemini", "webinar-to-content-system", "content-audit-ai-retrieval", "answer-engine-visibility-guide", "entity-seo-for-founders", "repurposing-mistakes-that-kill-authority", "geo-in-french-and-arabic"}
 
 
 def cta_band(lang, invert=False):
@@ -1049,6 +1126,23 @@ def labnotes_block(lang):
     )
 
 GLOSS_EXTRA = json.loads((DATA_DIR / "glossary-extra.json").read_text(encoding="utf-8"))
+GLOSS_TABLE = json.loads((DATA_DIR / "glossary-table.json").read_text(encoding="utf-8"))
+GT_TEXT = {"en": ("Term", "Means", "Example", "Why AI cares", "The term at a glance"), "fr": ("Terme", "Signifie", "Exemple", "Pourquoi l'IA y tient", "Le terme en bref")}
+
+
+def gloss_table(lang, pid, meta):
+    slug = pid.split("/", 1)[1]
+    ex = GLOSS_TABLE.get(slug, {}).get(lang)
+    why = GLOSS_EXTRA.get(slug, {}).get(lang)
+    if not ex or not why:
+        return ""
+    t = GT_TEXT[lang]
+    term = strip_tags(meta.get("h1", meta["title"]))
+    means = meta.get("summary", meta["description"])
+    return (
+        f'<div class="table-wrap gl-table"><table><caption>{t[4]}</caption><thead><tr><th scope="col">{t[0]}</th><th scope="col">{t[1]}</th><th scope="col">{t[2]}</th><th scope="col">{t[3]}</th></tr></thead>'
+        f"<tbody><tr><td>{html.escape(term)}</td><td>{html.escape(means)}</td><td>{html.escape(ex)}</td><td>{html.escape(why)}</td></tr></tbody></table></div>\n"
+    )
 TAXONOMY = json.loads((DATA_DIR / "taxonomy.json").read_text(encoding="utf-8"))
 SOURCE_MIX = json.loads((DATA_DIR / "source-mix.json").read_text(encoding="utf-8"))
 
@@ -1346,7 +1440,7 @@ def split_headline(body):
                 if not w.strip():
                     return w
                 idx += 1
-                return f'<span class="hw" style="--w:{idx}">{w}</span>'
+                return f'<span class="hw" style="--w:{idx}" data-g="{w}">{w}</span>'
             out.append("".join(word(w) for w in re.split(r"(\s+)", part)))
     new = "".join(out)
     new = new.replace("hw hw-chip", f"hw hw-chip\" style=\"--w:{idx + 3}", 1) if "hw hw-chip" in new else new
@@ -1372,8 +1466,10 @@ def hiw_logs(body, lang, pid):
 def mark_wins(body):
     def table(m):
         tb = m.group(0)
+        if 'class="win"' in tb:
+            return tb
         heads = re.findall(r"<th[^>]*>(.*?)</th>", tb.split("<tbody", 1)[0], flags=re.S)
-        idx = next((i for i, h in enumerate(heads) if "kortex" in strip_tags(h).lower()), None)
+        idx = next((i for i, h in enumerate(heads) if "echolith" in strip_tags(h).lower()), None)
         feat = idx is None and 'class="is-featured"' in tb
         if idx is None and not feat:
             return tb
@@ -1394,6 +1490,33 @@ def mark_wins(body):
     return re.sub(r"<table\b.*?</table>", table, body, flags=re.S)
 
 
+WIN_TEXT = {"en": "better fit", "fr": "meilleure option"}
+
+
+def data_tables(body, lang):
+    def table(m):
+        tb = m.group(0)
+        if re.match(r"<table[^>]*class=", tb):
+            return tb
+        head, sep, rest = tb.partition("<tbody")
+        labels = [strip_tags(h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", head, flags=re.S)]
+        def row(r):
+            cells = re.findall(r"<t[dh][^>]*>.*?</t[dh]>", r.group(0), flags=re.S)
+            out = []
+            for i, c in enumerate(cells):
+                if i == 0 and c.startswith("<td"):
+                    c = re.sub(r"^<td([^>]*)>(.*)</td>$", r'<th scope="row"\1>\2</th>', c, flags=re.S)
+                elif c.startswith("<td") and i < len(labels):
+                    c = c.replace("<td", f'<td data-label="{html.escape(labels[i], quote=True)}"', 1)
+                if 'class="win"' in c.split(">", 1)[0]:
+                    c = c[: c.rfind("</td>")] + f'<span class="visually-hidden"> ({WIN_TEXT[lang]})</span></td>'
+                out.append(c)
+            return "<tr>" + "".join(out) + "</tr>"
+        rest = re.sub(r"<tr>.*?</tr>", row, rest, flags=re.S)
+        return head.replace("<table", '<table class="dt"', 1) + sep + rest
+    return re.sub(r"<table\b.*?</table>", table, body, flags=re.S)
+
+
 def highlight_headings(body):
     def one(m):
         text = m.group(2)
@@ -1401,7 +1524,16 @@ def highlight_headings(body):
             return m.group(0)
         head, _, last = text.rpartition(" ")
         return f'{m.group(1)}{head} <span class="hl-mark">{last}</span></h2>'
-    return re.sub(r'(<div class="section-head[^"]*">.*?<h2 [^>]*>)([^<]*?)</h2>', one, body, flags=re.S)
+    return re.sub(r'(<div (?:data-n="\d+" )?class="section-head[^"]*"[^>]*>.*?<h2 [^>]*>)([^<]*?)</h2>', one, body, flags=re.S)
+
+
+def echo_headings(body):
+    def one(m):
+        if "data-g=" in m.group(2):
+            return m.group(0)
+        text = html.escape(html.unescape(strip_tags(m.group(3))).strip(), quote=True)
+        return f'{m.group(1)}<h2{m.group(2)} data-g="{text}">{m.group(3)}</h2>'
+    return re.sub(r'(<div (?:data-n="\d+" )?class="section-head[^"]*"[^>]*>(?:(?!</div>).)*?)<h2([^>]*)>(.*?)</h2>', one, body, flags=re.S)
 
 
 def draw_icons(body):
@@ -1410,7 +1542,7 @@ def draw_icons(body):
     return re.sub(r'<div class="glass audience">.*?<div class="card-icon">.*?</div>', block, body, flags=re.S)
 
 
-FORCE_STACK = {"samples-title", "steps-title", "who-title", "how-title", "labnotes-title"}
+FORCE_STACK = {"answers-title", "climb-title", "name-title", "story-title", "source-title", "receive-title", "samples-title", "steps-title", "who-title", "how-title", "labnotes-title"}
 
 
 INVERT_SECTION = {
@@ -1453,6 +1585,7 @@ def anatomy(body, pid):
         if '<span class="eyebrow">' in inner and (not navmode or 'data-nav=' in attrs):
             count[0] += 1
             inner = inner.replace('<span class="eyebrow">', f'<span class="eyebrow"><span class="sx-n" aria-hidden="true">{count[0]:02d}</span>', 1)
+            inner = inner.replace('<div class="section-head"', f'<div data-n="{count[0]:02d}" class="section-head"', 1)
         return f"<section{attrs}>{inner}</section>"
 
     out = re.sub(r"<section(\s[^>]*class=\"section[^>]*)>(.*?)</section>", one, body, flags=re.S)
@@ -1497,7 +1630,7 @@ def resolve(body, lang):
     body = body.replace("{{teaser}}", teaser_block(lang, "teaser"))
     body = body.replace("{{calc}}", calc_block(lang))
     body = body.replace("{{checklist_items}}", checklist_items(lang))
-    body = body.replace("{{proof_log}}", proof_log(lang)).replace("{{proof_screens}}", proof_screens(lang)).replace("{{proof_changelog}}", proof_changelog(lang)).replace("{{case_studies}}", case_studies(lang))
+    body = body.replace("{{proof_chart}}", proof_chart(lang)).replace("{{proof_log}}", proof_log(lang)).replace("{{proof_screens}}", proof_screens(lang)).replace("{{proof_changelog}}", proof_changelog(lang)).replace("{{case_studies}}", case_studies(lang))
     body = body.replace("{{checklist_form_top}}", checklist_form(lang, "top")).replace("{{checklist_form_bottom}}", checklist_form(lang, "bottom"))
     body = body.replace("@@contact_action", CONTACT_ACTION).replace("@@leads_action", LEADS_ACTION)
     body = body.replace("@@linkedin", LINKEDIN)
@@ -1562,6 +1695,8 @@ def listing(lang, hub):
 
 
 def article_wrap(lang, pid, meta, body):
+    if meta.get("kind") == "term":
+        body = gloss_table(lang, pid, meta) + body
     t = LIST_TEXT[lang]
     hub = pid.split("/")[0]
     hub_label = UI[lang].get(hub, hub)
@@ -1637,13 +1772,14 @@ def schema(lang, pid, meta, body):
         {
             "@type": "Organization",
             "@id": org_id,
-            "name": "KORTEX",
+            "name": "Echolith",
             "url": DOMAIN + "/",
             "logo": {"@type": "ImageObject", "url": DOMAIN + "/logo.svg"},
             "image": DOMAIN + "/assets/og/home-en.jpg",
-            "alternateName": "KORTEX Lab",
+            "alternateName": "Echolith Studio",
+            "slogan": "What you say, set in stone.",
             "email": EMAIL,
-            "description": "KORTEX is a GEO, SEO and content creation studio. It turns one source, such as a blog post, YouTube video, podcast episode or webinar, into up to 30+ assets built to be cited by AI answer engines and ranked by search engines.",
+            "description": "Echolith is a GEO, SEO and content creation studio. It turns one source, such as a blog post, YouTube video, podcast episode or webinar, into up to 30+ assets built to be cited by AI answer engines and ranked by search engines.",
             "founder": {"@type": "Person", "@id": person_id, "name": "Hamza Bentarhlia", "jobTitle": "Founder", "image": DOMAIN + "/assets/img/founder-portrait-608.jpg", "sameAs": [LINKEDIN]},
             "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": EMAIL, "url": CAL_URL, "availableLanguage": [LANG_ENGLISH[l] for l in ACTIVE_LANGS]},
             "address": {"@type": "PostalAddress", "addressLocality": "Fès", "addressCountry": "MA"},
@@ -1652,7 +1788,7 @@ def schema(lang, pid, meta, body):
             "sameAs": [LINKEDIN],
             "knowsAbout": ["Generative Engine Optimization", "Answer Engine Optimization", "Search Engine Optimization", "Content strategy", "AI citation tracking"],
         },
-        {"@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": "KORTEX", "inLanguage": ACTIVE_LANGS, "publisher": {"@id": org_id}},
+        {"@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": "Echolith", "inLanguage": ACTIVE_LANGS, "publisher": {"@id": org_id}},
         {
             "@type": "WebPage",
             "@id": page_url + "#webpage",
@@ -1718,7 +1854,7 @@ def schema(lang, pid, meta, body):
         graph.append({
             "@type": "Service",
             "@id": DOMAIN + "/#service",
-            "name": "KORTEX GEO, SEO and content system",
+            "name": "Echolith GEO, SEO and content system",
             "serviceType": "Generative Engine Optimization",
             "provider": {"@id": org_id},
             "areaServed": "Worldwide",
@@ -1770,7 +1906,7 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
     if "en" in alts:
         hreflang += f'<link rel="alternate" hreflang="x-default" href="{abs_url("en", pid)}">'
     robots = ('<meta name="robots" content="noindex, nofollow">' if pid == "login" else '<meta name="robots" content="noindex, follow">') if meta.get("noindex") else ""
-    fonts = ["archivo-display", "inter"]
+    fonts = ["instrument-serif"]
     preload = "".join(f'<link rel="preload" href="/assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in fonts)
     og_alt = "".join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in alts if l != lang)
     title = html.escape(meta["title"], quote=True)
@@ -1782,9 +1918,10 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
 <meta name="description" content="{desc}">
 {robots}{"" if pid == "404" else f'<link rel="canonical" href="{abs_url(lang, pid)}">'}
 {feed_link(lang, pid)}{hreflang}
-<meta name="theme-color" content="#0B1327">
+<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EDE6DA" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="{meta.get("og_type", "website")}">
-<meta property="og:site_name" content="KORTEX">
+<meta property="og:site_name" content="Echolith">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 {"" if pid == "404" else f'<meta property="og:url" content="{abs_url(lang, pid)}">'}
@@ -1796,7 +1933,7 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{image}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <script>(function(d){{d.classList.add("js");try{{var t=localStorage.getItem("kx-theme");if(t==="light"||t==="dark")d.dataset.theme=t}}catch(e){{}}try{{if(sessionStorage.getItem("kx-in"))d.classList.add("no-entry");else sessionStorage.setItem("kx-in","1")}}catch(e){{}}}})(document.documentElement)</script>
@@ -1882,6 +2019,10 @@ HERO_KINDS = {"split", "stage", "backdrop", "editorial"}
 
 def decorate(body, pid, meta, lang):
     body = re.sub(r"\{\{v:([a-z0-9-]+)\}\}", lambda m: visuals.render(m.group(1), lang), body)
+    body = re.sub(r"\{\{video:([a-z0-9{}-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: video(lang, m.group(1).replace("{lang}", lang), m.group(2) or ""), body)
+    body = re.sub(r"\{\{slot:([a-z0-9-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: photo_slot(lang, m.group(1), m.group(2) or ""), body)
+    body = re.sub(r"\{\{video:([a-z0-9-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: video(lang, m.group(1).replace("{lang}", lang), m.group(2) or ""), body)
+    body = re.sub(r"\{\{slot:([a-z0-9-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: photo_slot(lang, m.group(1), m.group(2) or ""), body)
     if pid.startswith("compare/") and lang in ("en", "fr"):
         body = body.replace('<div class="vs">', '<div class="vs" data-module="verdict" data-ix="verdict" data-lang="' + lang + '">', 1)
     vis = meta.get("visual", "")
@@ -1980,9 +2121,12 @@ def render(lang, pid, critical, css_v, js_v):
     body, has_invert = anatomy(body, pid)
     body = split_headline(body)
     body = mark_wins(body)
+    body = data_tables(body, lang)
     body = highlight_headings(body)
+    body = echo_headings(body)
     body = draw_icons(body)
-    body = body.replace('<div class="sd-row">', '<div class="sd-row" data-module="rowdrag" tabindex="0" role="region" aria-label="Sample assets, scroll sideways">')
+    row_label = {"en": "Sample assets, drag or use the arrow keys", "fr": "Exemples de contenus, faites glisser ou utilisez les flèches"}[lang]
+    body = re.sub(r'<div class="sd-row"( data-fan)?>', lambda m: f'<div class="sd-row"{m.group(1) or ""} data-module="rowdrag" data-verb="drag" tabindex="0" role="region" aria-label="{row_label}">', body)
     body = hiw_logs(body, lang, pid)
     direction = ""
     band = "" if meta.get("band") == "no" else cta_band(lang, invert=not has_invert)
@@ -2022,7 +2166,7 @@ def output_path(lang, pid):
 def feed_link(lang, pid):
     if pid != "blog" and not pid.startswith("blog/"):
         return ""
-    title = html.escape(f"KORTEX {t_blog_label(lang)}", quote=True)
+    title = html.escape(f"Echolith {t_blog_label(lang)}", quote=True)
     return f'<link rel="alternate" type="application/rss+xml" title="{title}" href="{DOMAIN}{url(lang, "blog")}feed.xml">\n'
 
 
@@ -2046,7 +2190,7 @@ def feed_xml(lang):
     home = abs_url(lang, "blog")
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
-        f"<title>KORTEX {t_blog_label(lang)}</title><link>{home}</link><description>{html.escape(parse_page(source_path(lang, 'blog'))[0]['description'])}</description>"
+        f"<title>Echolith {t_blog_label(lang)}</title><link>{home}</link><description>{html.escape(parse_page(source_path(lang, 'blog'))[0]['description'])}</description>"
         f'<language>{lang}</language><atom:link href="{home}feed.xml" rel="self" type="application/rss+xml"/>'
         + "".join(items)
         + "</channel></rss>\n"
@@ -2089,9 +2233,6 @@ BLOG_SLUGS = {
 }
 
 
-LEGACY_AR = json.loads((DATA_DIR / "legacy-ar.json").read_text(encoding="utf-8"))
-
-
 def redirects():
     table = {
         "tarifs.html": ("fr", "pricing"),
@@ -2105,13 +2246,16 @@ def redirects():
         "fr/free-geo-audit/index.html": ("fr", "contact"),
         "contact_v2.html": ("fr", "contact"),
         "legal/index.html": ("en", "privacy"),
+        "compare/kortex-vs-chatgpt/index.html": ("en", "compare/echolith-vs-chatgpt"),
+        "compare/kortex-vs-freelance-writer/index.html": ("en", "compare/echolith-vs-freelance-writer"),
+        "compare/kortex-vs-in-house-writer/index.html": ("en", "compare/echolith-vs-in-house-writer"),
+        "compare/kortex-vs-seo-agency/index.html": ("en", "compare/echolith-vs-seo-agency"),
+        "fr/compare/kortex-vs-chatgpt/index.html": ("fr", "compare/echolith-vs-chatgpt"),
+        "fr/compare/kortex-vs-freelance-writer/index.html": ("fr", "compare/echolith-vs-freelance-writer"),
+        "fr/compare/kortex-vs-in-house-writer/index.html": ("fr", "compare/echolith-vs-in-house-writer"),
+        "fr/compare/kortex-vs-seo-agency/index.html": ("fr", "compare/echolith-vs-seo-agency"),
         "fr/legal/index.html": ("fr", "privacy"),
     }
-    for pid in LEGACY_AR:
-        out = ("ar/" + url("en", pid).strip("/") + "/index.html").replace("ar//", "ar/")
-        table[out] = ("en", pid)
-    table["ar/free-geo-audit/index.html"] = ("en", "contact")
-    table["ar/legal/index.html"] = ("en", "privacy")
     for en_slug, fr_slug in BLOG_SLUGS.items():
         table[f"blog-{fr_slug}.html"] = ("fr", f"blog/{en_slug}")
         table[f"blog-{en_slug}.html"] = ("en", f"blog/{en_slug}")
@@ -2125,7 +2269,7 @@ def redirect_page(target_lang, pid, old=""):
         lang, path = "en", url("en", pid) if exists("en", pid) else "/"
     full = DOMAIN + path
     return (
-        f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>KORTEX</title>'
+        f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>Echolith</title>'
         f'<link rel="canonical" href="{full}"><meta name="robots" content="noindex, follow">'
         f'<meta http-equiv="refresh" content="0; url={path}"></head>'
         f'<body><p><a href="{path}">{full}</a></p></body></html>\n'
@@ -2134,9 +2278,9 @@ def redirect_page(target_lang, pid, old=""):
 
 def llms_txt():
     lines = [
-        "# KORTEX",
+        "# Echolith",
         "",
-        "> KORTEX is a GEO, SEO and content creation studio based in Fès, Morocco, serving clients worldwide. A client provides one source (a blog post, YouTube video, podcast episode or webinar) and KORTEX turns it into up to 30+ assets built to be cited by AI answer engines such as ChatGPT, Perplexity, Gemini, Google AI Overviews and Claude, and ranked by search engines. Expertise is extracted from the client's own content, never invented, and a person reviews everything before publication.",
+        "> Echolith is a GEO, SEO and content creation studio based in Fès, Morocco, serving clients worldwide. A client provides one source (a blog post, YouTube video, podcast episode or webinar) and Echolith turns it into up to 30+ assets built to be cited by AI answer engines such as ChatGPT, Perplexity, Gemini, Google AI Overviews and Claude, and ranked by search engines. Expertise is extracted from the client's own content, never invented, and a person reviews everything before publication.",
         "",
         "## Plans",
         "- GHOST: €2,500 per month. 1 source per month, 10 assets per source, monthly citation check on 10 buyer questions, delivery in 5 business days.",
@@ -2148,7 +2292,7 @@ def llms_txt():
         "",
         "## Key pages",
     ]
-    for pid in ["home", "how-it-works", "pricing", "audit", "checklist", "proof", "solutions", "b2b", "creators", "ecommerce", "resources", "compare", "glossary", "blog", "about", "contact"]:
+    for pid in ["home", "how-it-works", "pricing", "audit", "checklist", "stone", "proof", "solutions", "b2b", "creators", "ecommerce", "resources", "compare", "glossary", "blog", "about", "contact"]:
         if exists("en", pid):
             meta, _ = parse_page(source_path("en", pid))
             lines.append(f"- [{strip_tags(meta.get('h1', meta['title']))}]({abs_url('en', pid)}): {meta['description']}")
@@ -2168,8 +2312,8 @@ def robots_txt():
 
 
 def main():
-    critical = minify_css((SRC / "styles" / "tokens.css").read_text(encoding="utf-8") + (SRC / "styles" / "critical.css").read_text(encoding="utf-8") + (SRC / "styles" / "v2.css").read_text(encoding="utf-8"))
-    site_css = minify_css((SRC / "styles" / "site.css").read_text(encoding="utf-8") + (SRC / "styles" / "v2.css").read_text(encoding="utf-8"))
+    critical = minify_css((SRC / "styles" / "tokens.css").read_text(encoding="utf-8") + (SRC / "styles" / "critical.css").read_text(encoding="utf-8") + (SRC / "styles" / "v2.css").read_text(encoding="utf-8") + (SRC / "styles" / "echolith.css").read_text(encoding="utf-8"))
+    site_css = minify_css((SRC / "styles" / "site.css").read_text(encoding="utf-8") + (SRC / "styles" / "v2.css").read_text(encoding="utf-8") + (SRC / "styles" / "echolith.css").read_text(encoding="utf-8"))
     for f in sorted((SRC / "styles" / "v").glob("*.css")):
         VCSS[f.stem] = minify_css(f.read_text(encoding="utf-8"))
     css_out = OUT / "assets" / "css" / "site.css"

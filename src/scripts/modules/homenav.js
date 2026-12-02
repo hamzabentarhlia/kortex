@@ -40,6 +40,11 @@ export function init(nav) {
     sync();
   }, { rootMargin: '-46% 0px -46% 0px' });
   covers.forEach((c) => cio.observe(c));
+  const wide = new IntersectionObserver((es) => {
+    es.forEach((en) => { if (en.isIntersecting) over.add(en.target); else over.delete(en.target); });
+    sync();
+  }, { rootMargin: '-22% 0px -22% 0px' });
+  document.querySelectorAll('.sd-row, [data-rail-hide]').forEach((c) => wide.observe(c));
   sync();
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {

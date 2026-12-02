@@ -1,7 +1,7 @@
 import re,sys,html
 from pathlib import Path
 root=Path(__file__).resolve().parent.parent
-urls=re.findall(r"<loc>https://www\.kortexlab\.me([^<]*)</loc>",(root/"sitemap.xml").read_text())
+urls=re.findall(r"<loc>https://echolith\.studio([^<]*)</loc>",(root/"sitemap.xml").read_text())
 bad=[];stats={"desc":0,"alt":0,"h1":0,"lang":0}
 for u in urls:
     f=root/u.lstrip("/")/"index.html" if u!="/" else root/"index.html"

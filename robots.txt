@@ -28,4 +28,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://www.kortexlab.me/sitemap.xml
+Sitemap: https://echolith.studio/sitemap.xml

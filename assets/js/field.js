@@ -11,7 +11,7 @@ export function init(host) {
   const pointer = { x: -999, y: -999 };
 
   const readInk = () => {
-    const hex = getComputedStyle(document.documentElement).getPropertyValue('--text').trim();
+    const hex = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
     const m = /^#?([0-9a-f]{6})$/i.exec(hex);
     if (m) ink = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)).join(',');
   };

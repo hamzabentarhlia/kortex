@@ -1,9 +1,21 @@
 {
   "categories": {
-    "strategy": {"en": "Strategy", "fr": "Stratégie"},
-    "technical": {"en": "Technical", "fr": "Technique"},
-    "measurement": {"en": "Measurement", "fr": "Mesure"},
-    "systems": {"en": "Content systems", "fr": "Systèmes de contenu"}
+    "strategy": {
+      "en": "Strategy",
+      "fr": "Stratégie"
+    },
+    "technical": {
+      "en": "Technical",
+      "fr": "Technique"
+    },
+    "measurement": {
+      "en": "Measurement",
+      "fr": "Mesure"
+    },
+    "systems": {
+      "en": "Content systems",
+      "fr": "Systèmes de contenu"
+    }
   },
   "posts": {
     "answer-engine-visibility-guide": "technical",
@@ -25,6 +37,14 @@
     "repurposing-mistakes-that-kill-authority": "systems",
     "human-qa-layer": "systems",
     "podcast-to-authority": "systems",
-    "geo-in-french-and-arabic": "technical"
+    "geo-in-french-and-arabic": "technical",
+    "ai-search-is-a-citation-economy": "strategy",
+    "the-anatomy-of-a-cited-page": "technical",
+    "founder-voice-is-the-moat": "strategy",
+    "geo-for-francophone-markets": "technical",
+    "from-sales-call-to-content": "systems",
+    "content-decay-in-ai-answers": "measurement",
+    "b2b-buyer-questions-map": "measurement",
+    "what-we-refuse-to-publish": "strategy"
   }
 }

@@ -1,4 +1,4 @@
-title: GEO in French and Arabic: how to be cited outside English | KORTEX
+title: GEO in French and Arabic: how to be cited outside English | Echolith
 description: How to make a site citable in French and Arabic: separate URLs, correct hreflang, native writing instead of machine translation, per-language measurement.
 h1: GEO in French and Arabic: be cited in the language your buyer asks in
 summary: How to make a site citable in French and Arabic: separate URLs, correct hreflang, native writing instead of machine translation, stable entity names and per-language measurement.
@@ -43,7 +43,7 @@ in_short: Buyers put long questions to assistants in their own language, so a si
 <h2>One language per page</h2>
 <p>Google determines the language of a page from the visible content and does not use code-level language information such as the <code>lang</code> attribute. It advises using a single language for content and navigation on each page and avoiding side-by-side translations. Translating only the navigation and footer while leaving the body in one language can create a bad experience, because the page then mixes languages.</p>
 <p>Keep the <code>lang</code> attribute correct anyway, because browsers and screen readers use it, and set <code>dir="rtl"</code> on Arabic pages.</p>
-<details class="aside"><summary>Latin names inside Arabic text</summary><div><p>Brand names such as KORTEX, n8n or Odoo appear in Latin script inside right-to-left sentences. Without isolation, punctuation and neighbouring words can reorder around them. Wrapping each Latin run in a <code>bdi</code> element keeps it intact, and keeping the same Latin spelling in every language preserves the entity.</p></div></details>
+<details class="aside"><summary>Latin names inside Arabic text</summary><div><p>Brand names such as Echolith, n8n or Odoo appear in Latin script inside right-to-left sentences. Without isolation, punctuation and neighbouring words can reorder around them. Wrapping each Latin run in a <code>bdi</code> element keeps it intact, and keeping the same Latin spelling in every language preserves the entity.</p></div></details>
 <h2>Keep entities stable across scripts</h2>
 <p>An <a href="@glossary/entity">entity</a> has to stay recognizable across languages. Keep the company name in the same Latin spelling everywhere, even inside Arabic text. Keep the founder's name in one transliteration per script and use it on every page. Define the key terms of your method once per language, in a glossary entry, so the French and Arabic versions point at the same concept and not at three different ones. The reasoning is in <a href="@blog/entity-seo-for-founders">entity SEO for founders</a>.</p>
 <h2>A worked example, invented for illustration</h2>

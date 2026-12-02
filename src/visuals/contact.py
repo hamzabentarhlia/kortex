@@ -50,7 +50,7 @@ def call(lang):
         ),
         (
             T(lang, "Your recommended plan and next step", "Votre plan recommandé et la prochaine étape", "خطتك المقترحة والخطوة التالية"),
-            T(lang, "You leave with a clear recommendation. If KORTEX is not the right fit, we say so.", "Vous repartez avec une recommandation claire. Si KORTEX ne vous convient pas, nous vous le disons.", "تخرج بتوصية واضحة. وإن لم تكن KORTEX مناسبة لك، نقول لك ذلك."),
+            T(lang, "You leave with a clear recommendation. If Echolith is not the right fit, we say so.", "Vous repartez avec une recommandation claire. Si Echolith ne vous convient pas, nous vous le disons.", "تخرج بتوصية واضحة. وإن لم تكن Echolith مناسبة لك، نقول لك ذلك."),
             f'<span class="ct-mini" aria-hidden="true">{plan}</span>',
         ),
     ]

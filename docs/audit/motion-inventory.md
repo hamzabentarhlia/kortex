@@ -12,9 +12,9 @@ Every effect that ships. Easing `out` is `cubic-bezier(.22,1,.36,1)`, `ease` is 
 | Same | Lead paragraph | Load | opacity, transform (14 px) | 600 ms, delay 560 ms, out | Removed |
 | Same | Buttons and note | Load | opacity, transform (14 px) | 600 ms, delay 700 ms, out | Removed |
 | Every page | Header | Load | opacity, transform (14 px) | 700 ms, delay 300 ms, out | Removed |
-| Home, 404 | Field canvas | Load | opacity | 1,100 ms, delay 600 ms, out | Removed, one frozen frame |
+| 404 | Field canvas | Load | opacity | 1,100 ms, delay 600 ms, out | Removed, one frozen frame |
 | Every page after the first | None of the above | Navigation | `html.no-entry` skips the sequence | - | - |
-| Every page | Page cross-fade | Navigation | View Transitions, UA cross-fade | 280 ms | Browser default, removed by the OS setting |
+| Every page | Stone-dust wipe | Navigation (cross-document View Transitions) | new page clip-path, jagged edge rising; old page opacity to .6; header wordmark keeps its own transition name so it holds still while the page changes | 300 ms, out | `@view-transition` set to none, no animation |
 
 ## Scroll
 
@@ -96,3 +96,23 @@ These are small, paint-only state changes, listed here so nothing is hidden: bor
 | Comparison tables | Row hover | Hover | row background step; the winning cell turns ember text with a hairline stroke (no weight change, so no layout shift) | 180 ms | Instant |
 | Comparison tables | Winning-cell check | Table enters viewport | clip-path draws the check | 500 ms, out, 300 ms delay | Static check |
 | Home | Hero diagram depth (signature moment) | Pointer anywhere over the page while the hero is in view | the tabs, source column and asset column each translate by up to 4, 8 and 10 px against the pointer, a layered diagram that floats | 160 ms linear | Removed |
+
+
+## Echolith additions
+
+| Page | Element | Trigger | Properties | Duration, easing | Reduced motion |
+|---|---|---|---|---|---|
+| Home | Echo stone (WebGL) | After load and idle, then pointer movement; slow autonomous path on touch | Canvas fades in over the still (opacity); ripples rendered in the shader (relief, molten rim); light drifts with the pointer | Fade 1,400 ms out; each ripple lives 4.5 s; 30 fps cap on coarse pointers, DPR capped at 1.5; paused off screen and on hidden tabs | Not started; the AVIF, WebP or JPEG still stays. Same under Save-Data, without WebGL and without JS |
+| Home and every page with a display headline | Echo ghost on headline words | Load, first page of the session | `::after` copy of each word: opacity 0 to .08 to 0, translate to 6 px, 6 px | 1,600 ms out, starts 560 ms + 60 ms per word | Ghost not rendered |
+| Every page | Echo ghost on section headings | Heading enters the viewport (reveal system adds `.is-in`) | `::after` copy of the heading: opacity and translate as above | 1,600 ms out, delay 300 ms | Ghost not rendered |
+| Every page | Section number chisel mark | Static | Mono numeral at 6 percent behind the heading | - | Same |
+| Every page | Lamp glow | Page scroll (`animation-timeline: scroll(root)`) | transform of a soft molten radial glow across the page | Linked to scroll position | Static at the top right |
+| Every page | Grain | Static | Fixed noise overlay at `--grain-opacity` (5 percent dark, 3.5 percent light) | - | Same |
+| How it works | Scroll story, one pinned stage | Scroll through a 460vh track (CSS sticky, native scroll speed) | One progress variable drives paused CSS animations: stone cracks (stroke), fragments fly from stone to brief to asset tiles (transform, opacity), tiles light up, review checks draw, citation lines draw, step caption and counter cross-fade, progress bar scales | Tied to scroll | Static, finished diagram with all five steps listed; also below 640px and without JS |
+| Home | Deliverable fan | Row enters the viewport | Six cards start as one stack (translate, rotate) and fan out to their row positions | 1,000 ms out, 380 ms + 80 ms per card | Row renders in place |
+| Home | Deliverable row | Drag with the mouse, arrow keys, touch scroll | scrollLeft with inertia (velocity decays 6 percent per frame), scroll-snap | - | Drag without inertia |
+| Home | Asset-building loops in the cards | Card enters the viewport | Looping video (AV1 or H.264) | 6 s loops | Poster only, play button available |
+| Home | Fès band ambient loop | Band enters the viewport | Looping video behind the copy, limestone grade in light theme | 8 s loop | Poster only |
+| Home, how it works | Workspace walkthrough | Enters the viewport | Looping screen recording, demo data, labelled Example | 12 s loop | Poster only, play button available |
+| Every page, desktop | Cursor ring | Pointer movement | Ring follows with a 0.2 lerp (transform); scales 1.7 over links and buttons; fills and shows one verb (Drag, Play, Pause, Open) over draggable rows, media and cards; hidden over text fields; the native cursor stays | Transitions 350 ms out | Not created; also not created on touch or coarse pointers |
+| Every page | Sound | - | None. No audio plays at any point | - | - |

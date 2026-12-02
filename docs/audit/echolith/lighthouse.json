@@ -1,0 +1,62 @@
+{
+ "/": {
+  "performance": 97,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "2.5\u00a0s",
+  "CLS": "0",
+  "TBT": "40\u00a0ms",
+  "FCP": "1.7\u00a0s",
+  "lighthouse": "12.6.0",
+  "formFactor": "mobile"
+ },
+ "/fr/": {
+  "performance": 92,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "2.5\u00a0s",
+  "CLS": "0.001",
+  "TBT": "250\u00a0ms",
+  "FCP": "1.7\u00a0s",
+  "lighthouse": "12.6.0",
+  "formFactor": "mobile"
+ },
+ "/pricing/": {
+  "performance": 99,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "1.7\u00a0s",
+  "CLS": "0",
+  "TBT": "20\u00a0ms",
+  "FCP": "1.5\u00a0s",
+  "lighthouse": "12.6.0",
+  "formFactor": "mobile"
+ },
+ "/blog/the-anatomy-of-a-cited-page/": {
+  "performance": 99,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "1.7\u00a0s",
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "FCP": "1.5\u00a0s",
+  "lighthouse": "12.6.0",
+  "formFactor": "mobile"
+ },
+ "/stone/": {
+  "performance": 99,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "LCP": "1.7\u00a0s",
+  "CLS": "0",
+  "TBT": "0\u00a0ms",
+  "FCP": "1.5\u00a0s",
+  "lighthouse": "12.6.0",
+  "formFactor": "mobile"
+ }
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Instrument Serif";src:url(/assets/fonts/instrument-serif.woff2) format("woff2")}
+@font-face{font-family:"Inter";src:url(/assets/fonts/inter.woff2) format("woff2");font-weight:400 650}
+@font-face{font-family:"Mono";src:url(/assets/fonts/mono.woff2) format("woff2")}
+:root{--bg:#0E0F11;--s1:#17191C;--s2:#22252A;--ink:#EDE6DA;--mut:#A8A29A;--line:rgb(237 230 218/.10);--acc:#FF5A1F;--ok:#8FD3A8}
+.light{--bg:#EDE6DA;--s1:#F6F1E8;--s2:#E2D9CA;--ink:#0E0F11;--mut:#57534E;--line:rgb(14 15 17/.12);--acc:#FF5A1F;--ok:#2F6B47}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,sans-serif}
+.app{position:absolute;inset:28px;border:1px solid var(--line);border-radius:16px;background:var(--s1);display:grid;grid-template-columns:220px 1fr;overflow:hidden}
+.side{border-right:1px solid var(--line);padding:22px 14px;position:relative}
+.brand{display:flex;gap:10px;align-items:center;font:20px "Instrument Serif";letter-spacing:.08em;margin:0 8px 26px}
+.brand i{width:18px;height:14px;background:linear-gradient(var(--acc) 0 26%,transparent 26% 38%,var(--mut) 38% 64%,transparent 64% 76%,color-mix(in srgb,var(--mut) 50%,transparent) 76%);clip-path:polygon(0 0,100% 0,90% 26%,0 26%,0 38%,72% 38%,64% 64%,0 64%,0 76%,45% 76%,38% 100%,0 100%)}
+.nav{list-style:none;padding:0;position:relative}
+.nav li{height:40px;display:flex;align-items:center;gap:10px;padding:0 12px;color:var(--mut);position:relative;z-index:1}
+.hl{position:absolute;left:0;right:0;top:0;height:40px;border-radius:10px;background:var(--s2);animation:hl 12s linear both}
+@keyframes hl{0%,18%{transform:translateY(0)}19%,70%{transform:translateY(120px)}71%,93%{transform:translateY(160px)}96%,100%{transform:translateY(0)}}
+.main{position:relative;padding:26px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.top small{color:var(--mut);display:block;font-size:12px}
+.top b{font:30px/1.1 "Instrument Serif";font-weight:400}
+.tag{font:500 11px Mono;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 10px}
+.view{position:absolute;inset:96px 30px 26px;opacity:0}
+.v1{animation:v1 12s linear both}.v2{animation:v2 12s linear both}.v3{animation:v3 12s linear both}
+@keyframes v1{0%,18%{opacity:1}20%,93%{opacity:0}97%,100%{opacity:1}}
+@keyframes v2{0%,18%{opacity:0}20%,71%{opacity:1}73%,100%{opacity:0}}
+@keyframes v3{0%,71%{opacity:0}73%,93%{opacity:1}97%,100%{opacity:0}}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.kpi span{color:var(--mut);font-size:12px}.kpi b{display:block;font:34px/1.1 "Instrument Serif";font-weight:400;margin-top:6px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg)}
+.card h4{font:500 11px Mono;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.rows{list-style:none;padding:0}
+.rows li{display:flex;align-items:center;justify-content:space-between;height:44px;border-top:1px solid var(--line);gap:12px}
+.rows li:first-child{border-top:0}
+.st{font:500 11px Mono;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.st.live{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.st.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.st.rv{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.swap{position:relative;display:inline-grid}.swap>*{grid-area:1/1}
+.swap .a{animation:sa 12s linear both}.swap .b{animation:sb 12s linear both}
+@keyframes sa{0%,53%{opacity:1}55%,100%{opacity:0}}@keyframes sb{0%,53%{opacity:0}55%,100%{opacity:1}}
+.row-hot{animation:hot 12s linear both;border-radius:8px}
+@keyframes hot{0%,32%{background:transparent}33%,70%{background:var(--s2)}72%,100%{background:transparent}}
+.panel{position:absolute;top:0;right:0;bottom:0;width:430px;border:1px solid var(--line);border-radius:12px;background:var(--s1);padding:20px;transform:translateX(110%);animation:pan 12s var(--e,cubic-bezier(.22,1,.36,1)) both;box-shadow:0 20px 60px -20px rgb(0 0 0/.6)}
+@keyframes pan{0%,33%{transform:translateX(110%)}38%,68%{transform:none}72%,100%{transform:translateX(110%)}}
+.panel h3{font:26px/1.15 "Instrument Serif";font-weight:400;margin:10px 0 12px}
+.qa{border-left:2px solid var(--line);padding-left:12px;margin:10px 0;color:var(--mut);font-size:13px;min-height:100px}
+.qa b{color:var(--ink);display:block;font-weight:600}
+.meta{display:flex;gap:16px;color:var(--mut);font-size:12px;margin:14px 0}
+.btns{display:flex;gap:10px;margin-top:16px}
+.btn{padding:10px 16px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:13px}
+.btn.p{background:var(--acc);color:#0E0F11;border-color:transparent}
+.toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:600;font-size:13px;animation:toast 12s linear both}
+@keyframes toast{0%,54%{opacity:0;transform:translate(-50%,20px)}56%,66%{opacity:1;transform:translate(-50%,0)}68%,100%{opacity:0;transform:translate(-50%,20px)}}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font:500 10px Mono;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);text-align:left;padding:0 0 8px}
+td{border-top:1px solid var(--line);height:34px}
+td.c{text-align:center;width:84px}th+th{text-align:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid var(--mut);opacity:0;animation:dot 12s linear both;animation-delay:var(--d)}
+.dot.y{background:var(--acc);border-color:var(--acc)}
+@keyframes dot{0%,73%{opacity:0;transform:scale(.4)}76%,100%{opacity:1;transform:none}}
+.chart path.l{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 12s linear both}
+@keyframes draw{0%,75%{stroke-dashoffset:420}88%,100%{stroke-dashoffset:0}}
+.chart text{font:500 10px Mono;fill:var(--mut)}
+.chart line{stroke:var(--line)}
+.cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:9;animation:cur 12s cubic-bezier(.45,0,.2,1) both;filter:drop-shadow(0 2px 4px rgb(0 0 0/.5))}
+@keyframes cur{0%,6%{transform:translate(640px,460px)}15%,19%{transform:translate(100px,239px)}28%,33%{transform:translate(420px,274px)}46%,53%{transform:translate(849px,496px)}64%,71%{transform:translate(100px,279px)}84%,100%{transform:translate(640px,460px)}}
+.click{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--acc);opacity:0;z-index:8}
+.k1{left:103px;top:243px;animation:k1 12s linear both}.k2{left:423px;top:278px;animation:k2 12s linear both}.k3{left:852px;top:500px;animation:k3 12s linear both}.k4{left:103px;top:283px;animation:k4 12s linear both}
+@keyframes k1{0%,17.9%{opacity:0;transform:scale(.3)}18%{opacity:.9;transform:scale(.3)}22%,100%{opacity:0;transform:scale(1.2)}}
+@keyframes k2{0%,31.9%{opacity:0;transform:scale(.3)}32%{opacity:.9;transform:scale(.3)}36%,100%{opacity:0;transform:scale(1.2)}}
+@keyframes k3{0%,51.9%{opacity:0;transform:scale(.3)}52%{opacity:.9;transform:scale(.3)}56%,100%{opacity:0;transform:scale(1.2)}}
+@keyframes k4{0%,69.9%{opacity:0;transform:scale(.3)}70%{opacity:.9;transform:scale(.3)}74%,100%{opacity:0;transform:scale(1.2)}}
+</style></head>
+<body>
+<div class="app">
+<aside class="side"><div class="brand"><i></i>ECHOLITH</div>
+<ul class="nav"><div class="hl"></div><li data-i>Dashboard</li><li data-i>Profile</li><li data-i>Content engine</li><li data-i>Deliverables</li><li data-i>Intelligence</li></ul></aside>
+<section class="main">
+<div class="top"><div><small>Acme Supply</small><b data-i>Workspace</b></div><span class="tag" data-i>Example · demo data</span></div>
+<div class="view v1">
+<div class="kpis"><div class="kpi"><span data-i>Source this month</span><b data-i>Webinar, 52 min</b></div><div class="kpi"><span data-i>Assets</span><b>20</b></div><div class="kpi"><span data-i>Waiting for you</span><b>3</b></div><div class="kpi"><span data-i>Citation check</span><b data-i>10 questions</b></div></div>
+<div class="card"><h4 data-i>Latest deliverables</h4><ul class="rows" id="r1"></ul></div>
+</div>
+<div class="view v2">
+<div class="card"><h4 data-i>Deliverables, SWARM month 3</h4><ul class="rows" id="r2"></ul></div>
+<div class="panel"><span class="st rv swap"><span class="a" data-i>In review</span><span class="b" data-i>Approved</span></span><h3 data-i>FAQ: reviewing suppliers</h3>
+<div class="qa"><b data-i>How often should a mid-size manufacturer review suppliers?</b><span data-i>Quarterly for critical suppliers, yearly for the rest, with payment delays watched every month.</span></div>
+<div class="qa"><b data-i>What signals a supplier at risk before a missed delivery?</b><span data-i>Late payments to their own suppliers, staff turnover in quality roles, and slower quote responses.</span></div>
+<div class="meta"><span data-i>8 questions</span><span data-i>3 sources cited</span><span data-i>Reviewed by Hamza</span></div>
+<div class="btns"><span class="btn p" data-i>Approve</span><span class="btn" data-i>Comment</span></div></div>
+<div class="toast" data-i>Approved. Publishing Tuesday.</div>
+</div>
+<div class="view v3"><div class="grid">
+<div class="card"><h4 data-i>Citation check, buyer questions</h4><table><thead><tr><th data-i>Question</th><th>ChatGPT</th><th>Perplexity</th><th>Gemini</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="card chart"><h4 data-i>Questions where Acme is cited, by run</h4>
+<svg viewBox="0 0 400 300" width="100%"><line x1="30" y1="270" x2="390" y2="270"/><line x1="30" y1="150" x2="390" y2="150"/><line x1="30" y1="30" x2="390" y2="30"/>
+<text x="0" y="274">0</text><text x="0" y="154">5</text><text x="0" y="34">10</text>
+<path class="l" d="M40 246 L130 222 L220 198 L310 150 L380 126"/>
+<text x="34" y="292" data-i>Run 1</text><text x="124" y="292">2</text><text x="214" y="292">3</text><text x="304" y="292">4</text><text x="366" y="292">5</text></svg></div>
+</div></div>
+</section></div>
+<span class="click k1"></span><span class="click k2"></span><span class="click k3"></span><span class="click k4"></span>
+<svg class="cursor" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#EDE6DA" stroke="#0E0F11" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get('theme') === 'light') document.documentElement.classList.add('light');
+const fr = q.get('lang') === 'fr';
+const T = {'Dashboard':'Tableau de bord','Profile':'Profil','Content engine':'Moteur de contenu','Deliverables':'Livrables','Intelligence':'Veille','Workspace':'Espace client','Example · demo data':'Exemple · données de démo','Source this month':'Source du mois','Webinar, 52 min':'Webinaire, 52 min','Assets':'Contenus','Waiting for you':'En attente de vous','Citation check':'Vérification des citations','10 questions':'10 questions','Latest deliverables':'Derniers livrables','Deliverables, SWARM month 3':'Livrables, SWARM mois 3','In review':'En relecture','Approved':'Validé','FAQ: reviewing suppliers':'FAQ : revoir ses fournisseurs','How often should a mid-size manufacturer review suppliers?':'À quelle fréquence une PME industrielle doit-elle revoir ses fournisseurs ?','Quarterly for critical suppliers, yearly for the rest, with payment delays watched every month.':'Chaque trimestre pour les fournisseurs critiques, chaque année pour les autres, avec un suivi mensuel des retards de paiement.','What signals a supplier at risk before a missed delivery?':'Quels signaux annoncent un fournisseur à risque avant une livraison manquée ?','Late payments to their own suppliers, staff turnover in quality roles, and slower quote responses.':'Des retards de paiement chez ses propres fournisseurs, du turnover en qualité et des devis plus lents.','8 questions':'8 questions','3 sources cited':'3 sources citées','Reviewed by Hamza':'Relu par Hamza','Approve':'Valider','Comment':'Commenter','Approved. Publishing Tuesday.':'Validé. Publication mardi.','Citation check, buyer questions':"Vérification, questions d'acheteurs",'Question':'Question','Questions where Acme is cited, by run':'Questions où Acme est cité, par passage','Run 1':'Passage 1'};
+const t = (s) => fr ? (T[s] || s) : s;
+const rows = [['Pillar: the supplier audit gap','Pilier : les angles morts de l’audit','live','Published','Publié'],['Comparison: spreadsheet vs monitoring','Comparatif : tableur ou suivi continu','ok','Approved','Validé'],['FAQ: reviewing suppliers','FAQ : revoir ses fournisseurs','rv','In review','En relecture'],['Newsletter, week 2','Newsletter, semaine 2','rv','In review','En relecture'],['LinkedIn posts, week 2','Posts LinkedIn, semaine 2','','Drafting','Rédaction']];
+const li = (r, i, swap) => `<li class="${swap && i === 2 ? 'row-hot' : ''}" style="padding:0 8px"><span>${fr ? r[1] : r[0]}</span>${swap && i === 2 ? `<span class="st rv swap"><span class="a">${fr ? r[4] : r[3]}</span><span class="b">${t('Approved')}</span></span>` : `<span class="st ${r[2]}">${fr ? r[4] : r[3]}</span>`}</li>`;
+document.getElementById('r1').innerHTML = rows.slice(0, 4).map((r, i) => li(r, i, false)).join('');
+document.getElementById('r2').innerHTML = rows.map((r, i) => li(r, i, true)).join('');
+const qs = fr ? ['Meilleur logiciel d’audit fournisseur','Tableur ou suivi continu ?','Signaux de risque fournisseur','Fréquence de revue fournisseur','Coût d’une défaillance fournisseur'] : ['Best supplier audit software','Spreadsheet or continuous monitoring?','Supplier risk warning signs','How often to review suppliers','Cost of a supplier failure'];
+const hit = [[1,1,0],[1,0,1],[0,1,0],[1,1,1],[0,0,0]];
+document.getElementById('tb').innerHTML = qs.map((q, i) => `<tr><td>${q}</td>${hit[i].map((h, j) => `<td class="c"><span class="dot ${h ? 'y' : ''}" style="--d:${(i * 3 + j) * 40}ms"></span></td>`).join('')}</tr>`).join('');
+document.querySelectorAll('[data-i]').forEach((el) => { el.textContent = t(el.textContent); });
+</script></body></html>

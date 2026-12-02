@@ -52,7 +52,7 @@ def paths(lang):
         ("03", T(lang, "Freelance writer", "Rédacteur freelance", "كاتب مستقل"), T(lang, "Ends in one article", "Finit en un article", "ينتهي بمقال واحد"),
          f'<div class="compare-p-card compare-p-doc"><span class="compare-p-doc-h">{icon("doc")}<b></b></span><i class="vx-line" style="--w:96%"></i><i class="vx-line" style="--w:88%"></i><i class="vx-line" style="--w:92%"></i><i class="vx-line" style="--w:54%"></i>'
          f'<p class="compare-p-foot">{icon("pen")}{T(lang, "1 article", "1 article", "مقال واحد")}</p></div>'),
-        ("04", "KORTEX", T(lang, "Ends in a cited AI answer", "Finit cité dans une réponse IA", "تنتهي باستشهاد في إجابة ذكاء اصطناعي"),
+        ("04", "Echolith", T(lang, "Ends in a cited AI answer", "Finit cité dans une réponse IA", "تنتهي باستشهاد في إجابة ذكاء اصطناعي"),
          _ans(lang, _q(lang), _a(lang), delay=1400, cls="compare-p-card")),
     ]
     out = "".join(
@@ -117,7 +117,7 @@ def mine(lang, mini=False):
         + '</div>'
     )
     right = (
-        f'<div class="compare-m-p compare-m-hot st" style="--i:1"><p class="compare-m-tag">KORTEX{_ex(lang)}</p>'
+        f'<div class="compare-m-p compare-m-hot st" style="--i:1"><p class="compare-m-tag">Echolith{_ex(lang)}</p>'
         f'<div class="compare-m-src"><p class="compare-m-src-h">{icon("play")}<span>{T(lang, "Your webinar transcript", "Transcription de votre webinaire", "النص المفرغ لندوتك")}</span></p>{lines}</div>'
         f'<p class="compare-m-arrow st" style="--i:5" aria-hidden="true">{icon("scissors")}{T(lang, "Mined into claims", "Extrait en affirmations", "استخراج إلى معلومات")}</p>'
         f'<ul class="compare-m-claims">{cl}</ul></div>'
@@ -182,7 +182,7 @@ def web(lang, mini=False):
     )
     legend = "".join(f'<li class="st" style="--i:{i + 6}">{icon(NODES[i][1])}<b>{names[NODES[i][0]][0]}</b><span>{names[NODES[i][0]][1]}</span></li>' for i in range(len(NODES)))
     sys = (
-        f'<div class="compare-w-sys st" style="--i:1"><p class="compare-m-tag">KORTEX{_ex(lang)}</p>{_web(lang)}</div>'
+        f'<div class="compare-w-sys st" style="--i:1"><p class="compare-m-tag">Echolith{_ex(lang)}</p>{_web(lang)}</div>'
     )
     return f'<div class="compare-w">{art}{sys}<ul class="compare-w-leg">{legend}</ul></div>'
 
