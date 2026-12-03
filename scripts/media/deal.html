@@ -1,0 +1,36 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(/assets/fonts/inter.woff2) format("woff2")}
+@font-face{font-family:Mono;src:url(/assets/fonts/mono.woff2) format("woff2")}
+:root{--bg:#0D2621;--s1:#143530;--s2:#1C4239;--ink:#F3EEE3;--mut:#A9BDB4;--line:rgb(243 238 227/.14);--acc:#F2B035;--acct:#F2B035}
+.light{--bg:#F3EEE3;--s1:#FAF7F0;--s2:#E6DFD0;--ink:#0D2621;--mut:#4F5F59;--line:rgb(13 38 33/.16);--acct:#8A5A00}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+.deck{position:absolute;left:580px;top:568px;width:120px;height:150px}
+.deck span{position:absolute;inset:0;border:1px solid var(--line);border-radius:12px;background:var(--s2)}
+.deck span:nth-child(2){transform:translate(4px,-4px)}.deck span:nth-child(3){transform:translate(8px,-8px);background:var(--s1)}
+.c{position:absolute;left:490px;top:552px;width:300px;height:190px;border:1px solid var(--line);border-radius:14px;background:var(--s1);padding:20px 22px;transform-origin:50% 50%;animation:deal 8s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d)}
+@keyframes deal{0%{transform:translate(0,0) rotate(-8deg) scale(.4);opacity:0}1%{opacity:1}11%,90%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:1}100%{transform:translate(var(--x),calc(var(--y) - 12px)) rotate(var(--r)) scale(1);opacity:0}}
+.k{font:500 12px/1 Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--acct);display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.k i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.h{font:600 20px/1.2 Inter,sans-serif;margin-bottom:16px}
+.b{height:8px;border-radius:4px;background:var(--mut);opacity:.45;margin:9px 0}
+.tag{position:absolute;left:40px;top:34px;font:500 13px/1 Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+</style></head><body>
+<span class="tag" data-t="tag"></span>
+<div class="deck"><span></span><span></span><span></span></div>
+<div class="c" style="--d:.4s;--x:-340px;--y:-470px;--r:-2deg"><p class="k"><i></i><span data-t="k0"></span></p><p class="h" data-t="h0"></p><div class="b" style="width:92%"></div><div class="b" style="width:70%"></div></div>
+<div class="c" style="--d:.8s;--x:0px;--y:-480px;--r:1deg"><p class="k"><i></i><span data-t="k1"></span></p><p class="h" data-t="h1"></p><div class="b" style="width:88%"></div><div class="b" style="width:64%"></div></div>
+<div class="c" style="--d:1.2s;--x:340px;--y:-470px;--r:2deg"><p class="k"><i></i><span data-t="k2"></span></p><p class="h" data-t="h2"></p><div class="b" style="width:90%"></div><div class="b" style="width:58%"></div></div>
+<div class="c" style="--d:1.6s;--x:-340px;--y:-240px;--r:1deg"><p class="k"><i></i><span data-t="k3"></span></p><p class="h" data-t="h3"></p><div class="b" style="width:94%"></div><div class="b" style="width:72%"></div></div>
+<div class="c" style="--d:2s;--x:0px;--y:-230px;--r:-1deg"><p class="k"><i></i><span data-t="k4"></span></p><p class="h" data-t="h4"></p><div class="b" style="width:86%"></div><div class="b" style="width:60%"></div></div>
+<div class="c" style="--d:2.4s;--x:340px;--y:-240px;--r:-2deg"><p class="k"><i></i><span data-t="k5"></span></p><p class="h" data-t="h5"></p><div class="b" style="width:90%"></div><div class="b" style="width:66%"></div></div>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get('theme') === 'light') document.documentElement.classList.add('light');
+const T = {
+  en: { tag: 'Example, one source', k0: 'Article page', k1: 'FAQ block', k2: 'Comparison page', k3: 'Glossary entry', k4: 'LinkedIn post', k5: 'Newsletter issue', h0: 'The long answer', h1: 'Questions, answered', h2: 'Two options, side by side', h3: 'One term, defined', h4: 'One idea, one post', h5: 'The month, in one email' },
+  fr: { tag: 'Exemple, une source', k0: 'Page article', k1: 'Bloc FAQ', k2: 'Page comparatif', k3: 'Entrée de glossaire', k4: 'Post LinkedIn', k5: 'Numéro de newsletter', h0: 'La réponse longue', h1: 'Les questions, avec réponse', h2: 'Deux options, côte à côte', h3: 'Un terme, défini', h4: 'Une idée, un post', h5: 'Le mois, en un e-mail' },
+}[q.get('lang') || 'en'];
+document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T[el.dataset.t]; });
+</script></body></html>

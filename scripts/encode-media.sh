@@ -12,8 +12,8 @@ mkdir -p "$out"
 if [ -d "$in" ]; then src=(-framerate "$fps" -i "$in/f_%05d.jpg"); else src=(-i "$in"); fi
 for h in $heights; do
   vf="scale=-2:${h}:flags=lanczos,format=yuv420p"
-  ffmpeg -y -loglevel error "${src[@]}" -an -vf "$vf" -r "$fps" -c:v libsvtav1 -preset 6 -crf "${AV1_CRF:-42}" -g "$((fps * 4))" -movflags +faststart "$out/$name-$h.av1.mp4"
-  ffmpeg -y -loglevel error "${src[@]}" -an -vf "$vf" -r "$fps" -c:v libx264 -preset veryfast -crf "${H264_CRF:-28}" -profile:v high -pix_fmt yuv420p -movflags +faststart "$out/$name-$h.h264.mp4"
+  ffmpeg -y -loglevel error "${src[@]}" -an -vf "$vf" -r "$fps" -c:v libsvtav1 -preset 6 -crf "${AV1_CRF:-42}" -g "${GOP:-$((fps * 4))}" -movflags +faststart "$out/$name-$h.av1.mp4"
+  ffmpeg -y -loglevel error "${src[@]}" -an -vf "$vf" -r "$fps" -c:v libx264 -preset veryfast -g "${GOP:-$((fps * 4))}" -crf "${H264_CRF:-28}" -profile:v high -pix_fmt yuv420p -movflags +faststart "$out/$name-$h.h264.mp4"
 done
 top="${heights%% *}"
 ffmpeg -y -loglevel error -ss "$poster_at" -i "$out/$name-$top.h264.mp4" -frames:v 1 "$out/$name-poster.png"
@@ -31,6 +31,24 @@ img.save(stem + ".webp", quality=70, method=6)
 img.save(stem + ".avif", quality=48, speed=4)
 p.unlink()
 PY
+case "$in" in
+  */media/owner/*|media/owner/*)
+    python3 - "$root/media/manifest.json" "$name" "$in" "$heights" <<'PY'
+import json, sys
+from pathlib import Path
+path, slot, src, heights = sys.argv[1], sys.argv[2], sys.argv[3], [int(h) for h in sys.argv[4].split()]
+m = json.loads(Path(path).read_text(encoding="utf-8"))
+slots = {o["slot"]: o for o in m.get("owner_slots", [])}
+if slot not in slots:
+    sys.exit(f"{slot} is not an owner slot in media/manifest.json")
+entry = {"name": slot, "width": 1920, "height": 1080, "heights": heights, "decorative": True, "alt_en": "", "alt_fr": "", "caption_en": "", "caption_fr": "",
+         "credit": "Hamza Bentarhlia", "license": "Owner's own footage, supplied by the founder", "source": "media/owner/" + Path(src).name, "usage": [slots[slot]["where"]], "speech": False}
+m["videos"] = [v for v in m["videos"] if v["name"] != slot] + [entry]
+Path(path).write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+print("manifest: " + slot + " now uses " + entry["source"])
+PY
+    ;;
+esac
 status=0
 for f in "$out/$name"-*.mp4; do
   size=$(stat -c %s "$f")
