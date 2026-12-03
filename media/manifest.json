@@ -258,11 +258,11 @@
       "caption_fr": "",
       "credit": "Echolith",
       "license": "Owned by Echolith (rendered in-house)",
-      "source": "scripts/media/pipeline.html, recorded with scripts/media/record.mjs?lang=en",
+      "source": "scripts/media/pipeline.html?lang=en, recorded with scripts/media/record.mjs",
       "usage": [
-        "/ and /fr/ (method section, scroll-scrubbed)",
-        "/how-it-works/ and /fr/how-it-works/ (step by step, scroll-scrubbed)",
-        "/solutions/ and every solutions page (loop)"
+        "/ (method section, scroll-scrubbed)",
+        "/how-it-works/ (step by step, scroll-scrubbed)",
+        "/solutions/ and every English solutions page (loop under the hero)"
       ],
       "speech": false
     },
@@ -282,11 +282,11 @@
       "caption_fr": "",
       "credit": "Echolith",
       "license": "Owned by Echolith (rendered in-house)",
-      "source": "scripts/media/pipeline.html, recorded with scripts/media/record.mjs?lang=fr",
+      "source": "scripts/media/pipeline.html?lang=fr, recorded with scripts/media/record.mjs",
       "usage": [
-        "/ and /fr/ (method section, scroll-scrubbed)",
-        "/how-it-works/ and /fr/how-it-works/ (step by step, scroll-scrubbed)",
-        "/solutions/ and every solutions page (loop)"
+        "/fr/ (méthode, piloté par le défilement)",
+        "/fr/how-it-works/ (étape par étape, piloté par le défilement)",
+        "/fr/solutions/ et chaque page solutions en français (boucle sous l'en-tête)"
       ],
       "speech": false
     },
@@ -306,9 +306,9 @@
       "caption_fr": "",
       "credit": "Echolith",
       "license": "Owned by Echolith (rendered in-house)",
-      "source": "scripts/media/deal.html, recorded with scripts/media/record.mjs?lang=en",
+      "source": "scripts/media/deal.html?lang=en, recorded with scripts/media/record.mjs",
       "usage": [
-        "/ and /fr/ (what you receive)"
+        "/ (what you receive)"
       ],
       "speech": false
     },
@@ -328,9 +328,9 @@
       "caption_fr": "",
       "credit": "Echolith",
       "license": "Owned by Echolith (rendered in-house)",
-      "source": "scripts/media/deal.html, recorded with scripts/media/record.mjs?lang=fr",
+      "source": "scripts/media/deal.html?lang=fr, recorded with scripts/media/record.mjs",
       "usage": [
-        "/ and /fr/ (what you receive)"
+        "/fr/ (ce que vous recevez)"
       ],
       "speech": false
     },
@@ -352,7 +352,7 @@
       "license": "Owned by Echolith (rendered in-house)",
       "source": "the /stone/ echo test on this site running its own sample, recorded with scripts/media/capture.mjs, EN page",
       "usage": [
-        "/stone/ and /fr/stone/ (hero)"
+        "/stone/ (under the hero)"
       ],
       "speech": false
     },
@@ -374,7 +374,7 @@
       "license": "Owned by Echolith (rendered in-house)",
       "source": "the /stone/ echo test on this site running its own sample, recorded with scripts/media/capture.mjs, FR page",
       "usage": [
-        "/stone/ and /fr/stone/ (hero)"
+        "/fr/stone/ (sous l'en-tête)"
       ],
       "speech": false
     },
@@ -396,7 +396,7 @@
       "license": "Owned by Echolith (rendered in-house)",
       "source": "the glossary index on this site, recorded with scripts/media/capture.mjs, EN page",
       "usage": [
-        "/glossary/ and /fr/glossary/ (hero)"
+        "/glossary/ (under the hero)"
       ],
       "speech": false
     },
@@ -418,7 +418,7 @@
       "license": "Owned by Echolith (rendered in-house)",
       "source": "the glossary index on this site, recorded with scripts/media/capture.mjs, FR page",
       "usage": [
-        "/glossary/ and /fr/glossary/ (hero)"
+        "/fr/glossary/ (sous l'en-tête)"
       ],
       "speech": false
     },
@@ -440,7 +440,7 @@
       "license": "Owned by Echolith (rendered in-house)",
       "source": "the sample report section of /audit/, recorded with scripts/media/capture.mjs, EN page",
       "usage": [
-        "/audit/ and /fr/audit/ (what is included)"
+        "/audit/ (under the hero)"
       ],
       "speech": false
     },
@@ -462,7 +462,7 @@
       "license": "Owned by Echolith (rendered in-house)",
       "source": "the sample report section of /audit/, recorded with scripts/media/capture.mjs, FR page",
       "usage": [
-        "/audit/ and /fr/audit/ (what is included)"
+        "/fr/audit/ (sous l'en-tête)"
       ],
       "speech": false
     }
