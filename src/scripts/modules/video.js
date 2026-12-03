@@ -6,9 +6,18 @@ const isLight = () => {
 const players = new Set();
 let lead = null;
 
+const near = (p) => {
+  const r = p.fig.getBoundingClientRect();
+  return Math.hypot(r.left + r.width / 2 - innerWidth / 2, r.top + r.height / 2 - innerHeight / 2);
+};
+
 const elect = () => {
-  let best = null;
-  players.forEach((p) => { if (p.wants() && (!best || p.ratio > best.ratio)) best = p; });
+  let best = null, bestScore = 0;
+  players.forEach((p) => {
+    if (!p.wants()) return;
+    const score = Math.round(p.ratio * 5) * 1e5 - near(p);
+    if (!best || score > bestScore) { best = p; bestScore = score; }
+  });
   if (lead && lead !== best && lead.forced && lead.ratio > 0) best = lead;
   lead = best;
   players.forEach((p) => (p === best ? p.start() : p.stop()));
@@ -19,9 +28,10 @@ let ticking = false;
 const tick = () => {
   ticking = false;
   scrubbers.forEach((s) => s());
+  if (players.size) elect();
 };
-const onScroll = () => { if (!ticking && scrubbers.size) { ticking = true; requestAnimationFrame(tick); } };
-addEventListener('scroll', onScroll, { passive: true });
+const onScroll = () => { if (!ticking && (scrubbers.size || players.size)) { ticking = true; requestAnimationFrame(tick); } };
+addEventListener('scroll', onScroll, { passive: true, capture: true });
 addEventListener('resize', onScroll, { passive: true });
 
 export function init(fig) {
@@ -65,18 +75,18 @@ export function init(fig) {
     v.loop = false;
     v.preload = 'auto';
     const sec = fig.closest('section') || fig;
-    let busy = false, want = 0;
+    let busy = 0, n = 0, want = 0;
     const rvfc = 'requestVideoFrameCallback' in v;
-    const done = () => { busy = false; seek(); };
+    const done = (id) => { if (busy !== id) return; busy = 0; seek(); };
     const seek = () => {
       if (!v.duration || busy) return;
       const target = Math.min(v.duration - 0.05, want * v.duration);
       if (Math.abs(v.currentTime - target) < 1 / 30) return;
-      busy = true;
+      const id = busy = ++n;
       v.currentTime = target;
-      if (rvfc) v.requestVideoFrameCallback(done);
+      if (rvfc) v.requestVideoFrameCallback(() => done(id));
+      v.addEventListener('seeked', () => done(id), { once: true });
     };
-    if (!rvfc) v.addEventListener('seeked', done);
     const step = () => {
       const r = sec.getBoundingClientRect();
       const range = r.height + innerHeight * 0.4;
@@ -84,14 +94,14 @@ export function init(fig) {
       seek();
     };
     new IntersectionObserver(([en]) => {
-      if (en.isIntersecting) { scrubbers.add(step); if (v.readyState === 0) v.load(); step(); } else scrubbers.delete(step);
+      if (en.isIntersecting) { scrubbers.add(step); if (v.readyState === 0) v.load(); } else scrubbers.delete(step); step();
     }, { rootMargin: '200px 0px' }).observe(fig);
     v.addEventListener('loadedmetadata', step);
     fig.classList.add('is-scrub');
     return;
   }
 
-  const p = { ratio: 0, user: false, forced: false };
+  const p = { fig, ratio: 0, user: false, forced: false };
   const sync = () => {
     if (!btn) return;
     btn.classList.toggle('is-paused', v.paused);

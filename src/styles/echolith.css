@@ -195,7 +195,7 @@ body::before{opacity:var(--grain-opacity)!important}
 :root[dir=rtl] .marquee.is-rev .marquee-track{animation-direction:normal}
 .fes-band>.vid-bg,.vid-band .vid-bg{inset:-40px 0}
 @media (prefers-reduced-motion:no-preference){
-.js .fes-band,.js [data-band]{clip-path:inset(100% 0 0 0);transition:clip-path .7s var(--ease-out)}
+.js .fes-band,.js [data-band]{clip-path:inset(0 0 calc(100% - 1px) 0);transition:clip-path .7s var(--ease-out)}
 .js .fes-band.is-revealed,.js [data-band].is-revealed{clip-path:inset(0 0 0 0)}
 @supports (animation-timeline:view()){
 .section-head[data-n]::before{animation:depth-orn linear both;animation-timeline:view()}

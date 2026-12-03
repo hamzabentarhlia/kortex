@@ -519,7 +519,7 @@ function initBands() {
     if (!e.isIntersecting) return;
     e.target.classList.add('is-revealed');
     io.unobserve(e.target);
-  }), { threshold: 0.2 });
+  }), { rootMargin: '0px 0px -25% 0px' });
   bands.forEach((b) => io.observe(b));
 }
 

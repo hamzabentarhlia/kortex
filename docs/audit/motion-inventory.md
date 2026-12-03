@@ -38,7 +38,7 @@ Motion layers that are not part of the first paint (cursor ring, card glow, magn
 | Proof | Step number rings | Group enters the viewport | ring turns into place (transform rotate, scale .6 to 1) and fades in | 900 ms, out, 120 ms stagger | Static ring |
 | All | Scroll depth, ornaments | Scroll position (CSS `view()` timeline; one rAF fallback elsewhere) | The large section number behind each heading moves at 1.1x (translateY, max 40 px) | linear, scroll-linked | Removed |
 | Home, about, every page with a band | Scroll depth, band backgrounds | Same | The band video or still moves at 0.85x (translateY, max 40 px) inside a 40 px bleed, so no edge shows | linear, scroll-linked | Removed |
-| Home, about, every page with a band | Band reveal | Band enters the viewport (observer at 20 percent) | clip-path inset from 100 percent at the top to 0; the band's video only starts once the reveal has finished | 700 ms, out | Band shown at once, poster only |
+| Home, about, every page with a band | Band reveal | Band top passes three quarters of the viewport height | clip-path inset opens the band from its top edge down (from a 1 px line, so the observer can see it) to 0; the band's video only starts once the reveal has finished | 700 ms, out | Band shown at once, poster only |
 | Every page with an inverted band | Inverted band | Scroll position (CSS `view()`) | clip-path inset wipe from the bottom | linear, entry 0 to 60 percent | Removed |
 | All | Section rule | Scroll position (CSS `view()`) | transform scaleX, left to right (right to left in RTL) | linear | Removed |
 | All with section numbers | Mono section index | Enters the viewport | text ticks from 00 to the number | about 400 ms, once | Final number |
@@ -58,7 +58,7 @@ Every slot, its file, size, codec, poster and source is in `media/manifest.json`
 
 | Page | Slot | Trigger | Behaviour | Reduced motion and Save-Data |
 |---|---|---|---|---|
-| Every page | Autoplay rule | Any loop in the viewport | One player registry elects the most visible loop; every other loop pauses, so there is never more than one autoplaying video in the viewport. A loop the visitor starts with its button wins while it stays visible | No autoplay at all |
+| Every page | Autoplay rule | Any loop in the viewport, re-elected on scroll (page and horizontal rows) | One player registry elects the most visible loop, ties going to the one nearest the viewport centre; every other loop pauses, so there is never more than one autoplaying video in the viewport. A loop the visitor starts with its button wins while it stays visible | No autoplay at all |
 | Home | Hero ambient layer (`film-chisel`, stand-in: ambient stone loop) | After load and 600 ms | Fades to 38 percent behind the stone; never plays while the WebGL stone is running | Not loaded |
 | Home | Fès band (`film-zellige`, stand-in: ambient stone loop) | Band revealed | Loop behind the copy, depth 0.85x | Poster |
 | Home | Asset cards (stand-ins: asset-building loops) | Card in view and elected | 6 s loops | Poster, play button removed |
