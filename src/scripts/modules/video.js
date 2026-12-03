@@ -34,6 +34,7 @@ export function init(fig) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || saveData;
   const scrub = 'vscrub' in fig.dataset;
   const hero = fig.closest('.hero');
+  const band = fig.closest('.fes-band, [data-band]');
 
   const apply = () => {
     const name = light && isLight() ? light : base;
@@ -96,7 +97,7 @@ export function init(fig) {
     btn.classList.toggle('is-paused', v.paused);
     btn.setAttribute('aria-label', v.paused ? btn.dataset.play : btn.dataset.pause);
   };
-  p.wants = () => p.ratio > 0.2 && !p.user && !document.hidden && (!hero || !hero.querySelector('.stone-gl.on')) && fig.dataset.ready !== '0';
+  p.wants = () => p.ratio > 0.2 && !p.user && !document.hidden && (!hero || !hero.querySelector('.stone-gl.on')) && fig.dataset.ready !== '0' && (!band || band.classList.contains('is-revealed'));
   p.start = () => { if (v.paused) v.play().catch(() => { }); };
   p.stop = () => { if (!v.paused) v.pause(); };
   players.add(p);
@@ -118,6 +119,7 @@ export function init(fig) {
     if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
     new MutationObserver(elect).observe(hero, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
   }
+  if (band) new MutationObserver(() => setTimeout(elect, 720)).observe(band, { attributes: true, attributeFilter: ['class'] });
   new IntersectionObserver(([en]) => { p.ratio = en.isIntersecting ? en.intersectionRatio : 0; if (!p.ratio) p.forced = false; elect(); }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] }).observe(fig);
   document.addEventListener('visibilitychange', elect);
 }

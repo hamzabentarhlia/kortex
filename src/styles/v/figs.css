@@ -17,7 +17,7 @@
 circle.fx-acc,.fx-dot.fx-acc{fill:var(--accent);stroke:var(--accent)}
 .fx-dot{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
 .fx-stone{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1.5}
-.fx-l{fill:none;stroke:var(--ink-muted);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:0}
+.fx-l{fill:none;stroke:var(--ink-muted);stroke-width:1.5}
 .fx-l2{stroke:var(--ink)}
 .fx-acc-l{stroke:var(--accent);stroke-width:2.5}
 .fx-arrowhead{fill:var(--ink-muted)}
@@ -29,8 +29,8 @@ circle.fx-acc,.fx-dot.fx-acc{fill:var(--accent);stroke:var(--accent)}
 .fx-page{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1.5}
 .fx-frame{display:none}
 .js .vx .fx-n{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .6s var(--ease-out);transition-delay:calc(var(--i,0) * 70ms)}
-.js .vx .fx-l{stroke-dashoffset:1;transition:stroke-dashoffset 1s var(--ease-out);transition-delay:calc(var(--i,0) * 70ms + 200ms)}
+.js .vx .fx-l{clip-path:inset(-4px 100% -4px -4px);transition:clip-path 1s var(--ease-out);transition-delay:calc(var(--i,0) * 70ms + 200ms)}
 .js .vx.is-in .fx-n{opacity:1;transform:none}
-.js .vx.is-in .fx-l{stroke-dashoffset:0}
+.js .vx.is-in .fx-l{clip-path:inset(-4px -4px -4px -4px)}
 .fx-svg .fx-n{transform-box:fill-box}
-@media (prefers-reduced-motion:reduce){.js .vx .fx-n{opacity:1;transform:none;transition:none}.js .vx .fx-l{stroke-dashoffset:0;transition:none}}
+@media (prefers-reduced-motion:reduce){.js .vx .fx-n{opacity:1;transform:none;transition:none}.js .vx .fx-l{clip-path:none;transition:none}}

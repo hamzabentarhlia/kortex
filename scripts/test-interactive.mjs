@@ -113,7 +113,7 @@ async function open(path, opts = {}) {
   }
   const cta = await page.locator('[data-cta=calc]').getAttribute('href');
   check('calc: CTA carries the plan', /TITAN/.test(decodeURIComponent(cta)), decodeURIComponent(cta).slice(0, 90));
-  check('calc: single ember CTA', (await page.locator('.calc2 .btn-primary').count()) === 1);
+  check('calc: single saffron CTA', (await page.locator('.calc2 .btn-primary').count()) === 1);
   await page.locator('#cx-assets').focus();
   await page.keyboard.press('Home');
   check('calc: slider operable by keyboard', (await page.locator('#cx-assets').inputValue()) === '4');

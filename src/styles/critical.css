@@ -110,7 +110,6 @@ p{margin:0}
 }
 .frag-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:none}
 .frag-lines path{fill:none;stroke:var(--line-strong);stroke-width:1.2;stroke-dasharray:4 6}
-@keyframes flow{to{stroke-dashoffset:0}}
 @keyframes float{50%{transform:translateY(-6px)}}
 @media (min-width:1040px){
   .frag-lines{display:block}

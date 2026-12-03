@@ -129,7 +129,7 @@ check('headings never overflow their box (no clipped or mid-word display type)',
   await row.hover();
   await page.waitForTimeout(300);
   const c = await page.evaluate(() => getComputedStyle(document.querySelector('tbody tr:hover td.win') || document.body).color);
-  check('hovered row turns the winning value to the ember text colour', c !== 'rgb(0, 0, 0)', c);
+  check('hovered row turns the winning value to the saffron text colour', c !== 'rgb(0, 0, 0)', c);
   await ctx.close();
 }
 

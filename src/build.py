@@ -1441,6 +1441,41 @@ def ladder_short(lang):
     return f'<ol class="ld-short" aria-label="{LADDER_TEXT[code]["eyebrow"]}">{items}</ol>'
 
 
+KEY_STOP = {"a", "an", "the", "of", "to", "and", "or", "for", "with", "in", "on", "is", "are", "your", "you", "what", "how", "why", "de", "la", "le", "les", "des", "du", "et", "en", "pour", "un", "une", "vos", "votre", "à", "au", "aux", "ce", "qui", "que", "sur", "par", "est", "vs", "contre"}
+
+
+def key_phrase(body):
+    m = re.search(r"(<h1[^>]*>)(.*?)(</h1>)", body, flags=re.S)
+    if not m:
+        return body
+    inner = m.group(2)
+    if "chip-word" in inner:
+        inner = inner.replace('class="chip-word"', 'class="chip-word key"', 1)
+    elif "<em" in inner:
+        inner = re.sub(r"<em(\s[^>]*)?>", lambda e: '<em class="key">' if not e.group(1) else e.group(0), inner, count=1)
+    else:
+        parts = re.split(r"(<[^>]+>)", inner)
+        idx = max((i for i, x in enumerate(parts) if x.strip() and not x.startswith("<")), default=None)
+        if idx is None:
+            return body
+        seg = parts[idx]
+        lead, core, trail = re.match(r"(\s*)(.*?)([\s.?!]*)$", seg, flags=re.S).groups()
+        if ":" in core and len(core.split(":", 1)[1].split()) <= 5:
+            head, phrase = core.split(":", 1)
+            pre, phrase = head + ":", phrase
+        else:
+            words = core.split(" ")
+            take = words[-2:]
+            while len(take) > 1 and take[0].lower().strip(",") in KEY_STOP:
+                take = take[1:]
+            pre, phrase = " ".join(words[: len(words) - len(take)]), " ".join(take)
+            pre = pre + " " if pre else ""
+        sp = re.match(r"(\s*)(.*)", phrase, flags=re.S)
+        parts[idx] = f'{lead}{pre}{sp.group(1)}<span class="chip-word key">{sp.group(2)}</span>{trail}'
+        inner = "".join(parts)
+    return body[: m.start()] + m.group(1) + inner + m.group(3) + body[m.end():]
+
+
 def split_headline(body):
     m = re.search(r'(<h1[^>]*class="display(?: [^"]*)?"[^>]*>)(.*?)(</h1>)', body, flags=re.S)
     if not m or "display-sm" in m.group(1):
@@ -1553,12 +1588,34 @@ def highlight_headings(body):
     return re.sub(r'(<div (?:data-n="\d+" )?class="section-head[^"]*"[^>]*>.*?<h2 [^>]*>)([^<]*?)</h2>', one, body, flags=re.S)
 
 
+def echo_words(inner):
+    idx = 0
+    def ghost(w):
+        return html.escape(html.unescape(strip_tags(w)), quote=True)
+    def wrap(w):
+        nonlocal idx
+        idx += 1
+        return f'<span class="hw sw" style="--w:{idx}" data-g="{ghost(w)}">{w}</span>'
+    out = []
+    for part in re.split(r'(<span class="hl-mark">.*?</span>|<[^>]+>)', inner):
+        if not part:
+            continue
+        if part.startswith('<span class="hl-mark">'):
+            idx += 1
+            word = part[len('<span class="hl-mark">'):-len("</span>")]
+            out.append(f'<span class="hl-mark hw sw" style="--w:{idx}" data-g="{ghost(word)}">{word}</span>')
+        elif part.startswith("<"):
+            out.append(part)
+        else:
+            out.append("".join(wrap(w) if w.strip() else w for w in re.split(r"(\s+)", part)))
+    return "".join(out)
+
+
 def echo_headings(body):
     def one(m):
-        if "data-g=" in m.group(2):
+        if "data-g=" in m.group(3) or 'class="hw' in m.group(3):
             return m.group(0)
-        text = html.escape(html.unescape(strip_tags(m.group(3))).strip(), quote=True)
-        return f'{m.group(1)}<h2{m.group(2)} data-g="{text}">{m.group(3)}</h2>'
+        return f'{m.group(1)}<h2{m.group(2)}>{echo_words(m.group(3))}</h2>'
     return re.sub(r'(<div (?:data-n="\d+" )?class="section-head[^"]*"[^>]*>(?:(?!</div>).)*?)<h2([^>]*)>(.*?)</h2>', one, body, flags=re.S)
 
 
@@ -2230,6 +2287,7 @@ def render(lang, pid, critical, css_v, js_v):
         body = body + newsletter_block(lang, pid, "index")
     body = resolve(body, lang)
     body, has_invert = anatomy(body, pid)
+    body = key_phrase(body)
     body = split_headline(body)
     body = mark_wins(body)
     body = data_tables(body, lang)

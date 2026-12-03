@@ -32,7 +32,7 @@
 .ds.is-active{opacity:1}
 .ds.is-active .ds-name{background:var(--surface-2);border-radius:var(--radius-pill);padding:4px 12px;margin-inline:-12px}
 .demo-line{position:absolute;pointer-events:none;overflow:visible}
-.demo-line line{stroke:var(--ink-muted);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1));transition:stroke-dashoffset var(--dur-slow) var(--ease-out)}
+.demo-line line{stroke:var(--ink-muted);stroke-width:2;stroke-linecap:round}.demo-line-h{clip-path:inset(-2px calc((1 - var(--p,1)) * 100%) -2px 0);transition:clip-path var(--dur-slow) var(--ease-out)}[dir=rtl] .demo-line-h{clip-path:inset(-2px 0 -2px calc((1 - var(--p,1)) * 100%))}.demo-line-v{clip-path:inset(0 -2px calc((1 - var(--p,1)) * 100%) -2px);transition:clip-path var(--dur-slow) var(--ease-out)}
 .demo-line-h{display:none;inset-inline-start:10%;top:9px;width:80%;height:2px}
 .demo-line-v{inset-inline-start:9px;top:11px;bottom:11px;width:2px;height:calc(100% - 22px)}
 @media (min-width:760px){.demo-line-h{display:block}.demo-line-v{display:none}}

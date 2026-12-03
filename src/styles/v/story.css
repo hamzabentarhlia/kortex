@@ -4,15 +4,15 @@
 .sy-svg text{font:500 13px var(--ff-mono);fill:var(--ink-muted);letter-spacing:.04em}
 .sy-col{font-size:11px!important;letter-spacing:.16em!important;text-transform:uppercase}
 .sy-slab{fill:var(--surface-2);stroke:var(--line-strong);stroke-width:1.5}
-.sy-crack{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:0;opacity:.6}
+.sy-crack{fill:none;stroke:var(--ink);stroke-width:1.5;opacity:.6}
 .sy-frag rect{fill:var(--surface);stroke:var(--line-strong);stroke-width:1}
 .sy-frag text{font-size:12px!important;fill:var(--ink)!important}
 .sy-frag{transform:translate(var(--ax),var(--ay)) scale(.35);opacity:0}
 .sy-tile rect{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.2}
 .sy-tile text{fill:var(--ink)!important;font:500 15px var(--ff-body)!important;letter-spacing:0!important}
-.sy-check{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.sy-check{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sy-eng circle{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.2}
-.sy-link{fill:none;stroke:var(--accent);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:0}
+.sy-link{fill:none;stroke:var(--accent);stroke-width:2}
 .sy-review text{font-size:11px!important;letter-spacing:.14em!important;text-transform:uppercase;fill:var(--ink)!important}
 .sy-ex{font-size:10px!important;letter-spacing:.14em!important;text-transform:uppercase}
 .story-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:none}
@@ -43,7 +43,7 @@
 .story.is-live .story-bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--p))}
 .story.is-live .sy-frag,.story.is-live .sy-crack,.story.is-live .sy-stone,.story.is-live .sy-tile,.story.is-live .sy-check,.story.is-live .sy-link,.story.is-live .sy-eng,.story.is-live .sy-review,.story.is-live .sy-col-e{animation-duration:1s;animation-timing-function:linear;animation-fill-mode:both;animation-play-state:paused;animation-delay:calc(var(--p) * -1s)}
 .story.is-live .sy-crack{animation-name:sy-crack}
-@keyframes sy-crack{0%{stroke-dashoffset:1;opacity:0}3%{opacity:.6}16%,100%{stroke-dashoffset:0;opacity:.6}}
+@keyframes sy-crack{0%{clip-path:inset(0 0 100% 0);opacity:0}3%{opacity:.6}16%,100%{clip-path:inset(0);opacity:.6}}
 .story.is-live .sy-stone{animation-name:sy-stone}
 @keyframes sy-stone{0%,20%{opacity:1}36%,100%{opacity:.35}}
 .story.is-live .sy-frag{animation-name:sy-frag}
@@ -51,12 +51,12 @@
 .story.is-live .sy-tile{animation-name:sy-tile}
 @keyframes sy-tile{0%,40%{opacity:.12}52%,100%{opacity:1}}
 .story.is-live .sy-check{animation-name:sy-check}
-@keyframes sy-check{0%,62%{stroke-dashoffset:1}76%,100%{stroke-dashoffset:0}}
+@keyframes sy-check{0%,62%{clip-path:inset(-4px 100% -4px -4px)}76%,100%{clip-path:inset(-4px)}}
 .story.is-live .sy-review{animation-name:sy-fade-r}
 @keyframes sy-fade-r{0%,58%{opacity:0}64%,100%{opacity:1}}
 .story.is-live .sy-eng,.story.is-live .sy-col-e{animation-name:sy-eng}
 @keyframes sy-eng{0%,78%{opacity:.12}84%,100%{opacity:1}}
 .story.is-live .sy-link{animation-name:sy-link}
-@keyframes sy-link{0%,82%{stroke-dashoffset:1}96%,100%{stroke-dashoffset:0}}
+@keyframes sy-link{0%,82%{clip-path:inset(-4px 100% -4px -4px)}96%,100%{clip-path:inset(-4px)}}
 .sy-frag{transform-box:view-box}
 @media (max-width:640px){.story.is-live .story-track{height:auto}.story.is-live .story-stage{position:static;height:auto;padding:0}}

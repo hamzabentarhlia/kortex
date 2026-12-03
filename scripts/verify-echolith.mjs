@@ -5,7 +5,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const base = process.argv[2] || 'http://localhost:8766';
 const root = new URL('..', import.meta.url).pathname;
-const out = root + 'docs/audit/echolith/';
+const out = root + (process.env.OUT || 'docs/audit/echolith/');
 const shots = out + 'shots/';
 const tmp = out + '_tmp/';
 mkdirSync(shots, { recursive: true });
