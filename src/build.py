@@ -546,7 +546,7 @@ def footer(lang, pid="home"):
         col(t["col_company"], [("about", t["about"]), ("contact", t["contact"]), ("login", t["login"])]),
     ]
     legal = "".join(f'<a href="{url(lang, p)}">{t[p]}</a>' for p in ["privacy", "terms", "cookies"] if exists(lang, p))
-    return f'''<footer class="site-footer">
+    return f'''<footer class="site-footer"><div class="rail-stop" aria-hidden="true"></div>
 <div class="wrap">
 <div class="footer-nl">{newsletter_block(lang, "footer", "footer")}</div>
 <div class="footer-grid">
@@ -1553,10 +1553,71 @@ INVERT_SECTION = {
 }
 
 
+RAIL_STOP = {"a", "an", "the", "of", "to", "and", "is", "in", "for", "with", "what", "how", "de", "la", "le", "les", "des", "du", "et", "en", "pour", "ce", "qui", "que", "un", "une", "sur"}
+
+
+def rail_label(text):
+    head = text.split(":")[0].strip()
+    if len(head) >= 8:
+        text = head
+    words, out = text.split(), []
+    for w in words:
+        if len(" ".join(out + [w])) > 34 and out:
+            break
+        out.append(w)
+    full = len(out) == len(words)
+    while not full and len(out) > 1 and (out[-1].lower().strip(",;.") in RAIL_STOP or out[-1][-1] in ",;") and len(" ".join(out[:-1])) >= 10:
+        out.pop()
+    return " ".join(out).rstrip(",;.")
+
+
+RAIL_PAGES = {"home", "how-it-works", "about", "audit", "checklist", "pricing", "proof"}
+RAIL_TEXT = {"en": "Page sections", "fr": "Sections de la page"}
+
+
+def label_article_heads(body):
+    used = set(re.findall(r'\sid="([^"]+)"', body))
+
+    def one(m):
+        attrs, inner = m.group(1), m.group(2)
+        if "visually-hidden" in attrs or "data-rail-label" in attrs:
+            return m.group(0)
+        text = html.unescape(strip_tags(inner)).strip()
+        idm = re.search(r'\sid="([^"]+)"', attrs)
+        if idm and (idm.group(1) in ("rg-title", "related-title") or idm.group(1).startswith("nl-title")):
+            return m.group(0)
+        if not idm:
+            slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", text.lower()).encode("ascii", "ignore").decode()).strip("-")[:48] or "section"
+            while slug in used:
+                slug += "-x"
+            used.add(slug)
+            attrs = f' id="{slug}"' + attrs
+        return f'<h2{attrs} data-rail-label="{html.escape(rail_label(text), quote=True)}">{inner}</h2>'
+
+    head, sep, tail = body.partition('<div id="cta">')
+    head = re.sub(r"<h2(\s[^>]*)?>(.*?)</h2>", lambda m: one(re.match(r"<h2((?:\s[^>]*)?)>(.*?)</h2>", m.group(0), flags=re.S)), head, flags=re.S)
+    return head + sep + tail
+
+
+def rail_targets(body, pid, kind):
+    is_article = kind == "article" or pid.startswith(("blog/", "teardowns/"))
+    if not is_article and pid not in RAIL_PAGES:
+        return []
+    return [(m.group(2), html.unescape(m.group(1))) for m in re.finditer(r'<(?:section|h2)(?=[^>]*\sdata-rail-label="([^"]*)")(?=[^>]*\sid="([^"]+)")[^>]*>', body)]
+
+
+def rail_nav(lang, targets):
+    if len(targets) < 3:
+        return ""
+    items = "".join(
+        f'<li><a href="#{t}" data-rail-link><span class="rail-t"><span class="rail-n">{i + 1:02d}</span> <span class="rail-l">{html.escape(l)}</span></span><i aria-hidden="true"></i></a></li>' for i, (t, l) in enumerate(targets)
+    )
+    return f'<nav class="rail" data-rail data-module="rail" aria-label="{RAIL_TEXT[lang]}"><ol>{items}</ol></nav>'
+
+
 def anatomy(body, pid):
     count = [0]
     split_n = [0]
-    navmode = 'data-nav=' in body
     target = INVERT_SECTION.get(pid)
     found = [False]
 
@@ -1572,6 +1633,7 @@ def anatomy(body, pid):
         elif "band-invert" in cls:
             found[0] = True
         sid_m = re.search(r'aria-labelledby="([^"]*)"', attrs)
+        label_id = sid_m.group(1) if sid_m else ""
         if sid_m and sid_m.group(1) in FORCE_STACK and "data-layout=" not in attrs:
             attrs += ' data-layout="stack"'
         if "data-layout=" not in attrs and "section-head" in inner:
@@ -1582,8 +1644,15 @@ def anatomy(body, pid):
                 attrs += f' data-layout="split" data-flip="{split_n[0] % 2}"'
             else:
                 attrs += ' data-layout="stack"'
-        if '<span class="eyebrow">' in inner and (not navmode or 'data-nav=' in attrs):
+        if '<span class="eyebrow">' in inner:
             count[0] += 1
+            eb = re.search(r'<span class="eyebrow">(.*?)</span>', inner, flags=re.S)
+            nav_m = re.search(r'data-nav="([^"]*)"', attrs)
+            label = nav_m.group(1) if nav_m else strip_tags(eb.group(1)).strip() if eb else ""
+            if label:
+                attrs = re.sub(r'\sdata-nav="[^"]*"', "", attrs) + f' data-rail-label="{html.escape(rail_label(label), quote=True)}"'
+                if not re.search(r'\sid="', attrs) and label_id:
+                    attrs += f' id="s-{label_id}"'
             inner = inner.replace('<span class="eyebrow">', f'<span class="eyebrow"><span class="sx-n" aria-hidden="true">{count[0]:02d}</span>', 1)
             inner = inner.replace('<div class="section-head"', f'<div data-n="{count[0]:02d}" class="section-head"', 1)
         return f"<section{attrs}>{inner}</section>"
@@ -2128,6 +2197,9 @@ def render(lang, pid, critical, css_v, js_v):
     row_label = {"en": "Sample assets, drag or use the arrow keys", "fr": "Exemples de contenus, faites glisser ou utilisez les flèches"}[lang]
     body = re.sub(r'<div class="sd-row"( data-fan)?>', lambda m: f'<div class="sd-row"{m.group(1) or ""} data-module="rowdrag" data-verb="drag" tabindex="0" role="region" aria-label="{row_label}">', body)
     body = hiw_logs(body, lang, pid)
+    if meta.get("kind") == "article" or pid.startswith("teardowns/"):
+        body = label_article_heads(body)
+    rail = rail_nav(lang, rail_targets(body, pid, meta.get("kind", "")))
     direction = ""
     band = "" if meta.get("band") == "no" else cta_band(lang, invert=not has_invert)
     page = f'''<!doctype html>
@@ -2135,7 +2207,7 @@ def render(lang, pid, critical, css_v, js_v):
 <head>
 {head(lang, pid, meta, body, critical + visual_css(body, pid), css_v, js_v)}
 </head>
-<body>
+<body{' class="has-rail"' if rail else ''}>
 {header(lang, pid)}
 <main id="main" tabindex="-1">
 {art.SPRITE}
@@ -2144,6 +2216,7 @@ def render(lang, pid, critical, css_v, js_v):
 {art.divider(0) if band else ""}
 {band}
 </main>
+{rail}
 {book_bar(lang, pid)}
 {newsletter_slide(lang, pid) if pid.startswith("blog/") else ""}
 {footer(lang, pid)}

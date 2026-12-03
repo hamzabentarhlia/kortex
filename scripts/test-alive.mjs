@@ -123,22 +123,22 @@ for (const theme of ['light', 'dark']) {
   const { ctx, page } = await open('/');
   await page.mouse.wheel(0, 3200);
   await page.waitForTimeout(900);
-  const nums = await page.locator('.homenav a b').allTextContents();
+  const nums = await page.locator('.rail .rail-n').allTextContents();
   check('rail: numbering is sequential from 01 with no gaps', nums.length >= 5 && nums.every((n, i) => n === String(i + 1).padStart(2, '0')), nums.join(' '));
-  const style = await page.evaluate(() => { const n = document.querySelector('.homenav'); const ol = n.querySelector('ol'); const cs = getComputedStyle(ol); const h = getComputedStyle(document.querySelector('.site-header')); return { bg: cs.backgroundColor, border: cs.borderTopWidth, z: Number(getComputedStyle(n).zIndex), hz: Number(h.zIndex) }; });
+  const style = await page.evaluate(() => { const n = document.querySelector('.rail'); const ol = n.querySelector('ol'); const cs = getComputedStyle(ol); const h = getComputedStyle(document.querySelector('.site-header')); return { bg: cs.backgroundColor, border: cs.borderTopWidth, z: Number(getComputedStyle(n).zIndex), hz: Number(h.zIndex) }; });
   check('rail: transparent, no blob, below the header', style.bg === 'rgba(0, 0, 0, 0)' && style.border === '0px' && style.z < style.hz, JSON.stringify(style));
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForTimeout(900);
-  check('rail: hidden once the footer is in view', Number(await page.evaluate(() => getComputedStyle(document.querySelector('.homenav')).opacity)) === 0);
+  check('rail: hidden once the footer is in view', Number(await page.evaluate(() => getComputedStyle(document.querySelector('.rail')).opacity)) === 0);
   await page.evaluate(() => window.scrollTo(0, 3600));
   await page.waitForTimeout(500);
-  await page.locator('.homenav a').nth(2).focus();
+  await page.locator('.rail a').nth(2).focus();
   check('rail: keyboard focusable with a visible focus ring', await page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none'));
   await ctx.close();
   const narrow = await open('/', { viewport: { width: 1180, height: 800 } });
   await narrow.page.mouse.wheel(0, 3000);
   await narrow.page.waitForTimeout(500);
-  check('rail: hidden below 1280px', (await narrow.page.evaluate(() => getComputedStyle(document.querySelector('.homenav')).display)) === 'none');
+  check('rail: hidden below 1440px', (await narrow.page.evaluate(() => getComputedStyle(document.querySelector('.rail')).display)) === 'none');
   await narrow.ctx.close();
 }
 

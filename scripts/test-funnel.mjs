@@ -69,8 +69,8 @@ const events = (page) => page.evaluate(() => [...(window.dataLayer || [])].filte
   await page.fill('#c-email', 'lead@example.org');
   await page.fill('#c-site', 'https://example.org');
   await page.click('.pageclip-form__submit');
-  await page.waitForURL('**/thanks/', { timeout: 5000 });
-  check('contact form posts and redirects to /thanks/', posts.length === 1);
+  await page.locator('[data-form-status]').waitFor({ state: 'visible', timeout: 5000 });
+  check('contact form posts and shows the inline success state', posts.length === 1 && !/thanks/.test(page.url()));
   await ctx.close();
 }
 
