@@ -159,8 +159,8 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opa
 .card:hover .card-link,.audience:hover .card-link,.list-card:hover .card-link,.card-link:hover{background-size:100% 1px}
 .audience .card-icon svg *{fill:none}
 @media (prefers-reduced-motion:no-preference){
-.js .audience .card-icon svg :is(path,circle,rect,line,polyline,polygon){stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 800ms var(--ease-out) calc(var(--i,0)*60ms + 240ms)}
-.js .reveal-group.is-in .audience .card-icon svg :is(path,circle,rect,line,polyline,polygon),.js .audience.is-in .card-icon svg :is(path,circle,rect,line,polyline,polygon){stroke-dashoffset:0}
+.js .audience .card-icon svg{clip-path:inset(0 100% 0 0);transition:clip-path 800ms var(--ease-out) calc(var(--i,0)*60ms + 240ms)}
+.js .reveal-group.is-in .audience .card-icon svg,.js .audience.is-in .card-icon svg{clip-path:inset(0 -2px 0 0)}
 }
 .section-head h2{isolation:isolate}
 .hl-mark{position:relative;display:inline-block}

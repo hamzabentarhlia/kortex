@@ -1,6 +1,6 @@
 {
   "policy": "Every image and video needs a verifiable license: the owner's own work, or a stock image whose license page URL is recorded here. Allowed subjects: stone, carved plaster, Fès architecture and texture, hands at work on craft, studio and desk scenes without identifiable faces. No stock people posed as clients, team or testimonials, no logos of non-clients, no public figures. Owner photos go in media/owner/<slot>.jpg and the build swaps them into the matching slot.",
-  "grade": "Photography gets the shared grade (src/styles/echolith.css .grade): desaturated toward basalt and limestone with molten highlights, so every photo reads as one shoot.",
+  "grade": "Photography gets the shared grade (src/styles/echolith.css .grade): a duotone with malachite shadows, parchment highlights and saffron accents, so every photo reads as one shoot.",
   "images": [
     {
       "file": "assets/img/stone/stone-dark-1600.{avif,webp,jpg}",
@@ -102,8 +102,8 @@
       "license": "Owned by Echolith (rendered in-house)",
       "source": "scripts/media/ambient.html rendered with scripts/media/record.mjs from the hero shader",
       "usage": [
-        "/ and /fr/ (Fès story band, background)",
-        "/about/ and /fr/about/ (story band, background)"
+        "/ and /fr/ hero ambient layer and Fès band (film-chisel and film-zellige stand-in)",
+        "/about/ and /fr/about/ story band (film-parchment stand-in)"
       ],
       "speech": false
     },
@@ -126,7 +126,7 @@
       "source": "scripts/media/dashboard.html (demo data from data/demo.json and src/visuals/portal.py), recorded with scripts/media/record.mjs",
       "usage": [
         "/ (workspace section)",
-        "/how-it-works/"
+        "/pricing/ (header)"
       ],
       "speech": false
     },
@@ -149,7 +149,7 @@
       "source": "scripts/media/dashboard.html?lang=fr, recorded with scripts/media/record.mjs",
       "usage": [
         "/fr/ (espace client)",
-        "/fr/how-it-works/"
+        "/fr/pricing/ (en-tête)"
       ],
       "speech": false
     },
@@ -171,7 +171,8 @@
       "license": "Owned by Echolith (rendered in-house)",
       "source": "scripts/media/asset.html?k=article, recorded with scripts/media/record.mjs",
       "usage": [
-        "/ (what you receive)"
+        "/ (what you receive)",
+        "/blog/ and /fr/blog/ featured cover (film-lantern stand-in)"
       ],
       "speech": false
     },
@@ -240,6 +241,230 @@
         "/ (what you receive)"
       ],
       "speech": false
+    },
+    {
+      "name": "pipeline-en",
+      "light": "pipeline-en-light",
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "Example pipeline drawing itself: your source, then extract, structure, produce, human review, publish and measure, ending in five delivered assets.",
+      "alt_fr": "",
+      "caption_en": "",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/media/pipeline.html?lang=en, recorded with scripts/media/record.mjs",
+      "usage": [
+        "/ (method section, scroll-scrubbed)",
+        "/how-it-works/ (step by step, scroll-scrubbed)",
+        "/solutions/ and every English solutions page (loop under the hero)"
+      ],
+      "speech": false
+    },
+    {
+      "name": "pipeline-fr",
+      "light": "pipeline-fr-light",
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "",
+      "alt_fr": "Exemple de chaîne qui se dessine : votre source, puis extraire, structurer, produire, relecture humaine, publier et mesurer, jusqu'à cinq contenus livrés.",
+      "caption_en": "",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/media/pipeline.html?lang=fr, recorded with scripts/media/record.mjs",
+      "usage": [
+        "/fr/ (méthode, piloté par le défilement)",
+        "/fr/how-it-works/ (étape par étape, piloté par le défilement)",
+        "/fr/solutions/ et chaque page solutions en français (boucle sous l'en-tête)"
+      ],
+      "speech": false
+    },
+    {
+      "name": "deal-en",
+      "light": "deal-en-light",
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "Six example assets dealt from one source: an article page, a FAQ block, a comparison page, a glossary entry, a LinkedIn post and a newsletter issue.",
+      "alt_fr": "",
+      "caption_en": "",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/media/deal.html?lang=en, recorded with scripts/media/record.mjs",
+      "usage": [
+        "/ (what you receive)"
+      ],
+      "speech": false
+    },
+    {
+      "name": "deal-fr",
+      "light": "deal-fr-light",
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "",
+      "alt_fr": "Six contenus d'exemple tirés d'une seule source : une page article, un bloc FAQ, une page comparatif, une entrée de glossaire, un post LinkedIn et un numéro de newsletter.",
+      "caption_en": "",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/media/deal.html?lang=fr, recorded with scripts/media/record.mjs",
+      "usage": [
+        "/fr/ (ce que vous recevez)"
+      ],
+      "speech": false
+    },
+    {
+      "name": "echo-en",
+      "light": "echo-en-light",
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "The echo test on this site scoring its own sample paragraph, then listing each rule it checked.",
+      "alt_fr": "",
+      "caption_en": "Recorded from the echo test on this page, with its built-in sample.",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "the /stone/ echo test on this site running its own sample, recorded with scripts/media/capture.mjs, EN page",
+      "usage": [
+        "/stone/ (under the hero)"
+      ],
+      "speech": false
+    },
+    {
+      "name": "echo-fr",
+      "light": "echo-fr-light",
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "",
+      "alt_fr": "Le test d'écho de ce site qui note son propre paragraphe d'exemple, puis liste chaque règle vérifiée.",
+      "caption_en": "",
+      "caption_fr": "Enregistré depuis le test d'écho de cette page, avec son exemple intégré.",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "the /stone/ echo test on this site running its own sample, recorded with scripts/media/capture.mjs, FR page",
+      "usage": [
+        "/fr/stone/ (sous l'en-tête)"
+      ],
+      "speech": false
+    },
+    {
+      "name": "glossary-en",
+      "light": "glossary-en-light",
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "Glossary cards on this site flipping to show why each term matters for citations.",
+      "alt_fr": "",
+      "caption_en": "",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "the glossary index on this site, recorded with scripts/media/capture.mjs, EN page",
+      "usage": [
+        "/glossary/ (under the hero)"
+      ],
+      "speech": false
+    },
+    {
+      "name": "glossary-fr",
+      "light": "glossary-fr-light",
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "",
+      "alt_fr": "Des fiches du glossaire de ce site qui se retournent pour montrer pourquoi chaque terme compte pour les citations.",
+      "caption_en": "",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "the glossary index on this site, recorded with scripts/media/capture.mjs, FR page",
+      "usage": [
+        "/fr/glossary/ (sous l'en-tête)"
+      ],
+      "speech": false
+    },
+    {
+      "name": "report-en",
+      "light": "report-en-light",
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "A scroll through the illustrative sample report section, with an invented company, invented competitors and invented results.",
+      "alt_fr": "",
+      "caption_en": "Illustrative sample. The company, the competitors and the results are invented.",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "the sample report section of /audit/, recorded with scripts/media/capture.mjs, EN page",
+      "usage": [
+        "/audit/ (under the hero)"
+      ],
+      "speech": false
+    },
+    {
+      "name": "report-fr",
+      "light": "report-fr-light",
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "",
+      "alt_fr": "Un défilement de la section d'exemple de rapport, avec une entreprise, des concurrents et des résultats inventés.",
+      "caption_en": "",
+      "caption_fr": "Exemple illustratif. L'entreprise, les concurrents et les résultats sont inventés.",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "the sample report section of /audit/, recorded with scripts/media/capture.mjs, FR page",
+      "usage": [
+        "/fr/audit/ (sous l'en-tête)"
+      ],
+      "speech": false
     }
   ],
   "needed_shots": [
@@ -272,6 +497,52 @@
       "subject": "2 to 3 natural-light founder photos, not corporate headshots (walking in the medina, at the desk, mid-conversation)",
       "use": "/about/, home founder section, article author blocks",
       "ratio": "4:5 and 16:9"
+    }
+  ],
+  "owner_slots": [
+    {
+      "slot": "film-chisel",
+      "fallback": "ambient-stone",
+      "where": "/ and /fr/ hero, ambient layer behind the stone"
+    },
+    {
+      "slot": "film-zellige",
+      "fallback": "ambient-stone",
+      "where": "/ and /fr/ Fès band"
+    },
+    {
+      "slot": "film-parchment",
+      "fallback": "ambient-stone",
+      "where": "/about/ and /fr/about/ story band"
+    },
+    {
+      "slot": "film-lantern",
+      "fallback": "asset-article",
+      "where": "/blog/ and /fr/blog/ featured cover"
+    },
+    {
+      "slot": "film-dusk-keys",
+      "where": "every solutions page, band under the hero (shown once the footage exists)"
+    },
+    {
+      "slot": "film-plaster",
+      "where": "/how-it-works/ and /fr/how-it-works/ band under the hero (shown once the footage exists)"
+    },
+    {
+      "slot": "film-fountain",
+      "where": "/audit/ and /fr/audit/ band under the hero (shown once the footage exists)"
+    },
+    {
+      "slot": "film-saffron",
+      "where": "/pricing/ and /fr/pricing/ band under the hero (shown once the footage exists)"
+    },
+    {
+      "slot": "film-cedar-door",
+      "where": "/contact/ and /fr/contact/ band under the hero (shown once the footage exists)"
+    },
+    {
+      "slot": "film-loom",
+      "where": "/resources/ and /fr/resources/ band under the hero (shown once the footage exists)"
     }
   ]
 }

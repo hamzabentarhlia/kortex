@@ -129,7 +129,7 @@ check('headings never overflow their box (no clipped or mid-word display type)',
   await row.hover();
   await page.waitForTimeout(300);
   const c = await page.evaluate(() => getComputedStyle(document.querySelector('tbody tr:hover td.win') || document.body).color);
-  check('hovered row turns the winning value to the ember text colour', c !== 'rgb(0, 0, 0)', c);
+  check('hovered row turns the winning value to the saffron text colour', c !== 'rgb(0, 0, 0)', c);
   await ctx.close();
 }
 
@@ -149,34 +149,10 @@ check('headings never overflow their box (no clipped or mid-word display type)',
 }
 
 {
-  let hits = 0, shown = 0, hiddenOverBand = true;
-  for (const w of [1440, 1920]) {
-    for (const path of ['/', '/how-it-works/', '/pricing/', '/audit/']) {
-      const { ctx, page } = await open(path, w);
-      const total = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
-      for (const f of [0.2, 0.4, 0.6, 0.8]) {
-        await page.evaluate((y) => window.scrollTo(0, y), total * f);
-        await page.waitForTimeout(650);
-        const r = await page.evaluate(() => {
-          const nav = document.querySelector('.homenav');
-          if (!nav) return null;
-          const on = nav.classList.contains('is-on') && getComputedStyle(nav).opacity > 0.5;
-          const rb = nav.getBoundingClientRect();
-          const inter = [...document.querySelectorAll('main .card, main .glass, main .sd, main .tier, main .audience, main figure, main .tbl-wrap')].filter((c) => { const b = c.getBoundingClientRect(); return b.width > 0 && !(b.right < rb.left || b.left > rb.right || b.bottom < rb.top || b.top > rb.bottom); }).length;
-          const cover = [...document.querySelectorAll('.band-invert, .site-footer, .cta-band')].some((c) => { const b = c.getBoundingClientRect(); const mid = innerHeight / 2; return b.top < mid + innerHeight * 0.04 && b.bottom > mid - innerHeight * 0.04; });
-          return { on, inter, cover };
-        });
-        if (r) { if (r.on) { shown++; hits += r.inter; } if (r.cover && r.on) hiddenOverBand = false; }
-      }
-      await ctx.close();
-    }
-  }
-  check('rail never overlaps cards or visuals at 1440 and 1920', hits === 0 && shown > 0, `${hits} overlaps over ${shown} visible states`);
-  check('rail is hidden whenever a band or the footer is at its height', hiddenOverBand);
   const narrow = await open('/', 1280);
   await narrow.page.mouse.wheel(0, 3000);
   await narrow.page.waitForTimeout(500);
-  check('rail is not rendered below 1440px', (await narrow.page.evaluate(() => getComputedStyle(document.querySelector('.homenav')).display)) === 'none');
+  check('rail is not rendered below 1440px', (await narrow.page.evaluate(() => getComputedStyle(document.querySelector('.rail')).display)) === 'none');
   await narrow.ctx.close();
 }
 

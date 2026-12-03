@@ -19,9 +19,10 @@ vec2 d=p-w.xy;float r=length(d)+1e-4;float x=r-age*.3;float env=exp(-x*x*240.)*e
 float s=sin(x*46.);g+=d/r*env*(46.*cos(x*46.)-480.*x*s)*.0065;rim+=env*pow(max(s,0.),8.);}
 vec3 nm=normalize(vec3(-g*2.2,1.));float a=T*.05+.6;vec3 l=normalize(vec3(cos(a)-P.x*.6,sin(a)*.7+P.y*.4,.3));
 float df=max(dot(nm,l),0.);float sp=pow(max(dot(reflect(-l,nm),vec3(0,0,1)),0.),28.);
-vec3 lo=mix(vec3(.04,.042,.047),vec3(.79,.75,.68),L);vec3 hi=mix(vec3(.27,.27,.285),vec3(.985,.965,.925),L);
-vec3 col=mix(lo,hi,smoothstep(.25,.85,hgt))*mix(.34+1.05*df,.62+.5*df,L)+sp*mix(.2,.1,L);
-col+=vec3(1.,.353,.122)*rim*mix(.7,.45,L)*(.4+.6*df);float v=1.-mix(.6,.25,L)*dot(uv-.5,uv-.5)*2.;
+vec3 lo=mix(vec3(.018,.07,.056),vec3(.71,.77,.7),L);vec3 hi=mix(vec3(.12,.4,.32),vec3(.99,.962,.905),L);
+vec3 col=mix(lo,hi,smoothstep(.25,.85,hgt))*mix(.34+1.05*df,.62+.5*df,L)+sp*mix(vec3(.22,.18,.1),vec3(.1),L);
+vec3 sf=vec3(.949,.69,.208);col+=sf*smoothstep(.15,.9,length(g))*pow(df,2.)*mix(.55,.22,L);
+col+=sf*rim*mix(1.15,.8,L)*(.4+.6*df);float v=1.-mix(.6,.25,L)*dot(uv-.5,uv-.5)*2.;
 gl_FragColor=vec4(col*v,1.);}`;
 
 function shader(gl, type, src) {

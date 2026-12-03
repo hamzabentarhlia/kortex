@@ -42,7 +42,7 @@ function currentTheme() {
   return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
 
-const THEME_COLORS = { light: '#EDE6DA', dark: '#0E0F11' };
+const THEME_COLORS = { light: '#F3EEE3', dark: '#0D2621' };
 
 function syncThemeColor(theme) {
   document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.setAttribute('content', THEME_COLORS[theme]); });
@@ -466,17 +466,27 @@ function initVisuals() {
 function initScroll() {
   const scrub = [...document.querySelectorAll('[data-scrub]')];
   const para = window.matchMedia('(pointer: fine)').matches ? [...document.querySelectorAll('[data-parallax]')] : [];
-  if (reduceMotion || (!scrub.length && !para.length) || !('IntersectionObserver' in window)) {
+  const sda = window.CSS && CSS.supports('animation-timeline: view()');
+  const depth = reduceMotion || sda ? [] : [...document.querySelectorAll('.section-head[data-n], .fes-band > .vid-bg, .vid-band .vid-bg')];
+  if (depth.length) root.classList.add('no-sda');
+  const marquees = reduceMotion ? [] : [...document.querySelectorAll('.marquee')];
+  if (reduceMotion || !('IntersectionObserver' in window)) {
     scrub.forEach((el) => el.style.setProperty('--p', '1'));
     return;
   }
   const live = new Set();
   const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? live.add(e.target) : live.delete(e.target))));
-  scrub.concat(para).forEach((el) => io.observe(el));
-  let raf = 0;
+  scrub.concat(para, depth).forEach((el) => io.observe(el));
+  let raf = 0, lastY = scrollY, rev = false;
   const tick = () => {
     raf = 0;
     const vh = innerHeight;
+    const y = scrollY;
+    if (marquees.length && Math.abs(y - lastY) > 2) {
+      const up = y < lastY;
+      if (up !== rev) { rev = up; marquees.forEach((m) => m.classList.toggle('is-rev', up)); }
+    }
+    lastY = y;
     live.forEach((el) => {
       const r = el.getBoundingClientRect();
       if (el.dataset.scrub !== undefined) {
@@ -488,12 +498,34 @@ function initScroll() {
         const k = parseFloat(el.dataset.parallax) || 0.08;
         el.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) * -k).toFixed(1)}px,0)`;
       }
+      if (depth.includes(el)) {
+        const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+        if (el.classList.contains('vid-bg')) el.style.setProperty('--dbg', `${(-40 + 80 * p).toFixed(1)}px`);
+        else el.style.setProperty('--orn', `${(40 - 80 * p).toFixed(1)}px`);
+      }
     });
   };
   const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', req, { passive: true });
   addEventListener('resize', req);
   req();
+}
+
+function initBands() {
+  const bands = document.querySelectorAll('.fes-band, [data-band]');
+  if (!bands.length) return;
+  if (reduceMotion || !('IntersectionObserver' in window)) { bands.forEach((b) => b.classList.add('is-revealed')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('is-revealed');
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -25% 0px' });
+  bands.forEach((b) => io.observe(b));
+}
+
+function afterPaint(fn) {
+  const go = () => setTimeout(() => (window.requestIdleCallback || setTimeout)(fn), 200);
+  if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
 }
 
 function initAnimVisibility() {
@@ -576,7 +608,7 @@ function loadCal() {
     window.Cal('init', 'kx', { origin: 'https://cal.com' });
     window.Cal.ns.kx('ui', {
       theme: currentTheme(),
-      cssVarsPerTheme: { light: { 'cal-brand': '#FF5A1F' }, dark: { 'cal-brand': '#FF5A1F' } },
+      cssVarsPerTheme: { light: { 'cal-brand': '#F2B035' }, dark: { 'cal-brand': '#F2B035' } },
       hideEventTypeDetails: false,
       layout: 'month_view',
     });
@@ -636,17 +668,29 @@ function initPointerFx() {
       const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
       c.style.setProperty('--mx', `${px * 100}%`); c.style.setProperty('--my', `${py * 100}%`);
       c.style.setProperty('--gx', `${e.clientX - r.left}px`); c.style.setProperty('--gy', `${e.clientY - r.top}px`);
-      const max = c.classList.contains('tier') ? 4 : 3;
+      const max = 4;
       c.style.transform = `perspective(900px) rotateX(${(0.5 - py) * max}deg) rotateY(${(px - 0.5) * max}deg)`;
     });
     c.addEventListener('pointerleave', () => { c.style.transform = ''; });
   });
-  document.querySelectorAll('.btn-primary').forEach((b) => {
+  document.querySelectorAll('.btn-primary, .btn-ghost, .btn-outline').forEach((b) => {
+    b.addEventListener('pointerenter', (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--ex', `${Math.round(((e.clientX - r.left) / r.width) * 100)}%`);
+      b.style.setProperty('--ey', `${Math.round(((e.clientY - r.top) / r.height) * 100)}%`);
+    });
     b.addEventListener('pointermove', (e) => {
       const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${((e.clientX - r.left) / r.width - 0.5) * 8}px,${((e.clientY - r.top) / r.height - 0.5) * 6}px)`;
+      const dx = Math.max(-8, Math.min(8, ((e.clientX - r.left) / r.width - 0.5) * 16));
+      const dy = Math.max(-8, Math.min(8, ((e.clientY - r.top) / r.height - 0.5) * 12));
+      b.style.transform = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
     });
-    b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    b.addEventListener('pointerleave', (e) => {
+      const r = b.getBoundingClientRect();
+      b.style.setProperty('--ex', `${Math.round(((e.clientX - r.left) / r.width) * 100)}%`);
+      b.style.setProperty('--ey', `${Math.round(((e.clientY - r.top) / r.height) * 100)}%`);
+      b.style.transform = '';
+    });
   });
   const links = document.querySelector('.nav-links');
   if (links) {
@@ -767,6 +811,7 @@ initFinder();
 initSlide();
 initModules();
 initThanks();
-initCursor();
+initBands();
 const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 1));
-[initStory, initCalc, initCal, initTracking, initPlanView, initPointerFx, initTicks, initTyping, initHeroDepth].forEach((fn) => idle(() => fn()));
+[initStory, initCalc, initCal, initTracking, initPlanView, initTicks, initTyping, initHeroDepth].forEach((fn) => idle(() => fn()));
+afterPaint(() => { initPointerFx(); initCursor(); root.classList.add('fx-on'); });

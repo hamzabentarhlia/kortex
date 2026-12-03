@@ -476,11 +476,20 @@ def photo(lang, kind, eager=False):
 
 MEDIA = json.loads((OUT / "media" / "manifest.json").read_text(encoding="utf-8"))
 VIDEOS = {v["name"]: v for v in MEDIA["videos"]}
+OWNER_SLOTS = {o["slot"]: o for o in MEDIA.get("owner_slots", [])}
 AV1_LEVEL = {1080: "av01.0.08M.08", 720: "av01.0.05M.08", 480: "av01.0.04M.08"}
 VID_TEXT = {"en": ("Pause video", "Play video"), "fr": ("Mettre la vidéo en pause", "Lire la vidéo")}
 
 
-def video(lang, name, cls=""):
+def film_name(lang, slot):
+    slot = slot.replace("{lang}", lang)
+    if slot in VIDEOS and (OUT / "media" / "video" / f"{slot}-poster.jpg").exists():
+        return slot
+    fb = OWNER_SLOTS.get(slot, {}).get("fallback")
+    return fb.replace("{lang}", lang) if fb else None
+
+
+def video_parts(lang, name, mode=""):
     v = VIDEOS[name]
     hi, lo = v["heights"]
     src = lambda h, c: f'/media/video/{name}-{h}.{c}.mp4'
@@ -490,18 +499,34 @@ def video(lang, name, cls=""):
         f'<source src="{src(hi, "h264")}" data-h="{hi}" data-c="h264" type="video/mp4" media="(min-width: 1000px)">'
         f'<source src="{src(lo, "h264")}" data-h="{lo}" data-c="h264" type="video/mp4">'
     )
-    alt, cap = v.get(f"alt_{lang}", ""), v.get(f"caption_{lang}", "")
-    a11y = 'aria-hidden="true" tabindex="-1"' if v["decorative"] else f'aria-label="{html.escape(alt, quote=True)}"'
+    deco = v["decorative"] or mode in ("hero", "cover")
+    alt = v.get(f"alt_{lang}", "")
+    a11y = 'aria-hidden="true" tabindex="-1"' if deco else f'aria-label="{html.escape(alt, quote=True)}"'
     light = f' data-light="{v["light"]}"' if v.get("light") else ""
+    scrub = mode == "scrub"
+    attrs = f'data-module="video" data-name="{name}"{light}{" data-vscrub" if scrub else ""}'
+    poster = "" if mode == "hero" else f' poster="/media/video/{name}-poster.webp"'
+    tag = f'<video muted playsinline{"" if scrub else " loop"} preload="none"{poster} width="{v["width"]}" height="{v["height"]}" {a11y}>{sources}</video>'
     pause, play = VID_TEXT[lang]
-    btn = f'<button class="vid-btn" type="button" data-vid-toggle aria-label="{pause}" data-play="{play}" data-pause="{pause}" hidden>{icon("pausebars", "i-pause")}{icon("playtri", "i-play")}</button>'
+    btn = "" if scrub else f'<button class="vid-btn" type="button" data-vid-toggle aria-label="{pause}" data-play="{play}" data-pause="{pause}" hidden>{icon("pausebars", "i-pause")}{icon("playtri", "i-play")}</button>'
+    cap = "" if mode in ("hero", "cover") else v.get(f"caption_{lang}", "")
+    return attrs, tag, btn, cap, v["decorative"] or mode == "hero"
+
+
+def video(lang, name, cls="", mode=""):
+    if name.startswith("film-"):
+        name = film_name(lang, name)
+        if not name:
+            return ""
+    attrs, tag, btn, cap, bg = video_parts(lang, name, mode)
     figcap = f"<figcaption>{html.escape(cap)}</figcaption>" if cap else ""
-    kind = " vid-bg" if v["decorative"] else ""
-    return (
-        f'<figure class="vid{kind}{" " + cls if cls else ""}" data-module="video" data-name="{name}"{light}>'
-        f'<video muted playsinline loop preload="none" poster="/media/video/{name}-poster.webp" width="{v["width"]}" height="{v["height"]}" {a11y}>{sources}</video>'
-        f"{btn}{figcap}</figure>"
-    )
+    kind = " vid-bg" if bg else ""
+    return f'<figure class="vid{kind}{" " + cls if cls else ""}" {attrs}>{tag}{btn}{figcap}</figure>'
+
+
+def band(lang, slot):
+    inner = video(lang, slot, "vid-band-v")
+    return f'<div class="vid-band" data-band>{inner}</div>' if inner else ""
 
 
 SLOT_SIZES = [640, 1280, 1920]
@@ -546,7 +571,7 @@ def footer(lang, pid="home"):
         col(t["col_company"], [("about", t["about"]), ("contact", t["contact"]), ("login", t["login"])]),
     ]
     legal = "".join(f'<a href="{url(lang, p)}">{t[p]}</a>' for p in ["privacy", "terms", "cookies"] if exists(lang, p))
-    return f'''<footer class="site-footer">
+    return f'''<footer class="site-footer"><div class="rail-stop" aria-hidden="true"></div>
 <div class="wrap">
 <div class="footer-nl">{newsletter_block(lang, "footer", "footer")}</div>
 <div class="footer-grid">
@@ -1179,7 +1204,7 @@ def blog_index(lang):
         return ""
     cats = TAXONOMY["categories"]
 
-    def card(pid, meta, body, feature=False):
+    def card(pid, meta, body, feature=False, cover=None):
         slug = pid.split("/", 1)[1]
         cat = TAXONOMY["posts"].get(slug, "systems")
         title = strip_tags(meta.get("h1", meta["title"]))
@@ -1188,13 +1213,14 @@ def blog_index(lang):
         cls = "glass card list-card bx-card" + (" bx-feature" if feature else "")
         return (
             f'<a class="{cls}" href="{url(lang, pid)}" data-cat="{cat}" data-hay="{hay}">'
-            f'<div class="card-cover" data-anim>{art.cover_svg(pid)}</div>'
+            f'<div class="card-cover"{"" if cover else " data-anim"}>{cover or art.cover_svg(pid)}</div>'
             f'<span class="kicker">{cats[cat][code]}{" · " + t["featured"] if feature else ""}</span><h3>{title}</h3><p>{summary}</p>'
             f'<p class="card-meta">{human_date(lang, meta["date"])} · {reading_time(body)} {lt["min"]} {post_badge(code, meta)}</p>'
             f'<span class="card-link">{lt["read"]}{icon("arrow")}</span></a>'
         )
 
     first = posts[0]
+    fattrs, ftag, fbtn, _, _ = video_parts(code, film_name(code, "film-lantern"), "cover")
     chips = "".join(
         f'<a class="bx-chip" href="#cat-{cid}" data-cat="{cid}">{c[code]} <span>{sum(1 for p in posts if TAXONOMY["posts"].get(p[0].split("/", 1)[1], "systems") == cid)}</span></a>'
         for cid, c in cats.items()
@@ -1212,7 +1238,7 @@ def blog_index(lang):
         f'<div class="bx-tools"><nav class="bx-chips" aria-label="{t["cats"]}">{chips}</nav>'
         f'<div class="bx-search"><label for="bx-q">{t["search"]}</label><input id="bx-q" type="search" autocomplete="off" placeholder="{t["ph"]}"></div></div>'
         f'<p class="bx-status" role="status" aria-live="polite"></p>'
-        f'<div class="bx-featured reveal">{card(*first, feature=True)}</div>'
+        f'<div class="bx-featured reveal vid-cover" {fattrs}>{card(*first, feature=True, cover=ftag)}{fbtn}</div>'
         f'{"".join(sections)}<p class="bx-none" hidden>{t["none"]}</p></div>'
     )
 
@@ -1415,6 +1441,41 @@ def ladder_short(lang):
     return f'<ol class="ld-short" aria-label="{LADDER_TEXT[code]["eyebrow"]}">{items}</ol>'
 
 
+KEY_STOP = {"a", "an", "the", "of", "to", "and", "or", "for", "with", "in", "on", "is", "are", "your", "you", "what", "how", "why", "de", "la", "le", "les", "des", "du", "et", "en", "pour", "un", "une", "vos", "votre", "à", "au", "aux", "ce", "qui", "que", "sur", "par", "est", "vs", "contre"}
+
+
+def key_phrase(body):
+    m = re.search(r"(<h1[^>]*>)(.*?)(</h1>)", body, flags=re.S)
+    if not m:
+        return body
+    inner = m.group(2)
+    if "chip-word" in inner:
+        inner = inner.replace('class="chip-word"', 'class="chip-word key"', 1)
+    elif "<em" in inner:
+        inner = re.sub(r"<em(\s[^>]*)?>", lambda e: '<em class="key">' if not e.group(1) else e.group(0), inner, count=1)
+    else:
+        parts = re.split(r"(<[^>]+>)", inner)
+        idx = max((i for i, x in enumerate(parts) if x.strip() and not x.startswith("<")), default=None)
+        if idx is None:
+            return body
+        seg = parts[idx]
+        lead, core, trail = re.match(r"(\s*)(.*?)([\s.?!]*)$", seg, flags=re.S).groups()
+        if ":" in core and len(core.split(":", 1)[1].split()) <= 5:
+            head, phrase = core.split(":", 1)
+            pre, phrase = head + ":", phrase
+        else:
+            words = core.split(" ")
+            take = words[-2:]
+            while len(take) > 1 and take[0].lower().strip(",") in KEY_STOP:
+                take = take[1:]
+            pre, phrase = " ".join(words[: len(words) - len(take)]), " ".join(take)
+            pre = pre + " " if pre else ""
+        sp = re.match(r"(\s*)(.*)", phrase, flags=re.S)
+        parts[idx] = f'{lead}{pre}{sp.group(1)}<span class="chip-word key">{sp.group(2)}</span>{trail}'
+        inner = "".join(parts)
+    return body[: m.start()] + m.group(1) + inner + m.group(3) + body[m.end():]
+
+
 def split_headline(body):
     m = re.search(r'(<h1[^>]*class="display(?: [^"]*)?"[^>]*>)(.*?)(</h1>)', body, flags=re.S)
     if not m or "display-sm" in m.group(1):
@@ -1527,12 +1588,34 @@ def highlight_headings(body):
     return re.sub(r'(<div (?:data-n="\d+" )?class="section-head[^"]*"[^>]*>.*?<h2 [^>]*>)([^<]*?)</h2>', one, body, flags=re.S)
 
 
+def echo_words(inner):
+    idx = 0
+    def ghost(w):
+        return html.escape(html.unescape(strip_tags(w)), quote=True)
+    def wrap(w):
+        nonlocal idx
+        idx += 1
+        return f'<span class="hw sw" style="--w:{idx}" data-g="{ghost(w)}">{w}</span>'
+    out = []
+    for part in re.split(r'(<span class="hl-mark">.*?</span>|<[^>]+>)', inner):
+        if not part:
+            continue
+        if part.startswith('<span class="hl-mark">'):
+            idx += 1
+            word = part[len('<span class="hl-mark">'):-len("</span>")]
+            out.append(f'<span class="hl-mark hw sw" style="--w:{idx}" data-g="{ghost(word)}">{word}</span>')
+        elif part.startswith("<"):
+            out.append(part)
+        else:
+            out.append("".join(wrap(w) if w.strip() else w for w in re.split(r"(\s+)", part)))
+    return "".join(out)
+
+
 def echo_headings(body):
     def one(m):
-        if "data-g=" in m.group(2):
+        if "data-g=" in m.group(3) or 'class="hw' in m.group(3):
             return m.group(0)
-        text = html.escape(html.unescape(strip_tags(m.group(3))).strip(), quote=True)
-        return f'{m.group(1)}<h2{m.group(2)} data-g="{text}">{m.group(3)}</h2>'
+        return f'{m.group(1)}<h2{m.group(2)}>{echo_words(m.group(3))}</h2>'
     return re.sub(r'(<div (?:data-n="\d+" )?class="section-head[^"]*"[^>]*>(?:(?!</div>).)*?)<h2([^>]*)>(.*?)</h2>', one, body, flags=re.S)
 
 
@@ -1553,10 +1636,71 @@ INVERT_SECTION = {
 }
 
 
+RAIL_STOP = {"a", "an", "the", "of", "to", "and", "is", "in", "for", "with", "what", "how", "de", "la", "le", "les", "des", "du", "et", "en", "pour", "ce", "qui", "que", "un", "une", "sur"}
+
+
+def rail_label(text):
+    head = text.split(":")[0].strip()
+    if len(head) >= 8:
+        text = head
+    words, out = text.split(), []
+    for w in words:
+        if len(" ".join(out + [w])) > 34 and out:
+            break
+        out.append(w)
+    full = len(out) == len(words)
+    while not full and len(out) > 1 and (out[-1].lower().strip(",;.") in RAIL_STOP or out[-1][-1] in ",;") and len(" ".join(out[:-1])) >= 10:
+        out.pop()
+    return " ".join(out).rstrip(",;.")
+
+
+RAIL_PAGES = {"home", "how-it-works", "about", "audit", "checklist", "pricing", "proof"}
+RAIL_TEXT = {"en": "Page sections", "fr": "Sections de la page"}
+
+
+def label_article_heads(body):
+    used = set(re.findall(r'\sid="([^"]+)"', body))
+
+    def one(m):
+        attrs, inner = m.group(1), m.group(2)
+        if "visually-hidden" in attrs or "data-rail-label" in attrs:
+            return m.group(0)
+        text = html.unescape(strip_tags(inner)).strip()
+        idm = re.search(r'\sid="([^"]+)"', attrs)
+        if idm and (idm.group(1) in ("rg-title", "related-title") or idm.group(1).startswith("nl-title")):
+            return m.group(0)
+        if not idm:
+            slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", text.lower()).encode("ascii", "ignore").decode()).strip("-")[:48] or "section"
+            while slug in used:
+                slug += "-x"
+            used.add(slug)
+            attrs = f' id="{slug}"' + attrs
+        return f'<h2{attrs} data-rail-label="{html.escape(rail_label(text), quote=True)}">{inner}</h2>'
+
+    head, sep, tail = body.partition('<div id="cta">')
+    head = re.sub(r"<h2(\s[^>]*)?>(.*?)</h2>", lambda m: one(re.match(r"<h2((?:\s[^>]*)?)>(.*?)</h2>", m.group(0), flags=re.S)), head, flags=re.S)
+    return head + sep + tail
+
+
+def rail_targets(body, pid, kind):
+    is_article = kind == "article" or pid.startswith(("blog/", "teardowns/"))
+    if not is_article and pid not in RAIL_PAGES:
+        return []
+    return [(m.group(2), html.unescape(m.group(1))) for m in re.finditer(r'<(?:section|h2)(?=[^>]*\sdata-rail-label="([^"]*)")(?=[^>]*\sid="([^"]+)")[^>]*>', body)]
+
+
+def rail_nav(lang, targets):
+    if len(targets) < 3:
+        return ""
+    items = "".join(
+        f'<li><a href="#{t}" data-rail-link><span class="rail-t"><span class="rail-n">{i + 1:02d}</span> <span class="rail-l">{html.escape(l)}</span></span><i aria-hidden="true"></i></a></li>' for i, (t, l) in enumerate(targets)
+    )
+    return f'<nav class="rail" data-rail data-module="rail" aria-label="{RAIL_TEXT[lang]}"><ol>{items}</ol></nav>'
+
+
 def anatomy(body, pid):
     count = [0]
     split_n = [0]
-    navmode = 'data-nav=' in body
     target = INVERT_SECTION.get(pid)
     found = [False]
 
@@ -1572,6 +1716,7 @@ def anatomy(body, pid):
         elif "band-invert" in cls:
             found[0] = True
         sid_m = re.search(r'aria-labelledby="([^"]*)"', attrs)
+        label_id = sid_m.group(1) if sid_m else ""
         if sid_m and sid_m.group(1) in FORCE_STACK and "data-layout=" not in attrs:
             attrs += ' data-layout="stack"'
         if "data-layout=" not in attrs and "section-head" in inner:
@@ -1582,8 +1727,15 @@ def anatomy(body, pid):
                 attrs += f' data-layout="split" data-flip="{split_n[0] % 2}"'
             else:
                 attrs += ' data-layout="stack"'
-        if '<span class="eyebrow">' in inner and (not navmode or 'data-nav=' in attrs):
+        if '<span class="eyebrow">' in inner:
             count[0] += 1
+            eb = re.search(r'<span class="eyebrow">(.*?)</span>', inner, flags=re.S)
+            nav_m = re.search(r'data-nav="([^"]*)"', attrs)
+            label = nav_m.group(1) if nav_m else strip_tags(eb.group(1)).strip() if eb else ""
+            if label:
+                attrs = re.sub(r'\sdata-nav="[^"]*"', "", attrs) + f' data-rail-label="{html.escape(rail_label(label), quote=True)}"'
+                if not re.search(r'\sid="', attrs) and label_id:
+                    attrs += f' id="s-{label_id}"'
             inner = inner.replace('<span class="eyebrow">', f'<span class="eyebrow"><span class="sx-n" aria-hidden="true">{count[0]:02d}</span>', 1)
             inner = inner.replace('<div class="section-head"', f'<div data-n="{count[0]:02d}" class="section-head"', 1)
         return f"<section{attrs}>{inner}</section>"
@@ -1907,6 +2059,9 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
         hreflang += f'<link rel="alternate" hreflang="x-default" href="{abs_url("en", pid)}">'
     robots = ('<meta name="robots" content="noindex, nofollow">' if pid == "login" else '<meta name="robots" content="noindex, follow">') if meta.get("noindex") else ""
     fonts = ["instrument-serif"]
+    h1 = re.search(r"<h1\b.*?</h1>", body, flags=re.S)
+    if h1 and re.search(r'class="[^"]*\bkey\b', h1.group(0)):
+        fonts.append("instrument-serif-italic")
     preload = "".join(f'<link rel="preload" href="/assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in fonts)
     og_alt = "".join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in alts if l != lang)
     title = html.escape(meta["title"], quote=True)
@@ -1918,8 +2073,8 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
 <meta name="description" content="{desc}">
 {robots}{"" if pid == "404" else f'<link rel="canonical" href="{abs_url(lang, pid)}">'}
 {feed_link(lang, pid)}{hreflang}
-<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#EDE6DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D2621" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3EEE3" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="{meta.get("og_type", "website")}">
 <meta property="og:site_name" content="Echolith">
 <meta property="og:title" content="{title}">
@@ -2019,9 +2174,10 @@ HERO_KINDS = {"split", "stage", "backdrop", "editorial"}
 
 def decorate(body, pid, meta, lang):
     body = re.sub(r"\{\{v:([a-z0-9-]+)\}\}", lambda m: visuals.render(m.group(1), lang), body)
-    body = re.sub(r"\{\{video:([a-z0-9{}-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: video(lang, m.group(1).replace("{lang}", lang), m.group(2) or ""), body)
+    body = re.sub(r"\{\{video:([a-z0-9{}-]+)(?:\|([a-z0-9 -]*))?(?:\|([a-z]+))?\}\}", lambda m: video(lang, m.group(1).replace("{lang}", lang), m.group(2) or "", m.group(3) or ""), body)
+    body = re.sub(r"\{\{band:([a-z0-9{}-]+)\}\}", lambda m: band(lang, m.group(1)), body)
     body = re.sub(r"\{\{slot:([a-z0-9-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: photo_slot(lang, m.group(1), m.group(2) or ""), body)
-    body = re.sub(r"\{\{video:([a-z0-9-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: video(lang, m.group(1).replace("{lang}", lang), m.group(2) or ""), body)
+    body = re.sub(r"\{\{video:([a-z0-9-]+)(?:\|([a-z0-9 -]*))?(?:\|([a-z]+))?\}\}", lambda m: video(lang, m.group(1).replace("{lang}", lang), m.group(2) or "", m.group(3) or ""), body)
     body = re.sub(r"\{\{slot:([a-z0-9-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: photo_slot(lang, m.group(1), m.group(2) or ""), body)
     if pid.startswith("compare/") and lang in ("en", "fr"):
         body = body.replace('<div class="vs">', '<div class="vs" data-module="verdict" data-ix="verdict" data-lang="' + lang + '">', 1)
@@ -2107,8 +2263,23 @@ def ar_latin(body):
     return "".join(out)
 
 
+SOLUTION_PIDS = {"solutions", "b2b", "creators", "ecommerce", "from-blog", "from-youtube", "from-podcast", "from-webinar"}
+LEAD_VIDEO = {"pricing": "dashboard-{lang}", "audit": "report-{lang}", "stone": "echo-{lang}", "glossary": "glossary-{lang}", **{p: "pipeline-{lang}" for p in SOLUTION_PIDS}}
+LEAD_BAND = {"pricing": "film-saffron", "audit": "film-fountain", "contact": "film-cedar-door", "resources": "film-loom", "how-it-works": "film-plaster", **{p: "film-dusk-keys" for p in SOLUTION_PIDS}}
+
+
+def lead_media(body, lang, pid):
+    lead = f'<div class="vid-lead"><div class="wrap">{{{{video:{LEAD_VIDEO[pid]}|vid-lead-v}}}}</div></div>' if pid in LEAD_VIDEO else ""
+    bandm = f"{{{{band:{LEAD_BAND[pid]}}}}}" if pid in LEAD_BAND else ""
+    if not lead and not bandm:
+        return body
+    i = body.find("</section>")
+    return body if i < 0 else body[: i + 10] + "\n" + lead + bandm + body[i + 10 :]
+
+
 def render(lang, pid, critical, css_v, js_v):
     meta, body = parse_page(source_path(lang, pid))
+    body = lead_media(body, lang, pid)
     body = decorate(body, pid, meta, lang)
     if lang == "fr":
         body = re.sub(r">([^<]+)<", lambda m: ">" + fr_typo(m.group(1)) + "<", body)
@@ -2119,6 +2290,7 @@ def render(lang, pid, critical, css_v, js_v):
         body = body + newsletter_block(lang, pid, "index")
     body = resolve(body, lang)
     body, has_invert = anatomy(body, pid)
+    body = key_phrase(body)
     body = split_headline(body)
     body = mark_wins(body)
     body = data_tables(body, lang)
@@ -2128,6 +2300,9 @@ def render(lang, pid, critical, css_v, js_v):
     row_label = {"en": "Sample assets, drag or use the arrow keys", "fr": "Exemples de contenus, faites glisser ou utilisez les flèches"}[lang]
     body = re.sub(r'<div class="sd-row"( data-fan)?>', lambda m: f'<div class="sd-row"{m.group(1) or ""} data-module="rowdrag" data-verb="drag" tabindex="0" role="region" aria-label="{row_label}">', body)
     body = hiw_logs(body, lang, pid)
+    if meta.get("kind") == "article" or pid.startswith("teardowns/"):
+        body = label_article_heads(body)
+    rail = rail_nav(lang, rail_targets(body, pid, meta.get("kind", "")))
     direction = ""
     band = "" if meta.get("band") == "no" else cta_band(lang, invert=not has_invert)
     page = f'''<!doctype html>
@@ -2135,7 +2310,7 @@ def render(lang, pid, critical, css_v, js_v):
 <head>
 {head(lang, pid, meta, body, critical + visual_css(body, pid), css_v, js_v)}
 </head>
-<body>
+<body{' class="has-rail"' if rail else ''}>
 {header(lang, pid)}
 <main id="main" tabindex="-1">
 {art.SPRITE}
@@ -2144,6 +2319,7 @@ def render(lang, pid, critical, css_v, js_v):
 {art.divider(0) if band else ""}
 {band}
 </main>
+{rail}
 {book_bar(lang, pid)}
 {newsletter_slide(lang, pid) if pid.startswith("blog/") else ""}
 {footer(lang, pid)}

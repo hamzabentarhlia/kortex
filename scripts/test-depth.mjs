@@ -145,10 +145,10 @@ async function open(path, opts = {}) {
   const { ctx, page, errors } = await open('/');
   await page.mouse.wheel(0, 2600);
   await page.waitForTimeout(900);
-  check('home: section nav appears after the hero', (await page.locator('.homenav.is-on').count()) === 1 && (await page.locator('.homenav li').count()) >= 5);
-  await page.locator('.homenav a').nth(2).click();
+  check('home: section nav appears after the hero', (await page.locator('.rail.is-on').count()) === 1 && (await page.locator('.rail li').count()) >= 5);
+  await page.locator('.rail a').nth(2).click();
   await page.waitForTimeout(1200);
-  check('home: section nav scrolls and marks the active section', (await page.locator('.homenav a[aria-current=true]').count()) === 1);
+  check('home: section nav scrolls and marks the active section', (await page.locator('.rail a[aria-current=true]').count()) === 1);
   check('home: lab notes list the latest three pieces', (await page.locator('.labnotes .card').count()) === 3);
   check('home: no console errors', errors.length === 0, errors.join(' | '));
   await ctx.close();

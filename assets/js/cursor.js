@@ -1,6 +1,6 @@
 const WORDS = {
-  en: { drag: 'Drag', play: 'Play', pause: 'Pause', open: 'Open' },
-  fr: { drag: 'Glisser', play: 'Lire', pause: 'Pause', open: 'Ouvrir' },
+  en: { drag: 'Drag', play: 'Play', pause: 'Pause', open: 'Open', read: 'Read' },
+  fr: { drag: 'Glisser', play: 'Lecture', pause: 'Pause', open: 'Ouvrir', read: 'Lire' },
 };
 
 export function init() {
@@ -15,9 +15,10 @@ export function init() {
   const verbOf = (el) => {
     const v = el.closest('[data-verb]');
     if (v) return v.dataset.verb;
-    const vid = el.closest('.vid:not(.vid-bg)');
+    const vid = el.closest('.vid:not(.vid-bg):not([data-vscrub])');
     if (vid) { const video = vid.querySelector('video'); return video && !video.paused ? 'pause' : 'play'; }
-    if (el.closest('a.card, a.list-card, .card a, .sd a')) return 'open';
+    const card = el.closest('a.card, a.list-card, .card a, .sd a, .bx-featured a');
+    if (card) return /\/(blog|teardowns|glossary)\/./.test(card.getAttribute('href') || '') ? 'read' : 'open';
     return '';
   };
   const tick = () => {

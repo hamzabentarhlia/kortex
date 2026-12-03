@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(/assets/fonts/inter.woff2) format("woff2")}
+@font-face{font-family:Mono;src:url(/assets/fonts/mono.woff2) format("woff2")}
+:root{--bg:#0D2621;--s1:#143530;--s2:#1C4239;--ink:#F3EEE3;--mut:#A9BDB4;--line:rgb(243 238 227/.14);--acc:#F2B035;--acct:#F2B035}
+.light{--bg:#F3EEE3;--s1:#FAF7F0;--s2:#E6DFD0;--ink:#0D2621;--mut:#4F5F59;--line:rgb(13 38 33/.16);--acct:#8A5A00}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+svg{position:absolute;inset:0}
+.wire{fill:none;stroke:var(--line);stroke-width:2}
+.draw{fill:none;stroke:var(--acc);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 8s linear both}
+@keyframes draw{0%,4%{stroke-dashoffset:1}64%,100%{stroke-dashoffset:0}}
+.fan{fill:none;stroke:var(--acc);stroke-width:1.6;opacity:.7;stroke-dasharray:1;stroke-dashoffset:1;animation:fan 8s linear both}
+@keyframes fan{0%,66%{stroke-dashoffset:1}80%,100%{stroke-dashoffset:0}}
+.node{position:absolute;width:150px;margin-left:-75px;top:300px;text-align:center;opacity:.28;animation:on 8s linear both;animation-delay:var(--d)}
+@keyframes on{0%{opacity:.28}3%,100%{opacity:1}}
+.dot{width:58px;height:58px;margin:0 auto 18px;border-radius:50%;border:2px solid var(--line);background:var(--s1);display:grid;place-items:center;transition:none;animation:dot 8s linear both;animation-delay:var(--d)}
+@keyframes dot{0%{border-color:var(--line);transform:scale(1)}2%{transform:scale(1.16)}5%,100%{border-color:var(--acc);transform:scale(1)}}
+.dot i{width:14px;height:14px;border-radius:50%;background:var(--acc);opacity:0;animation:pip 8s linear both;animation-delay:var(--d)}
+@keyframes pip{0%{opacity:0}3%,100%{opacity:1}}
+.n{font:500 13px/1 Mono,monospace;letter-spacing:.14em;color:var(--acct);margin-bottom:8px}
+.l{font:600 19px/1.25 Inter,sans-serif}
+.src .dot{width:74px;height:74px;margin-top:-8px;background:var(--s2)}
+.card{position:absolute;left:1140px;width:112px;height:46px;margin:-23px 0 0 -56px;border:1px solid var(--line);border-radius:10px;background:var(--s1);padding:10px 12px;opacity:0;transform:translateX(-30px);animation:card 8s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d)}
+@keyframes card{0%{opacity:0;transform:translateX(-30px)}8%,100%{opacity:1;transform:none}}
+.card b{display:block;height:7px;border-radius:4px;background:var(--ink);opacity:.75;width:70%}
+.card s{display:block;height:6px;border-radius:3px;background:var(--mut);opacity:.5;width:90%;margin-top:7px}
+.card u{position:absolute;right:10px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.tag{position:absolute;left:40px;top:34px;font:500 13px/1 Mono,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+</style></head><body>
+<span class="tag" data-t="tag"></span>
+<svg viewBox="0 0 1280 720" aria-hidden="true">
+<path class="wire" d="M100 329H1010"/>
+<path class="draw" pathLength="1" d="M100 329H1010"/>
+<path class="fan" pathLength="1" d="M1010 329C1060 329 1060 157 1084 157"/>
+<path class="fan" pathLength="1" d="M1010 329C1060 329 1060 243 1084 243"/>
+<path class="fan" pathLength="1" d="M1010 329H1084"/>
+<path class="fan" pathLength="1" d="M1010 329C1060 329 1060 415 1084 415"/>
+<path class="fan" pathLength="1" d="M1010 329C1060 329 1060 501 1084 501"/>
+</svg>
+<div class="node src" style="left:100px;--d:0s"><div class="dot"><i></i></div><p class="n">00</p><p class="l" data-t="s0"></p></div>
+<div class="node" style="left:282px;--d:.9s"><div class="dot"><i></i></div><p class="n">01</p><p class="l" data-t="s1"></p></div>
+<div class="node" style="left:464px;--d:1.95s"><div class="dot"><i></i></div><p class="n">02</p><p class="l" data-t="s2"></p></div>
+<div class="node" style="left:646px;--d:3s"><div class="dot"><i></i></div><p class="n">03</p><p class="l" data-t="s3"></p></div>
+<div class="node" style="left:828px;--d:4.05s"><div class="dot"><i></i></div><p class="n">04</p><p class="l" data-t="s4"></p></div>
+<div class="node" style="left:1010px;--d:5.1s"><div class="dot"><i></i></div><p class="n">05</p><p class="l" data-t="s5"></p></div>
+<div class="card" style="top:157px;--d:5.5s"><b></b><s></s><u></u></div>
+<div class="card" style="top:243px;--d:5.65s"><b></b><s></s><u></u></div>
+<div class="card" style="top:329px;--d:5.8s"><b></b><s></s><u></u></div>
+<div class="card" style="top:415px;--d:5.95s"><b></b><s></s><u></u></div>
+<div class="card" style="top:501px;--d:6.1s"><b></b><s></s><u></u></div>
+<script>
+const q = new URLSearchParams(location.search);
+if (q.get('theme') === 'light') document.documentElement.classList.add('light');
+const T = { en: { tag: 'Example, one source', s0: 'Your source', s1: 'Extract', s2: 'Structure', s3: 'Produce', s4: 'Human review', s5: 'Publish and measure' }, fr: { tag: 'Exemple, une source', s0: 'Votre source', s1: 'Extraire', s2: 'Structurer', s3: 'Produire', s4: 'Relecture humaine', s5: 'Publier et mesurer' } }[q.get('lang') || 'en'];
+document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T[el.dataset.t]; });
+</script></body></html>
