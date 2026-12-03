@@ -2059,6 +2059,9 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
         hreflang += f'<link rel="alternate" hreflang="x-default" href="{abs_url("en", pid)}">'
     robots = ('<meta name="robots" content="noindex, nofollow">' if pid == "login" else '<meta name="robots" content="noindex, follow">') if meta.get("noindex") else ""
     fonts = ["instrument-serif"]
+    h1 = re.search(r"<h1\b.*?</h1>", body, flags=re.S)
+    if h1 and re.search(r'class="[^"]*\bkey\b', h1.group(0)):
+        fonts.append("instrument-serif-italic")
     preload = "".join(f'<link rel="preload" href="/assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in fonts)
     og_alt = "".join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in alts if l != lang)
     title = html.escape(meta["title"], quote=True)
