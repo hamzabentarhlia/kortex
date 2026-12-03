@@ -1,0 +1,738 @@
+{
+ "results": [
+  {
+   "name": "/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "ambient-stone"
+  },
+  {
+   "name": "/ at 1440: 7 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/fr/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "ambient-stone"
+  },
+  {
+   "name": "/fr/ at 1440: 7 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/how-it-works/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/how-it-works/ at 1440: 0 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/pricing/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "dashboard-en"
+  },
+  {
+   "name": "/pricing/ at 1440: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/audit/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "report-en"
+  },
+  {
+   "name": "/audit/ at 1440: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/about/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "ambient-stone"
+  },
+  {
+   "name": "/about/ at 1440: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/stone/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "echo-en"
+  },
+  {
+   "name": "/stone/ at 1440: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/glossary/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "glossary-en"
+  },
+  {
+   "name": "/glossary/ at 1440: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/solutions/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "pipeline-en"
+  },
+  {
+   "name": "/solutions/ at 1440: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/solutions/b2b/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "pipeline-en"
+  },
+  {
+   "name": "/solutions/b2b/ at 1440: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/solutions/from-a-podcast/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "pipeline-en"
+  },
+  {
+   "name": "/solutions/from-a-podcast/ at 1440: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/fr/solutions/creators/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "pipeline-fr"
+  },
+  {
+   "name": "/fr/solutions/creators/ at 1440: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/blog/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "asset-article"
+  },
+  {
+   "name": "/blog/ at 1440: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/fr/blog/ at 1440: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "asset-article"
+  },
+  {
+   "name": "/fr/blog/ at 1440: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "ambient-stone"
+  },
+  {
+   "name": "/ at 375: 7 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/fr/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "ambient-stone"
+  },
+  {
+   "name": "/fr/ at 375: 7 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/how-it-works/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/how-it-works/ at 375: 0 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/pricing/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "dashboard-en"
+  },
+  {
+   "name": "/pricing/ at 375: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/audit/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "report-en"
+  },
+  {
+   "name": "/audit/ at 375: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/about/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "ambient-stone"
+  },
+  {
+   "name": "/about/ at 375: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/stone/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "echo-en"
+  },
+  {
+   "name": "/stone/ at 375: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/glossary/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "glossary-en"
+  },
+  {
+   "name": "/glossary/ at 375: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/solutions/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "pipeline-en"
+  },
+  {
+   "name": "/solutions/ at 375: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/solutions/b2b/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "pipeline-en"
+  },
+  {
+   "name": "/solutions/b2b/ at 375: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/solutions/from-a-podcast/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "pipeline-en"
+  },
+  {
+   "name": "/solutions/from-a-podcast/ at 375: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/fr/solutions/creators/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "pipeline-fr"
+  },
+  {
+   "name": "/fr/solutions/creators/ at 375: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/blog/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "asset-article"
+  },
+  {
+   "name": "/blog/ at 375: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "/fr/blog/ at 375: never more than one autoplaying video in the viewport",
+   "ok": true,
+   "detail": "asset-article"
+  },
+  {
+   "name": "/fr/blog/ at 375: 1 autoplay slots each play when centred, or on their play button when a more central loop holds the turn; no page errors",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home: scrubbed pipeline follows scroll progress and never plays on its own",
+   "ok": true,
+   "detail": "0 0.8 1.6 2.4 3.2 4 4.8 5.6 6.4 7.2 7.2"
+  },
+  {
+   "name": "home: scrubbing back up rewinds the pipeline",
+   "ok": true,
+   "detail": "1.598659"
+  },
+  {
+   "name": "reduced motion /: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":9,\"playing\":0,\"sources\":0,\"posters\":9,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "reduced motion /fr/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":9,\"playing\":0,\"sources\":0,\"posters\":9,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "reduced motion /how-it-works/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "reduced motion /pricing/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "reduced motion /audit/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "reduced motion /about/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "reduced motion /stone/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "reduced motion /glossary/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "reduced motion /solutions/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "reduced motion /solutions/b2b/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "reduced motion /solutions/from-a-podcast/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "reduced motion /fr/solutions/creators/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "reduced motion /blog/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "reduced motion /fr/blog/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":9,\"playing\":0,\"sources\":0,\"posters\":9,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /fr/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":9,\"playing\":0,\"sources\":0,\"posters\":9,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /how-it-works/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /pricing/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /audit/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /about/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /stone/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /glossary/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /solutions/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /solutions/b2b/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /solutions/from-a-podcast/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /fr/solutions/creators/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /blog/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  },
+  {
+   "name": "Save-Data /fr/blog/: posters only, nothing plays, no video requested, no shader",
+   "ok": true,
+   "detail": "{\"slots\":1,\"playing\":0,\"sources\":0,\"posters\":1,\"webgl\":false,\"mp4\":[]}"
+  }
+ ],
+ "yielded": [
+  {
+   "path": "/",
+   "w": 1440,
+   "blocked": [
+    "asset-article (yields to asset-faq)",
+    "asset-faq (yields to asset-article)",
+    "asset-comparison (yields to asset-faq)",
+    "asset-post (yields to asset-comparison)"
+   ]
+  },
+  {
+   "path": "/fr/",
+   "w": 1440,
+   "blocked": [
+    "asset-article (yields to asset-faq)",
+    "asset-faq (yields to asset-article)",
+    "asset-comparison (yields to asset-faq)",
+    "asset-post (yields to asset-comparison)"
+   ]
+  }
+ ],
+ "calm": [
+  {
+   "label": "reduced motion",
+   "path": "/",
+   "slots": 9,
+   "playing": 0,
+   "sources": 0,
+   "posters": 9,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "reduced motion",
+   "path": "/fr/",
+   "slots": 9,
+   "playing": 0,
+   "sources": 0,
+   "posters": 9,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "reduced motion",
+   "path": "/how-it-works/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "reduced motion",
+   "path": "/pricing/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "reduced motion",
+   "path": "/audit/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "reduced motion",
+   "path": "/about/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "reduced motion",
+   "path": "/stone/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "reduced motion",
+   "path": "/glossary/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "reduced motion",
+   "path": "/solutions/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "reduced motion",
+   "path": "/solutions/b2b/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "reduced motion",
+   "path": "/solutions/from-a-podcast/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "reduced motion",
+   "path": "/fr/solutions/creators/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "reduced motion",
+   "path": "/blog/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "reduced motion",
+   "path": "/fr/blog/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/",
+   "slots": 9,
+   "playing": 0,
+   "sources": 0,
+   "posters": 9,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/fr/",
+   "slots": 9,
+   "playing": 0,
+   "sources": 0,
+   "posters": 9,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/how-it-works/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/pricing/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/audit/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/about/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/stone/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/glossary/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/solutions/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/solutions/b2b/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/solutions/from-a-podcast/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/fr/solutions/creators/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/blog/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  },
+  {
+   "label": "Save-Data",
+   "path": "/fr/blog/",
+   "slots": 1,
+   "playing": 0,
+   "sources": 0,
+   "posters": 1,
+   "webgl": false,
+   "mp4Requests": 0
+  }
+ ]
+}
