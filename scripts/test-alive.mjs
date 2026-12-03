@@ -78,10 +78,10 @@ for (const scheme of ['light', 'dark']) {
   await ctx.close();
 }
 
-for (const [scheme, want] of [['dark', 'rgb(14, 15, 17)'], ['light', 'rgb(237, 230, 218)']]) {
+for (const [scheme, want] of [['dark', 'rgb(13, 38, 33)'], ['light', 'rgb(243, 238, 227)']]) {
   const { ctx, page } = await open('/', { colorScheme: scheme });
   const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  check(`theme: system ${scheme} with no saved choice renders ${want === 'rgb(14, 15, 17)' ? 'basalt' : 'limestone'}`, bg === want, bg);
+  check(`theme: system ${scheme} with no saved choice renders ${want === 'rgb(13, 38, 33)' ? 'malachite' : 'parchment'}`, bg === want, bg);
   await ctx.close();
 }
 

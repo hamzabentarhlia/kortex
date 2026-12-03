@@ -98,7 +98,7 @@
 .hc-t b{font-weight:600;font-size:12px;color:var(--ink-muted)}
 .hc-t i{display:block;height:5px;width:var(--w);border-radius:3px;background:var(--line-strong)}
 .hc-row.is-you b{color:var(--accent-text)}
-.hc-arrow{display:grid;place-items:center;color:var(--accent)}
+.hc-arrow{display:grid;place-items:center;color:var(--accent-text)}
 .hc-arrow svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:translateX(calc(var(--c) * var(--dir) * 8px))}
 [dir=rtl] .hc-arrow svg{transform:scaleX(-1) translateX(calc(var(--c) * 8px))}
 .hc-card{transform:translateY(calc((1 - var(--c)) * 26px)) scale(calc(.95 + var(--c) * .05));opacity:calc(.65 + var(--c) * .35);box-shadow:var(--v-shadow),0 0 calc(var(--c) * 70px) -20px var(--glow)}

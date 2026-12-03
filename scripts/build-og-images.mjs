@@ -12,7 +12,7 @@ const fonts = `
 @font-face{font-family:"Inter";src:url(file://${root}assets/fonts/inter.woff2) format("woff2");font-weight:400 650}
 @font-face{font-family:"Mono";src:url(file://${root}assets/fonts/mono.woff2) format("woff2")}`;
 const wordmark = readFileSync(join(root, 'assets/brand/wordmark.svg'), 'utf8').replace('<svg ', '<svg class="wm" ');
-const monogram = readFileSync(join(root, 'assets/brand/monogram.svg'), 'utf8').replace('<svg ', '<svg class="mono" ').replace('<path ', '<path fill="#FF5A1F" ');
+const monogram = readFileSync(join(root, 'assets/brand/monogram.svg'), 'utf8').replace('<svg ', '<svg class="mono" ').replace('<path ', '<path fill="#F2B035" ');
 
 const decode = (value) => value.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
 const escape = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -43,16 +43,16 @@ const card = ({ lang, title, section, path }) => {
   return `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>${fonts}
 *{box-sizing:border-box;margin:0}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{background:#0E0F11 url(file://${root}assets/img/stone/stone-dark-1600.jpg) 70% 50%/cover;color:#EDE6DA;font-family:"Inter",sans-serif;position:relative}
-.scrim{position:absolute;inset:0;background:linear-gradient(90deg,#0E0F11 0%,rgb(14 15 17/.86) 40%,rgb(14 15 17/.25) 78%,rgb(14 15 17/.1) 100%)}
+body{background:#0D2621 url(file://${root}assets/img/stone/stone-dark-1600.jpg) 70% 50%/cover;color:#F3EEE3;font-family:"Inter",sans-serif;position:relative}
+.scrim{position:absolute;inset:0;background:linear-gradient(90deg,#0D2621 0%,rgb(13 38 33/.86) 40%,rgb(13 38 33/.25) 78%,rgb(13 38 33/.1) 100%)}
 .frame{position:absolute;inset:0;padding:60px 72px;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:16px;color:#EDE6DA}
+.brand{display:flex;align-items:center;gap:16px;color:#F3EEE3}
 .mono{width:44px;height:44px}.wm{height:24px;width:auto}
-.pill{padding:9px 18px;border:1px solid rgb(237 230 218/.28);border-radius:999px;font:500 18px "Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#A8A29A}
+.pill{padding:9px 18px;border:1px solid rgb(243 238 227/.28);border-radius:999px;font:500 18px "Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#A9BDB4}
 h1{font:400 ${size}px/1 "Instrument Serif",serif;letter-spacing:-.015em;max-width:960px;text-wrap:balance}
-.foot{display:flex;align-items:center;justify-content:space-between;font:500 19px "Mono",monospace;letter-spacing:.06em;color:#A8A29A}
-.line{font:italic 400 30px "Instrument Serif",serif;letter-spacing:0;color:#EDE6DA}
+.foot{display:flex;align-items:center;justify-content:space-between;font:500 19px "Mono",monospace;letter-spacing:.06em;color:#A9BDB4}
+.line{font:italic 400 30px "Instrument Serif",serif;letter-spacing:0;color:#F3EEE3}
 </style><body><div class="scrim"></div><div class="frame">
 <div class="top"><div class="brand">${monogram}${wordmark}</div>${label ? `<span class="pill">${label}</span>` : ''}</div>
 <h1>${escape(title)}</h1>

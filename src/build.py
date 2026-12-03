@@ -1987,8 +1987,8 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
 <meta name="description" content="{desc}">
 {robots}{"" if pid == "404" else f'<link rel="canonical" href="{abs_url(lang, pid)}">'}
 {feed_link(lang, pid)}{hreflang}
-<meta name="theme-color" content="#0E0F11" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#EDE6DA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D2621" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F3EEE3" media="(prefers-color-scheme: light)">
 <meta property="og:type" content="{meta.get("og_type", "website")}">
 <meta property="og:site_name" content="Echolith">
 <meta property="og:title" content="{title}">

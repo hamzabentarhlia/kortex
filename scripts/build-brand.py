@@ -36,13 +36,13 @@ def bar(y, w, opacity=""):
 bars = bar(7, 20) + bar(14.1, 14.5, ".72") + bar(21.2, 9, ".44")
 monogram = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" role="img" aria-label="Echolith">{bars}</svg>'
 favicon = (
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0E0F11"/>'
-    '<g fill="#EDE6DA">' + bars.replace('<path ', '<path fill="#FF5A1F" ', 1) + '</g></svg>'
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#0D2621"/>'
+    '<g fill="#F3EEE3">' + bars.replace('<path ', '<path fill="#F2B035" ', 1) + '</g></svg>'
 )
 lockup_w = 40 + width * 24 / (cap + 2 * pad) + 4
 scale = 24 / (cap + 2 * pad)
 logo = (
-    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {lockup_w:.0f} 32" fill="#EDE6DA" role="img" aria-label="Echolith">'
+    f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {lockup_w:.0f} 32" fill="#F3EEE3" role="img" aria-label="Echolith">'
     f'<g>{bars}</g><g transform="translate(40 4) scale({scale:.5f}) translate(0 {cap + pad})"><path d="{d}"/></g></svg>'
 )
 out = root / "assets/brand"

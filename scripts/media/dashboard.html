@@ -3,8 +3,8 @@
 @font-face{font-family:"Instrument Serif";src:url(/assets/fonts/instrument-serif.woff2) format("woff2")}
 @font-face{font-family:"Inter";src:url(/assets/fonts/inter.woff2) format("woff2");font-weight:400 650}
 @font-face{font-family:"Mono";src:url(/assets/fonts/mono.woff2) format("woff2")}
-:root{--bg:#0E0F11;--s1:#17191C;--s2:#22252A;--ink:#EDE6DA;--mut:#A8A29A;--line:rgb(237 230 218/.10);--acc:#FF5A1F;--ok:#8FD3A8}
-.light{--bg:#EDE6DA;--s1:#F6F1E8;--s2:#E2D9CA;--ink:#0E0F11;--mut:#57534E;--line:rgb(14 15 17/.12);--acc:#FF5A1F;--ok:#2F6B47}
+:root{--bg:#0D2621;--s1:#143530;--s2:#1C4239;--ink:#F3EEE3;--mut:#A9BDB4;--line:rgb(243 238 227/.10);--acc:#F2B035;--acct:#F2B035;--ok:#9FDDB8}
+.light{--bg:#F3EEE3;--s1:#FAF7F0;--s2:#E6DFD0;--ink:#0D2621;--mut:#4F5F59;--line:rgb(13 38 33/.12);--acc:#F2B035;--acct:#8A5A00;--ok:#1F6B45}
 *{box-sizing:border-box;margin:0}
 html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,sans-serif}
 .app{position:absolute;inset:28px;border:1px solid var(--line);border-radius:16px;background:var(--s1);display:grid;grid-template-columns:220px 1fr;overflow:hidden}
@@ -36,7 +36,7 @@ html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg);color:v
 .st{font:500 11px Mono;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);white-space:nowrap}
 .st.live{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
 .st.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
-.st.rv{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.st.rv{color:var(--acct);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
 .swap{position:relative;display:inline-grid}.swap>*{grid-area:1/1}
 .swap .a{animation:sa 12s linear both}.swap .b{animation:sb 12s linear both}
 @keyframes sa{0%,53%{opacity:1}55%,100%{opacity:0}}@keyframes sb{0%,53%{opacity:0}55%,100%{opacity:1}}
@@ -50,7 +50,7 @@ html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg);color:v
 .meta{display:flex;gap:16px;color:var(--mut);font-size:12px;margin:14px 0}
 .btns{display:flex;gap:10px;margin-top:16px}
 .btn{padding:10px 16px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:13px}
-.btn.p{background:var(--acc);color:#0E0F11;border-color:transparent}
+.btn.p{background:var(--acc);color:#0D2621;border-color:transparent}.light .btn.p{box-shadow:0 0 0 1px rgb(13 38 33/.2) inset}
 .toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:600;font-size:13px;animation:toast 12s linear both}
 @keyframes toast{0%,54%{opacity:0;transform:translate(-50%,20px)}56%,66%{opacity:1;transform:translate(-50%,0)}68%,100%{opacity:0;transform:translate(-50%,20px)}}
 .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
@@ -103,7 +103,7 @@ td.c{text-align:center;width:84px}th+th{text-align:center}
 </div></div>
 </section></div>
 <span class="click k1"></span><span class="click k2"></span><span class="click k3"></span><span class="click k4"></span>
-<svg class="cursor" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#EDE6DA" stroke="#0E0F11" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<svg class="cursor" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#F3EEE3" stroke="#0D2621" stroke-width="1.4" stroke-linejoin="round"/></svg>
 <script>
 const q = new URLSearchParams(location.search);
 if (q.get('theme') === 'light') document.documentElement.classList.add('light');

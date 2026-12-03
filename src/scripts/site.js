@@ -42,7 +42,7 @@ function currentTheme() {
   return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
 
-const THEME_COLORS = { light: '#EDE6DA', dark: '#0E0F11' };
+const THEME_COLORS = { light: '#F3EEE3', dark: '#0D2621' };
 
 function syncThemeColor(theme) {
   document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.setAttribute('content', THEME_COLORS[theme]); });
@@ -576,7 +576,7 @@ function loadCal() {
     window.Cal('init', 'kx', { origin: 'https://cal.com' });
     window.Cal.ns.kx('ui', {
       theme: currentTheme(),
-      cssVarsPerTheme: { light: { 'cal-brand': '#FF5A1F' }, dark: { 'cal-brand': '#FF5A1F' } },
+      cssVarsPerTheme: { light: { 'cal-brand': '#F2B035' }, dark: { 'cal-brand': '#F2B035' } },
       hideEventTypeDetails: false,
       layout: 'month_view',
     });

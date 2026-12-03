@@ -145,7 +145,7 @@ a.glass:hover{border-color:var(--line-strong);transform:translateY(-2px)}
 .prose h3{font-family:var(--ff-body);font-weight:600;font-size:20px;margin:1.8em 0 .5em;line-height:1.25}
 .prose ul,.prose ol{color:var(--ink-muted);padding-inline-start:1.3em;margin:1em 0}
 .prose li+li{margin-top:.45em}
-.prose li::marker{color:var(--accent)}
+.prose li::marker{color:var(--accent-text)}
 .prose strong{color:var(--ink)}
 .prose blockquote{margin:1.6em 0;padding:4px 0;padding-inline-start:22px;border-inline-start:3px solid var(--accent);font-size:clamp(19px,2vw,22px);line-height:1.45;color:var(--ink);font-family:var(--ff-body);font-weight:600}
 .prose figure,.prose .table-wrap{margin:2em 0}
@@ -206,15 +206,15 @@ a.glass:hover{border-color:var(--line-strong);transform:translateY(-2px)}
 .prose a:hover,.text-link:hover{background-size:100% 2px}
 :root[dir=rtl] .prose a,:root[dir=rtl] .text-link{background-position:100% 100%}
 .btn-primary{position:relative}
-.btn-primary:hover{box-shadow:0 0 0 1px rgb(255 122 71/.6) inset,0 0 34px -4px var(--glow),0 14px 40px -10px var(--glow)}
+.btn-primary:hover{box-shadow:0 0 0 1px rgb(246 194 94/.6) inset,0 0 0 1px var(--accent-edge) inset,0 0 34px -4px var(--glow),0 14px 40px -10px var(--glow)}
 @property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
 .tier-featured{border:1px solid transparent;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 10%,var(--surface)),var(--surface) 55%) padding-box,conic-gradient(from var(--ang),var(--accent),var(--accent-hover),var(--accent-text),var(--accent)) border-box;animation:spinang 8s linear infinite}
 @keyframes spinang{to{--ang:360deg}}
 .tilt{transition:transform .35s var(--ease),border-color .25s}
-.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgb(255 90 31/.12),transparent 60%);opacity:0;transition:opacity .3s}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgb(242 176 53/.12),transparent 60%);opacity:0;transition:opacity .3s}
 .tilt:hover::after{opacity:1}
 .tilt:hover{border-color:var(--line-strong)}
-.cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgb(255 90 31/.10),transparent);pointer-events:none;z-index:1;will-change:transform}
+.cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgb(242 176 53/.10),transparent);pointer-events:none;z-index:1;will-change:transform}
 :root[data-theme=light] .cursor-glow{display:none}
 .ambient::before{animation:drift1 22s ease-in-out infinite alternate}
 .ambient::after{animation:drift2 26s ease-in-out infinite alternate}
@@ -228,7 +228,7 @@ a.glass:hover{border-color:var(--line-strong);transform:translateY(-2px)}
 .hero-pipe{width:100%;height:auto;overflow:visible}
 .hero-pipe .hp-src rect{fill:var(--surface);stroke:var(--line-strong);stroke-width:1.2}
 .hero-pipe text{fill:var(--ink);font:600 15px var(--ff-body)}
-@keyframes citeglow{0%,55%{opacity:.55}70%,100%{opacity:1;filter:drop-shadow(0 0 8px rgb(255 90 31/.7))}}
+@keyframes citeglow{0%,55%{opacity:.55}70%,100%{opacity:1;filter:drop-shadow(0 0 8px rgb(242 176 53/.7))}}
 @keyframes drawin{to{stroke-dashoffset:0}}
 .hero-visual{position:relative}
 

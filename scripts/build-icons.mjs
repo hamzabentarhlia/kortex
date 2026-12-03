@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = new URL('..', import.meta.url).pathname;
 const bars = readFileSync(root + 'assets/brand/monogram.svg', 'utf8').match(/<path[\s\S]*<\/svg>/)[0].replace('</svg>', '');
-const tile = (size, inset, radius) => `<!doctype html><html><body style="margin:0;background:transparent"><svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32"><rect width="32" height="32" rx="${radius}" fill="#0E0F11"/><g transform="translate(${16 - 16 * inset} ${16 - 16 * inset}) scale(${inset})"><g fill="#EDE6DA">${bars.replace('<path ', '<path fill="#FF5A1F" ')}</g></g></svg></body></html>`;
+const tile = (size, inset, radius) => `<!doctype html><html><body style="margin:0;background:transparent"><svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32"><rect width="32" height="32" rx="${radius}" fill="#0D2621"/><g transform="translate(${16 - 16 * inset} ${16 - 16 * inset}) scale(${inset})"><g fill="#F3EEE3">${bars.replace('<path ', '<path fill="#F2B035" ')}</g></g></svg></body></html>`;
 const jobs = [
   ['assets/brand/favicon-32.png', 32, 1, 7],
   ['apple-touch-icon.png', 180, 0.86, 0],

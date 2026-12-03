@@ -1,6 +1,6 @@
 {
   "policy": "Every image and video needs a verifiable license: the owner's own work, or a stock image whose license page URL is recorded here. Allowed subjects: stone, carved plaster, Fès architecture and texture, hands at work on craft, studio and desk scenes without identifiable faces. No stock people posed as clients, team or testimonials, no logos of non-clients, no public figures. Owner photos go in media/owner/<slot>.jpg and the build swaps them into the matching slot.",
-  "grade": "Photography gets the shared grade (src/styles/echolith.css .grade): desaturated toward basalt and limestone with molten highlights, so every photo reads as one shoot.",
+  "grade": "Photography gets the shared grade (src/styles/echolith.css .grade): a duotone with malachite shadows, parchment highlights and saffron accents, so every photo reads as one shoot.",
   "images": [
     {
       "file": "assets/img/stone/stone-dark-1600.{avif,webp,jpg}",
