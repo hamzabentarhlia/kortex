@@ -1,0 +1,51 @@
+pages 20, widths 390,768,1440,1920, themes dark, shots 80
+console errors or failed requests: 39
+  dark 390 / errors=[] failed=["http://localhost:8765/media/video/ambient-stone-720.av1.mp4","http://localhost:8765/media/video/deal-en-720.av1.mp4","http://localhost:8765/media/video/dashboard-en-720.av1.mp4"]
+  dark 390 /fr/ errors=[] failed=["http://localhost:8765/media/video/ambient-stone-720.av1.mp4","http://localhost:8765/media/video/pipeline-fr-720.av1.mp4","http://localhost:8765/media/video/deal-fr-720.av1.mp4"]
+  dark 390 /pricing/ errors=[] failed=["http://localhost:8765/media/video/dashboard-en-720.av1.mp4"]
+  dark 390 /fr/pricing/ errors=[] failed=["http://localhost:8765/media/video/dashboard-fr-720.av1.mp4"]
+  dark 390 /fr/audit/ errors=[] failed=["http://localhost:8765/media/video/report-fr-720.av1.mp4"]
+  dark 390 /about/ errors=[] failed=["http://localhost:8765/media/video/ambient-stone-720.av1.mp4"]
+  dark 390 /fr/about/ errors=[] failed=["http://localhost:8765/media/video/ambient-stone-720.av1.mp4"]
+  dark 390 /fr/nope/ errors=["Failed to load resource: the server responded with a status of 404 (Not Found)"] failed=[]
+  dark 768 / errors=[] failed=["http://localhost:8765/media/video/ambient-stone-720.av1.mp4","http://localhost:8765/media/video/deal-en-720.av1.mp4","http://localhost:8765/media/video/dashboard-en-720.av1.mp4"]
+  dark 768 /fr/ errors=[] failed=["http://localhost:8765/media/video/ambient-stone-720.av1.mp4","http://localhost:8765/media/video/dashboard-fr-720.av1.mp4"]
+  dark 768 /pricing/ errors=[] failed=["http://localhost:8765/media/video/dashboard-en-720.av1.mp4"]
+  dark 768 /fr/pricing/ errors=[] failed=["http://localhost:8765/media/video/dashboard-fr-720.av1.mp4"]
+  dark 768 /audit/ errors=[] failed=["http://localhost:8765/media/video/report-en-720.av1.mp4"]
+  dark 768 /fr/audit/ errors=[] failed=["http://localhost:8765/media/video/report-fr-720.av1.mp4"]
+  dark 768 /about/ errors=[] failed=["http://localhost:8765/media/video/ambient-stone-720.av1.mp4"]
+  dark 768 /fr/about/ errors=[] failed=["http://localhost:8765/media/video/ambient-stone-720.av1.mp4"]
+  dark 768 /stone/ errors=[] failed=["http://localhost:8765/media/video/echo-en-720.av1.mp4"]
+  dark 768 /fr/stone/ errors=[] failed=["http://localhost:8765/media/video/echo-fr-720.av1.mp4"]
+  dark 768 /fr/nope/ errors=["Failed to load resource: the server responded with a status of 404 (Not Found)"] failed=[]
+  dark 1440 / errors=[] failed=["http://localhost:8765/media/video/ambient-stone-1080.av1.mp4","http://localhost:8765/media/video/deal-en-1080.av1.mp4","http://localhost:8765/media/video/dashboard-en-1080.av1.mp4"]
+  dark 1440 /fr/ errors=[] failed=["http://localhost:8765/media/video/ambient-stone-1080.av1.mp4"]
+  dark 1440 /pricing/ errors=[] failed=["http://localhost:8765/media/video/dashboard-en-1080.av1.mp4"]
+  dark 1440 /fr/pricing/ errors=[] failed=["http://localhost:8765/media/video/dashboard-fr-1080.av1.mp4"]
+  dark 1440 /audit/ errors=[] failed=["http://localhost:8765/media/video/report-en-1080.av1.mp4"]
+  dark 1440 /fr/audit/ errors=[] failed=["http://localhost:8765/media/video/report-fr-1080.av1.mp4"]
+  dark 1440 /about/ errors=[] failed=["http://localhost:8765/media/video/ambient-stone-1080.av1.mp4"]
+  dark 1440 /fr/about/ errors=[] failed=["http://localhost:8765/media/video/ambient-stone-1080.av1.mp4"]
+  dark 1440 /fr/nope/ errors=["Failed to load resource: the server responded with a status of 404 (Not Found)"] failed=[]
+  dark 1920 / errors=[] failed=["http://localhost:8765/media/video/ambient-stone-1080.av1.mp4","http://localhost:8765/media/video/deal-en-1080.av1.mp4","http://localhost:8765/media/video/dashboard-en-1080.av1.mp4"]
+  dark 1920 /fr/ errors=[] failed=["http://localhost:8765/media/video/ambient-stone-1080.av1.mp4","http://localhost:8765/media/video/deal-fr-1080.av1.mp4","http://localhost:8765/media/video/dashboard-fr-1080.av1.mp4"]
+  dark 1920 /pricing/ errors=[] failed=["http://localhost:8765/media/video/dashboard-en-1080.av1.mp4"]
+  dark 1920 /fr/pricing/ errors=[] failed=["http://localhost:8765/media/video/dashboard-fr-1080.av1.mp4"]
+  dark 1920 /audit/ errors=[] failed=["http://localhost:8765/media/video/report-en-1080.av1.mp4"]
+  dark 1920 /fr/audit/ errors=[] failed=["http://localhost:8765/media/video/report-fr-1080.av1.mp4"]
+  dark 1920 /about/ errors=[] failed=["http://localhost:8765/media/video/ambient-stone-1080.av1.mp4"]
+  dark 1920 /fr/about/ errors=[] failed=["http://localhost:8765/media/video/ambient-stone-1080.av1.mp4"]
+  dark 1920 /stone/ errors=[] failed=["http://localhost:8765/media/video/echo-en-1080.av1.mp4"]
+  dark 1920 /fr/stone/ errors=[] failed=["http://localhost:8765/media/video/echo-fr-1080.av1.mp4"]
+  dark 1920 /fr/nope/ errors=["Failed to load resource: the server responded with a status of 404 (Not Found)"] failed=[]
+highest CLS:
+  0.106 dark 390 /fr/
+  0.08 dark 768 /how-it-works/
+  0.066 dark 768 /fr/how-it-works/
+  0.031 dark 768 /fr/
+  0.026 dark 768 /fr/contact/
+  0.02 dark 1440 /how-it-works/
+  0.019 dark 768 /
+  0.018 dark 1440 /fr/how-it-works/
+dead internal links: 0
