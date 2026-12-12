@@ -4,7 +4,7 @@
 .hp-tabs button{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;min-height:44px;padding:0 15px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink-muted);font:600 14px var(--ff-body);cursor:pointer;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--ease)}
 .hp-tabs button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hp-tabs button:hover{color:var(--ink);transform:translateY(-1px)}
-.hp-tabs button[aria-selected=true]{background:var(--chip-bg);border-color:var(--chip-line);color:var(--accent-text);box-shadow:0 0 26px -8px var(--glow)}
+.hp-tabs button[aria-selected=true]{background:var(--chip-bg);border-color:var(--chip-line);color:var(--accent-text);box-shadow:none}
 .hp-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .hp-stage{position:relative;display:grid;grid-template-columns:minmax(0,.86fr) 56px minmax(0,1.3fr);grid-template-rows:auto auto;row-gap:14px;align-items:center}
 .hp-col-a{grid-column:1;grid-row:1;display:grid;gap:10px}
@@ -142,7 +142,7 @@
 .ht-q b{font:600 11px var(--ff-mono);color:var(--ink-muted)}
 .ht-c{display:grid;place-items:center;height:30px;border-radius:8px;background:var(--surface)}
 .ht-c i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--line-strong);transition:transform .45s cubic-bezier(.3,1.4,.5,1);transition-delay:calc(var(--i) * 70ms)}
-.ht-c.is-cited i{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:0 0 16px -4px var(--glow)}
+.ht-c.is-cited i{background:var(--accent);border-color:var(--accent);color:var(--on-accent);box-shadow:none}
 .ht-c svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .js .vx:not(.is-in) .ht-c i{transform:scale(.6)}
 .ht-scan{position:absolute;inset-inline:0;top:0;height:calc(100% / 11);border-radius:8px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 14%,transparent),transparent);pointer-events:none;animation:htscan 7s linear infinite}

@@ -8,6 +8,7 @@ const walk = (d) => {
   for (const n of readdirSync(d)) {
     if (skip.has(n)) continue;
     const p = join(d, n);
+    if (/^google[0-9a-f]+\.html$/.test(n)) continue;
     statSync(p).isDirectory() ? walk(p) : all.push(p);
   }
 };

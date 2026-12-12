@@ -1136,22 +1136,6 @@ STACK_TEXT = {
     "en": {"eyebrow": "The stack", "title": "The tools that run the work", "text": "These are the tools behind the pipeline, the booking, the lead forms and the measurement on this site."},
     "fr": {"eyebrow": "La pile technique", "title": "Les outils qui font tourner le travail", "text": "Ce sont les outils derrière le pipeline, la prise de rendez-vous, les formulaires et la mesure sur ce site."},
 }
-STACK_ITEMS = ["n8n", "Odoo", "Cal.com", "Pageclip", "Google Search Console", "Google Analytics 4", "IndexNow", "schema.org"]
-
-
-def stack_block(lang):
-    t = STACK_TEXT["fr" if lang == "fr" else "en"]
-    chips = "".join(f"<span>{n}</span>" for n in STACK_ITEMS)
-    label = ", ".join(STACK_ITEMS)
-    return (
-        f'<section class="section stack-strip" aria-labelledby="stack-title"><div class="wrap">'
-        f'<div class="section-head"><span class="eyebrow">{t["eyebrow"]}</span><h2 id="stack-title">{t["title"]}</h2><p>{t["text"]}</p></div>'
-        f'<div class="stack-static">{chips}</div>'
-        f'<div class="marquee" data-anim role="img" aria-label="{label}"><div class="marquee-track"><div style="display:flex;gap:14px">{chips}</div><div style="display:flex;gap:14px" aria-hidden="true">{chips}</div></div></div>'
-        f'</div></section>'
-    )
-
-
 LAB_TEXT = {
     "en": {"eyebrow": "Lab notes", "title": "What we published lately", "all": "All articles", "teardown": "Teardown", "article": "Article"},
     "fr": {"eyebrow": "Carnet du labo", "title": "Nos dernières publications", "all": "Tous les articles", "teardown": "Analyse", "article": "Article"},
@@ -1821,7 +1805,7 @@ def resolve(body, lang):
     body = body.replace("{{ladder}}", ladder_block(lang))
     body = body.replace("{{demo}}", demo_block(lang))
     body = body.replace("{{blogindex}}", blog_index(lang)).replace("{{glossindex}}", glossary_index(lang)).replace("{{mix}}", mix_block(lang))
-    body = body.replace("{{stack}}", stack_block(lang)).replace("{{labnotes}}", labnotes_block(lang))
+    body = body.replace("{{labnotes}}", labnotes_block(lang))
     body = body.replace("{{teaser}}", teaser_block(lang, "teaser"))
     body = body.replace("{{calc}}", calc_block(lang))
     body = body.replace("{{checklist_items}}", checklist_items(lang))
@@ -1851,7 +1835,7 @@ MONTHS = {
 def card_date(lang, iso):
     y, m, d = iso.split("-")
     month = MONTHS_SHORT.get(lang, MONTHS_SHORT["en"])[int(m) - 1]
-    return f'<time datetime="{iso}"><b>{int(d)}</b> {month} {y}</time>'
+    return f'<time datetime="{iso}"><span>{int(d)} {month}</span> {y}</time>'
 
 
 def human_date(lang, iso):
@@ -2112,9 +2096,6 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
         hreflang += f'<link rel="alternate" hreflang="x-default" href="{abs_url("en", pid)}">'
     robots = ('<meta name="robots" content="noindex, nofollow">' if pid == "login" else '<meta name="robots" content="noindex, follow">') if meta.get("noindex") else ""
     fonts = ["instrument-serif"]
-    h1 = re.search(r"<h1\b.*?</h1>", body, flags=re.S)
-    if h1 and re.search(r'class="[^"]*\bkey\b', h1.group(0)):
-        fonts.append("instrument-serif-italic")
     preload = "".join(f'<link rel="preload" href="/assets/fonts/{f}.woff2" as="font" type="font/woff2" crossorigin>' for f in fonts)
     og_alt = "".join(f'<meta property="og:locale:alternate" content="{LOCALE[l]}">' for l in alts if l != lang)
     title = html.escape(meta["title"], quote=True)
@@ -2385,7 +2366,40 @@ def render(lang, pid, critical, css_v, js_v):
 </html>
 '''
     page = tag_ctas(page, pid)
+    page = hoist_styles(page)
+    if lang == "fr":
+        parts = re.split(r"(<script[\s\S]*?</script>|<style[\s\S]*?</style>)", page)
+        page = "".join(x if x.startswith(("<script", "<style")) else re.sub(r">([^<]+)<", lambda m: ">" + fr_typo(m.group(1)) + "<", x) for x in parts)
     return re.sub(r"\n{2,}", "\n", page)
+
+
+def hoist_styles(page):
+    rules = {}
+
+    def cls_for(decl):
+        decl = decl.strip().rstrip(";")
+        if decl not in rules:
+            rules[decl] = "z" + hashlib.md5(decl.encode()).hexdigest()[:6]
+        return rules[decl]
+
+    def sub(m):
+        tag = m.group(0)
+        sm = re.search(r'\sstyle="([^"]*)"', tag)
+        if not sm or not sm.group(1).strip():
+            return tag
+        c = cls_for(html.unescape(sm.group(1)))
+        tag = tag[: sm.start()] + tag[sm.end() :]
+        cm = re.search(r'\sclass="([^"]*)"', tag)
+        if cm:
+            return tag[: cm.start()] + f' class="{cm.group(1)} {c}"' + tag[cm.end() :]
+        return re.sub(r"^(<[a-zA-Z][\w:-]*)", rf'\1 class="{c}"', tag, count=1)
+
+    head_end = page.find("</head>")
+    body = re.sub(r'<[a-zA-Z][\w:-]*\b[^<>]*\sstyle="[^"]*"[^<>]*>', sub, page[head_end:])
+    if not rules:
+        return page
+    css = "".join(f".{c}{{{d}}}" for d, c in rules.items())
+    return page[:head_end] + f"<style>{css}</style>" + body
 
 
 def output_path(lang, pid):
@@ -2514,7 +2528,7 @@ BILLING_STUB = {"en": "<p>Prices are in EUR. A USD invoice is available on reque
 def moved_page(lang, pid, old_title):
     path = url(lang, pid)
     full = DOMAIN + path
-    text = {"en": ("This page moved to", "The echo test"), "fr": ("Cette page a déménagé :", "Le test d'écho")}[lang]
+    text = {"en": ("This page moved to", "The echo test"), "fr": ("Cette page a déménagé\u202f:", "Le test d'écho")}[lang]
     return (
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>{old_title}</title><link rel="canonical" href="{full}">'

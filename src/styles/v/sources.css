@@ -101,7 +101,7 @@
 [dir=rtl] .sources-yt-fill{transform-origin:right}
 @keyframes ytfill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .sources-yt-head{position:absolute;inset:0;transform:translateX(25%);animation:ytplay 16s linear infinite}
-.sources-yt-head i{position:absolute;top:-4px;inset-inline-start:-9px;width:18px;height:18px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--chip-bg),0 0 18px var(--glow)}
+.sources-yt-head i{position:absolute;top:-4px;inset-inline-start:-9px;width:18px;height:18px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--chip-bg)}
 @keyframes ytplay{from{transform:translateX(0)}to{transform:translateX(100%)}}
 [dir=rtl] .sources-yt-head{transform:translateX(-25%);animation-name:ytplayr}
 @keyframes ytplayr{from{transform:translateX(0)}to{transform:translateX(-100%)}}
@@ -110,7 +110,7 @@
 .sources-yt-name-c time{font:600 11.5px var(--ff-mono);color:var(--ink-muted)}
 .sources-yt-out{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .sources-yt-slot{position:relative;padding-top:22px}
-.sources-yt-drop{z-index:2;position:absolute;top:-24px;inset-inline-start:calc(50% - 15px);display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--on-accent);box-shadow:0 0 22px var(--glow);opacity:0;animation:ytdrop 16s var(--ease) infinite;animation-delay:calc(var(--k)*4s - 16s)}
+.sources-yt-drop{z-index:2;position:absolute;top:-24px;inset-inline-start:calc(50% - 15px);display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent);color:var(--on-accent);box-shadow:none;opacity:0;animation:ytdrop 16s var(--ease) infinite;animation-delay:calc(var(--k)*4s - 16s)}
 .sources-yt-drop svg{width:16px;height:16px}
 @keyframes ytdrop{0%,6%{opacity:0;transform:translateY(-10px) scale(.7)}10%{opacity:1;transform:none}19%{opacity:1;transform:translateY(34px) scale(.9)}23%,100%{opacity:0;transform:translateY(44px) scale(.6)}}
 .sources-yt-tile{height:100%}

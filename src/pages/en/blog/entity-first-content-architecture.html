@@ -89,7 +89,7 @@ in_short: Entity-first content architecture is a way of planning and publishing 
         </ul>
 {{v:blog-entity-graph}}
         <h3 id="component-evidence">Component 5: Entity evidence</h3>
-        <p>The body of content that demonstrates the entity's authority on its claimed territory. Not just the claim, "we are the authority on GEO for B2B companies", but the demonstration: pillar articles that define the territory, FAQ clusters that answer the questions within it, comparison pages that map its boundaries, contrarian pieces that defend its claims against the alternative.</p>
+        <p>The body of content that demonstrates the entity's authority on its claimed territory. The claim "we are the authority on GEO for B2B companies" matters less than the demonstration: pillar articles that define the territory, FAQ clusters that answer the questions within it, comparison pages that map its boundaries, contrarian pieces that defend its claims against the alternative.</p>
         <p>Entity evidence is cumulative. Each source cycle adds more evidence to the same entity graph. A company with three coherent source cycles, three pillar articles, three FAQ clusters, three comparison pages, all using the same terminology and all internally linked, has far stronger entity evidence than a company with thirty disconnected blog posts on thirty different topics.</p>
         <div class="metric-strip">
           <div class="metric"><strong>1</strong><span>Entity name, protected</span></div>
@@ -192,7 +192,7 @@ in_short: Entity-first content architecture is a way of planning and publishing 
         <p>Schema.org structured data, written in JSON-LD, states your entity's name, type, description and relationships in a machine-readable format, so search engines and AI systems do not have to infer them from prose. In entity-first architecture it is a first-class declaration tool, not a technical SEO checkbox.</p>
         <p>Most teams implement schema as an afterthought, whatever their CMS plugin outputs. In entity-first architecture, you write it deliberately, and you make every page reference the same Organization entity through a stable <code>@id</code>.</p>
         <h3 id="schema-types">The three schema types that matter most for entity-first content</h3>
-        <p><strong>Organization schema, referenced from every page.</strong> The Organization schema declares the entity's name, URL, logo and description in a machine-readable format. Define it once with a stable <code>@id</code> (for example <code>https://www.your-domain.com/#organization</code>) and reference that <code>@id</code> everywhere else. The <code>description</code> field should contain the entity's category label, mechanism and audience qualifier in one sentence, in canonical form. The <code>sameAs</code> property lists your official profiles elsewhere (LinkedIn company page, Crunchbase, Wikidata if you have an item), which helps systems reconcile those profiles as the same entity.</p>
+        <p><strong>Organization schema, referenced from every page.</strong> The Organization schema declares the entity's name, URL, logo and description in a machine-readable format. Define it once with a stable <code>@id</code> (for example <code>https://echolith.studio/#organization</code>) and reference that <code>@id</code> everywhere else. The <code>description</code> field should contain the entity's category label, mechanism and audience qualifier in one sentence, in canonical form. The <code>sameAs</code> property lists your official profiles elsewhere (LinkedIn company page, Crunchbase, Wikidata if you have an item), which helps systems reconcile those profiles as the same entity.</p>
         <p><strong>Article or BlogPosting schema on every content page.</strong> The headline, description, author, publisher and <code>about</code> fields are the page's metadata in a form that does not depend on parsing layout. The description should be an answer-first summary of the page's core claim. Keywords should use the terminology canon, not generated synonyms. The author and publisher should consistently reference the same Organization <code>@id</code> across every page.</p>
         <p><strong>FAQPage schema on every FAQ cluster.</strong> FAQPage maps page content to the question-and-answer format that answer engines use to generate responses. Each question should be phrased the way a buyer would actually ask it, and each answer should begin with the most extractable version of the response. The structured answer must match the visible answer word for word. Note that since 2023 Google shows FAQ rich results only for a limited set of authoritative government and health sites, so do not expect visual snippets in Google; the value of FAQPage for GEO is machine readability, not SERP decoration.</p>
         <h3 id="schema-example">A minimal entity declaration in JSON-LD</h3>
@@ -202,9 +202,9 @@ in_short: Entity-first content architecture is a way of planning and publishing 
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://www.your-domain.com/#organization",
+      "@id": "https://echolith.studio/#organization",
       "name": "YourCompany",
-      "url": "https://www.your-domain.com/",
+      "url": "https://echolith.studio/",
       "description": "YourCompany is a [category label] that [mechanism] for [audience qualifier].",
       "sameAs": ["https://www.linkedin.com/company/your-company"]
     },
@@ -212,8 +212,8 @@ in_short: Entity-first content architecture is a way of planning and publishing 
       "@type": "Article",
       "headline": "Your pillar article headline",
       "about": [{ "@type": "Thing", "name": "[category label]" }],
-      "author": { "@id": "https://www.your-domain.com/#organization" },
-      "publisher": { "@id": "https://www.your-domain.com/#organization" }
+      "author": { "@id": "https://echolith.studio/#organization" },
+      "publisher": { "@id": "https://echolith.studio/#organization" }
     }
   ]
 }</code></pre>
@@ -253,7 +253,7 @@ in_short: Entity-first content architecture is a way of planning and publishing 
         <p>An entity-first editorial calendar is organized by entity relationship coverage, not by topic variety. The planning question is not "what should we write about this month" but "which entity relationship is currently underrepresented in the knowledge graph, and which buyer question does filling that gap answer?" This reframing produces a calendar that builds the entity graph systematically rather than accumulating topics randomly. It also reveals gaps: if the entity has no comparison page, no FAQ cluster, or no contrarian piece, those gaps are the highest-priority items on the calendar, not new topics.</p>
         <h3 id="source-cycle">The source cycle as entity graph expansion</h3>
         <p>In the Echolith operating model, each source cycle is an entity graph expansion. One high-signal founder video produces a new set of assets, pillar, contrarian, comparison, FAQ cluster, LinkedIn posts, newsletter angles, that are all internally linked to the existing entity graph and all use the established terminology canon. Each cycle makes the entity denser without fragmenting it.</p>
-        <p>The compounding effect is not just content volume, it is entity graph depth. A company six cycles in has a knowledge graph that a model can traverse comprehensively. A company with six disconnected monthly blog posts has six isolated signals that add up to almost nothing. That is why we treat video as the source, not as the deliverable: a founder speaking for 30 minutes produces more original attributes and relationships than a month of topic brainstorming, a point we develop in <a href="@blog/new-b2b-content-stack">the new B2B content stack</a>.</p>
+        <p>The compounding effect comes from entity graph depth more than from content volume. A company six cycles in has a knowledge graph that a model can traverse comprehensively. A company with six disconnected monthly blog posts has six isolated signals that add up to almost nothing. That is why we treat video as the source, not as the deliverable: a founder speaking for 30 minutes produces more original attributes and relationships than a month of topic brainstorming, a point we develop in <a href="@blog/new-b2b-content-stack">the new B2B content stack</a>.</p>
         <h2>What does an entity-first rebuild look like? An illustrative scenario</h2>
         <p>The scenario below is a composite built to show the method step by step. It does not describe a real client and it carries no measured results.</p>
         <div>
@@ -272,7 +272,7 @@ in_short: Entity-first content architecture is a way of planning and publishing 
           <li><strong>Build a question panel</strong> of 15–30 questions your buyers really ask, split across entity relationships: definitions ("what is…"), category ("which agencies…"), comparisons ("X vs Y"), and problems ("how do I…").</li>
           <li><strong>Test each question in each engine</strong>, in a clean session, at a fixed cadence (monthly is usually enough), and log the full answer.</li>
           <li><strong>Score three signals:</strong> presence (are you named or linked?), description accuracy (does the engine describe you with your canonical type and mechanism?), and source pages (which URLs are cited?).</li>
-          <li><strong>Read the descriptions, not just the mentions.</strong> If an engine describes you with an old label or a competitor's vocabulary, that is a terminology-canon problem to fix at the source.</li>
+          <li><strong>Read the descriptions as well as the mentions.</strong> If an engine describes you with an old label or a competitor's vocabulary, that is a terminology-canon problem to fix at the source.</li>
           <li><strong>Watch referral traffic</strong> from AI assistants in your analytics as a secondary signal.</li>
         </ol>
         <p>For the full measurement framework, see our <a href="@blog/answer-engine-visibility-guide">answer engine visibility guide</a>.</p>

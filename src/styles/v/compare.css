@@ -119,7 +119,7 @@
 .compare-w-n svg,.compare-w-leg svg{width:26px;height:26px;padding:5px;border-radius:50%;background:var(--chip-bg);color:var(--accent-text);flex-shrink:0}
 .compare-w-n:hover{border-color:var(--chip-line)}
 .compare-w-core{position:relative;display:grid;justify-items:center;gap:6px;font-size:12.5px;font-weight:700}.compare-w-core b{padding:2px 9px;border:1px solid var(--chip-line);border-radius:var(--radius-pill);background:var(--surface)}
-.compare-w-core svg{width:58px;height:58px;padding:16px;border-radius:50%;background:var(--accent);color:var(--on-accent);box-shadow:0 0 40px -6px var(--glow)}
+.compare-w-core svg{width:58px;height:58px;padding:16px;border-radius:50%;background:var(--accent);color:var(--on-accent);box-shadow:none}
 .compare-w-core::before{content:"";position:absolute;top:0;left:50%;width:58px;height:58px;margin-left:-29px;border:1.5px solid var(--accent);border-radius:50%;animation:compare-ring 2.6s ease-out infinite}
 .compare-w-leg{grid-column:1/-1;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px;margin:6px 0 0;padding:18px 4px 0;border-top:1px solid var(--line)}
 .vx .compare-w-leg li{display:grid;align-content:start;grid-template-columns:auto 1fr;gap:1px 9px;align-items:start;font-size:12.5px;line-height:1.35}

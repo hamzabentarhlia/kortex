@@ -146,7 +146,7 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opa
 
 .site-footer{overflow-x:clip}
 .footer-stack{margin:0;padding:clamp(28px,4vw,48px) var(--gutter) clamp(32px,4vw,48px);font:500 12px/1.5 var(--ff-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);text-align:center}
-.nav-pill,.is-scrolled .nav-pill{background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.nav-pill,.is-scrolled .nav-pill{background:color-mix(in srgb,var(--surface) 90%,transparent)}
 .glass.card,.audience,.sd{isolation:isolate;overflow:clip}
 .glass.card::before,.audience::before,.sd::before{content:"";position:absolute;left:0;top:0;width:280px;height:280px;margin:-140px 0 0 -140px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);translate:var(--gx,50%) var(--gy,50%);opacity:0;transition:opacity 300ms var(--ease-out);pointer-events:none;z-index:-1}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){.glass.card:hover::before,.audience:hover::before,.sd:hover::before{opacity:.85}}

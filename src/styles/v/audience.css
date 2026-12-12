@@ -27,7 +27,7 @@
 .au-rt-card .vx-cite,.au-rt-card .vx-src{padding:4px 9px;font-size:11.5px}
 .au-rt-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
 .au-rt-list li{display:flex;align-items:center;gap:9px;padding:6px 9px;border:1px solid var(--line);border-radius:10px;font:600 12.5px var(--ff-body);color:var(--ink-muted)}
-.au-rt-list li.au-hl{border-color:var(--chip-line);background:var(--chip-bg);color:var(--accent-text);box-shadow:0 0 22px -8px var(--glow)}
+.au-rt-list li.au-hl{border-color:var(--chip-line);background:var(--chip-bg);color:var(--accent-text);box-shadow:none}
 .au-rt-list svg{width:13px;height:13px;margin-inline-start:auto;stroke-width:2}
 .au-rt-n{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--surface-2);font:700 11px var(--ff-mono);color:var(--ink-muted)}
 .au-hl .au-rt-n{background:var(--accent);color:var(--on-accent)}
@@ -40,7 +40,7 @@
 .au-rt-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font:600 11px var(--ff-mono)}
 .au-rt-days b{font-weight:600;color:var(--ink-muted)}
 .au-rt-days i{padding:5px 0;border-radius:7px;background:var(--surface);font-style:normal;color:var(--ink-muted)}
-.au-rt-days i.au-on{background:var(--accent);color:var(--on-accent);box-shadow:0 0 18px -4px var(--glow)}
+.au-rt-days i.au-on{background:var(--accent);color:var(--on-accent);box-shadow:none}
 .au-rt-booked{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;font-size:13px;color:var(--success)}
 .au-rt-booked span{display:grid;place-items:center;width:20px;height:20px;border:1.5px solid currentColor;border-radius:50%}
 .au-rt-booked svg{width:12px;height:12px;stroke-width:2.6}
