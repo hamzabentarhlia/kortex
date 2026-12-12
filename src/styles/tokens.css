@@ -3,7 +3,7 @@
   --bg:#0D2621;--bg-sunk:#0A1F1B;--surface:#143530;--surface-2:#1C4239;
   --ink:#F3EEE3;--ink-muted:#A9BDB4;
   --line:rgb(243 238 227 / 0.12);--line-strong:rgb(243 238 227/.22);
-  --accent:#F2B035;--accent-hover:#F6C25E;--on-accent:#0D2621;--accent-text:#F2B035;
+  --accent:#F2B035;--accent-hover:#F6C25E;--on-accent:#0D2621;--accent-text:#F2B035;--chart-1:#F2B035;--chart-2:#5FC4B0;--chart-3:#E8836A;--chart-4:#B7CBA0;
   --success:#9FDDB8;
   --glow:rgb(242 176 53 / 0.22);--glow-soft:rgb(242 176 53/.08);
   --grain-opacity:0.05;
@@ -27,7 +27,7 @@
   --bg:#F3EEE3;--bg-sunk:#ECE5D6;--surface:#FAF7F0;--surface-2:#E6DFD0;
   --ink:#0D2621;--ink-muted:#4F5F59;
   --line:rgb(13 38 33 / 0.12);--line-strong:rgb(13 38 33/.22);
-  --accent:#F2B035;--accent-hover:#F6C25E;--on-accent:#0D2621;--accent-text:#8A5A00;
+  --accent:#F2B035;--accent-hover:#F6C25E;--on-accent:#0D2621;--accent-text:#8A5A00;--chart-1:#8A5A00;--chart-2:#1F7A6B;--chart-3:#B4452B;--chart-4:#5E7A45;
   --success:#1F6B45;
   --glow:rgb(242 176 53 / 0.18);--glow-soft:rgb(242 176 53/.06);
   --grain-opacity:0.035;
@@ -44,7 +44,7 @@
     --bg:#F3EEE3;--bg-sunk:#ECE5D6;--surface:#FAF7F0;--surface-2:#E6DFD0;
     --ink:#0D2621;--ink-muted:#4F5F59;
     --line:rgb(13 38 33 / 0.12);--line-strong:rgb(13 38 33/.22);
-    --accent:#F2B035;--accent-hover:#F6C25E;--on-accent:#0D2621;--accent-text:#8A5A00;
+    --accent:#F2B035;--accent-hover:#F6C25E;--on-accent:#0D2621;--accent-text:#8A5A00;--chart-1:#8A5A00;--chart-2:#1F7A6B;--chart-3:#B4452B;--chart-4:#5E7A45;
     --success:#1F6B45;
     --glow:rgb(242 176 53 / 0.18);--glow-soft:rgb(242 176 53/.06);
     --grain-opacity:0.035;

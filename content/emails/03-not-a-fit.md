@@ -20,6 +20,6 @@ And it may be a fit if your buyers research a purchase for weeks before they spe
 
 If you are not sure which side you are on, that is what the 30-minute call is for. You leave with three fixes whether we work together or not.
 
-https://www.kortexlab.me/pricing/?utm_source=email&utm_medium=nurture&utm_campaign=not-a-fit
+https://echolith.studio/pricing/?utm_source=email&utm_medium=nurture&utm_campaign=not-a-fit
 
 Hamza

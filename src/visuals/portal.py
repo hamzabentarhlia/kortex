@@ -17,7 +17,7 @@ def _nav(lang, active):
 
 
 def _head(lang, title):
-    return f'<div class="pt-head"><div><small>Acme</small><b>{title}</b></div><span class="pt-plan">SWARM</span>{label(kit.DEMO[lang], "demo")}</div>'
+    return f'<div class="pt-head"><div><small>Acme</small><b>{title}</b></div><span class="pt-plan">{"Taille" if lang == "fr" else "Carve"}</span>{label(kit.DEMO[lang], "demo")}</div>'
 
 
 def _status(lang, kind):

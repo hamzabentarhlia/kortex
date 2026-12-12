@@ -5,9 +5,9 @@
 .cf label{font-weight:600;font-size:15px;color:var(--ink)}
 .cf output{font:600 16px var(--ff-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
 .cf input[type=range]{grid-column:1/-1;width:100%;min-height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
-.cf input[type=range]:focus-visible,.cf select:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:var(--radius-pill)}
-.cf-select{grid-template-columns:1fr}
-.cf select{min-height:48px;padding:0 14px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font:inherit}
+.cf input[type=range]:focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:var(--radius-pill)}
+
+
 .calc2-out{display:grid;gap:14px}
 .co-grid{display:grid;gap:12px}
 @media (min-width:560px){.co-grid{grid-template-columns:1fr 1fr}}
@@ -21,3 +21,8 @@
 .co-note{margin:0;color:var(--ink-muted);font-size:14px;line-height:1.55}
 .calc2-out .btn{justify-self:start;margin-top:6px}
 @media (prefers-reduced-motion:reduce){.calc2 *{transition:none!important;animation:none!important}}
+.co-ours{border-color:var(--accent)}
+.co-ours .co-big{color:var(--accent-text)}
+.co-why{margin:0;color:var(--ink);font-size:15px;line-height:1.55}
+.co-ours.is-settle{animation:settle 200ms cubic-bezier(.3,1.4,.5,1)}
+@keyframes settle{0%{transform:scale(.985)}100%{transform:none}}

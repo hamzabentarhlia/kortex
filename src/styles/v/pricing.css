@@ -11,7 +11,7 @@
 .ps-a{border-color:var(--chip-line);background:var(--chip-bg);color:var(--accent-text)}
 .ps-n{border-color:color-mix(in srgb,var(--accent-hover) 55%,transparent);background:color-mix(in srgb,var(--accent-hover) 16%,transparent)}
 .ps-opt{border-style:dashed;background:transparent;color:var(--ink-muted)}
-.ps-tt,.ps-row[data-plan-row=titan] .ps-t{border-color:color-mix(in srgb,var(--accent) 40%,var(--line-strong))}
+.ps-tt,.ps-row[data-plan-row=monolith] .ps-t{border-color:color-mix(in srgb,var(--accent) 40%,var(--line-strong))}
 .ps-plus{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-size:17px}
 .ps-count{font:600 22px var(--ff-body);color:var(--ink);min-width:64px;text-align:end}
 .js .vx:not(.is-in) .ps-t{transform:translateY(-10px) scale(.94)}

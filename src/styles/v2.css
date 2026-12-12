@@ -1,8 +1,6 @@
 :root{--air:clamp(72px,11vw,160px);--col-gap:clamp(16px,2.4vw,32px);--wrap:1280px}
 .eyebrow{font:500 12px/1.4 var(--ff-mono);letter-spacing:.14em}
 .eyebrow::before{width:6px;height:6px;border-radius:1px;background:var(--ink-muted);box-shadow:none}
-.sx-n{font-variant-numeric:tabular-nums;color:var(--ink);margin-inline-end:-2px}
-.sx-n::after{content:" /";color:var(--ink-muted)}
 .hero h1,.page-hero h1{font-size:clamp(2.5rem,7.4vw,6.5rem);letter-spacing:-.02em;line-height:.94;margin:22px 0 28px}
 .hero h1{font-size:clamp(2.5rem,8vw,7rem)}
 .page-hero h1.display-sm,.article-hero h1{font-size:clamp(2rem,5.2vw,4rem);line-height:1}
@@ -175,10 +173,13 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opa
 @media (prefers-reduced-motion:no-preference){
 .js .odo-d{transform:translateY(0);transition:transform 900ms var(--ease-out) calc(var(--k,0)*90ms)}
 .js .odo.is-rolling .odo-d{transform:translateY(calc(var(--n)*-1em))}
-.js .fact:has([data-count])>span:last-child{opacity:0;transform:translateY(8px);transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out)}
-.js .fact.is-landed>span:last-child{opacity:1;transform:none}
+.js .stat .odo.is-rolling .odo-d{transform:translateY(calc(var(--n)*-1.05em))}
 }
-.odo-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.odo:empty::before{content:attr(data-value)}
+.stats{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{display:block;padding:18px 20px;border-top:1px solid var(--line-strong);font-size:14px;color:var(--ink-muted)}
+.stat .odo{display:flex;margin-bottom:8px;height:1.05em;font:400 clamp(30px,3.4vw,40px)/1.05 var(--ff-display);color:var(--ink)}
+.stat .odo-d>span{height:1.05em;line-height:1.05}
 .tbl tbody tr,.table-wrap tbody tr{transition:background-color var(--dur-fast)}
 .tbl tbody tr:hover td,.table-wrap tbody tr:hover td{background:var(--surface-2)}
 .tbl tbody tr:hover td.win,.table-wrap tbody tr:hover td.win{color:var(--accent-text);-webkit-text-stroke:.4px currentColor}

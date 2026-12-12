@@ -33,7 +33,9 @@ DEMO = {"en": "Demo data", "fr": "Données de démo", "ar": "بيانات تجر
 ILLUSTRATIVE = {"en": "Illustrative", "fr": "Illustratif", "ar": "توضيحي"}
 SAMPLE = {"en": "Sample", "fr": "Exemple", "ar": "نموذج"}
 BRAND = "acme.com"
-ENGINES = ["ChatGPT", "Perplexity", "Gemini", "Google AI Overviews", "Claude"]
+import json as _json
+from pathlib import Path as _Path
+ENGINES = _json.loads((_Path(__file__).resolve().parent.parent.parent / "data" / "engines.json").read_text(encoding="utf-8"))["engines"]
 
 _state = {"prefix": "v", "n": 0}
 

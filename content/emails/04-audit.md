@@ -16,7 +16,7 @@ How it starts: you send your name, company and website, we reply with a short fi
 
 It does not promise citations. It tells you where you stand today and what to fix first.
 
-https://www.kortexlab.me/audit/?utm_source=email&utm_medium=nurture&utm_campaign=audit-email-4
+https://echolith.studio/audit/?utm_source=email&utm_medium=nurture&utm_campaign=audit-email-4
 
 If now is not the time, no problem. You will keep getting the twice-monthly teardown, and you can unsubscribe from any email.
 

@@ -30,6 +30,19 @@ CAL_URL = "https://cal.com/" + CAL_LINK
 SITE = json.loads((Path(__file__).resolve().parent.parent / "data" / "site.json").read_text(encoding="utf-8"))
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 DEMO = json.loads((DATA_DIR / "demo.json").read_text(encoding="utf-8"))
+ENGINES = json.loads((DATA_DIR / "engines.json").read_text(encoding="utf-8"))
+NUM_WORD = {"en": ["zero", "one", "two", "three", "four", "five", "six", "seven"], "fr": ["zéro", "un", "deux", "trois", "quatre", "cinq", "six", "sept"]}
+
+
+def engines_list(lang):
+    e = ENGINES["engines"]
+    return ", ".join(e[:-1]) + (" et " if lang == "fr" else " and ") + e[-1]
+
+
+def engines_macros(body, lang):
+    n = len(ENGINES["engines"])
+    badges = "".join(f"<li>{e}</li>" for e in ENGINES["engines"])
+    return body.replace("{{engines}}", engines_list(lang)).replace("{{engines-n}}", NUM_WORD[lang][n]).replace("{{Engines-n}}", NUM_WORD[lang][n].capitalize()).replace("{{engines-badges}}", f'<ul class="engine-row" role="list">{badges}</ul>')
 PAGECLIP = "https://send.pageclip.co/"
 CONTACT_ACTION = PAGECLIP + SITE["contactFormKey"]
 LEADS_ACTION = PAGECLIP + (SITE["leadsFormKey"] or SITE["contactFormKey"])
@@ -62,7 +75,7 @@ PAGES = {
     "blog": "/blog/",
     "teardowns": "/teardowns/",
     "contact": "/contact/",
-    "stone": "/stone/",
+    "echo-test": "/echo-test/",
     "privacy": "/legal/privacy/",
     "terms": "/legal/terms/",
     "cookies": "/legal/cookies/",
@@ -86,7 +99,7 @@ UI = {
         "by_source": "By source",
         "pricing": "Pricing",
         "resources": "Resources",
-        "stone": "The echo test",
+        "echo-test": "The echo test",
         "blog": "Blog",
         "teardowns": "Teardowns",
         "glossary": "Glossary",
@@ -109,7 +122,6 @@ UI = {
         "from-webinar": ("From a webinar", "Live sessions and recorded demos"),
         "footer_blurb": "What you say, set in stone. A GEO, SEO and content studio: one source becomes a month of pages that AI engines quote and search engines rank.",
         "footer_place": "Based in Fès, Morocco. Working with clients worldwide.",
-        "stack_line": "Built in Fès. Runs on n8n, Whisper, Gemini, Odoo.",
         "col_product": "Product",
         "col_solutions": "Solutions",
         "col_resources": "Resources",
@@ -127,16 +139,18 @@ UI = {
         "cta_terms": "No setup fees. No commitment.",
         "home_crumb": "Home",
         "photo_alt": "Hamza Bentarhlia, founder of Echolith",
-        "book_note": "30 minutes, no deck, you leave with three fixes whether we work together or not.",
+        "book_note": "30 minutes. We ask the AI engines three of your buyers' questions, live, and show you who they cite.",
         "audit": "AI Citation Audit",
         "checklist": "GEO Audit Checklist",
         "proof": "Citation log",
         "audit_cta": "Get the AI Citation Audit, €490",
+        "band_book": "Book your 30-minute call",
+        "band_audit": "Or start with the €490 audit",
         "audit_cta_short": "AI Citation Audit, €490",
         "audit_note": "Credited in full against your first month on any plan.",
         "post_kicker": "Next step",
         "post_audit_title": "Want this tested on your own site?",
-        "post_audit_text": "The AI Citation Audit tests your brand on 40 buyer questions in four engines and tells you what to fix first. 490 euros, five business days, credited against your first month.",
+        "post_audit_text": "The AI Citation Audit tests your brand on 40 buyer questions in {{engines-n}} engines and tells you what to fix first. 490 euros, five business days, credited against your first month.",
         "post_call_title": "Want this applied to your own expertise?",
         "post_call_text": "Book a 30-minute call. We look at where AI engines mention your field today and what it would take for them to mention you.",
         "nl_title": "One GEO teardown, twice a month",
@@ -157,7 +171,7 @@ UI = {
         "by_source": "Par source",
         "pricing": "Tarifs",
         "resources": "Ressources",
-        "stone": "Le test d'écho",
+        "echo-test": "Le test d'écho",
         "blog": "Blog",
         "teardowns": "Analyses",
         "glossary": "Glossaire",
@@ -180,7 +194,6 @@ UI = {
         "from-webinar": ("À partir d'un webinaire", "Sessions live et démos enregistrées"),
         "footer_blurb": "Ce que vous dites, gravé dans la pierre. Un studio GEO, SEO et contenu : une source devient un mois de pages que les moteurs d'IA citent et que la recherche classe.",
         "footer_place": "Basé à Fès, au Maroc. Clients dans le monde entier.",
-        "stack_line": "Construit à Fès. Fonctionne avec n8n, Whisper, Gemini, Odoo.",
         "col_product": "Offre",
         "col_solutions": "Solutions",
         "col_resources": "Ressources",
@@ -198,16 +211,18 @@ UI = {
         "cta_terms": "Sans frais d'installation. Sans engagement.",
         "home_crumb": "Accueil",
         "photo_alt": "Hamza Bentarhlia, fondateur d'Echolith",
-        "book_note": "30 minutes, sans présentation, vous repartez avec trois corrections concrètes, que nous travaillions ensemble ou non.",
+        "book_note": "30 minutes. Nous posons en direct trois questions de vos acheteurs aux moteurs d'IA et vous montrons qui ils citent.",
         "audit": "Audit de citations IA",
         "checklist": "Checklist d'audit GEO",
         "proof": "Journal des citations",
         "audit_cta": "Commander l'audit de citations IA, 490 €",
+        "band_book": "Réserver votre appel de 30 minutes",
+        "band_audit": "Ou commencer par l'audit à 490 €",
         "audit_cta_short": "Audit de citations IA, 490 €",
         "audit_note": "Déduit en totalité de votre premier mois, quelle que soit l'offre.",
         "post_kicker": "Étape suivante",
         "post_audit_title": "Envie de le tester sur votre propre site ?",
-        "post_audit_text": "L'audit de citations IA teste votre marque sur 40 questions d'acheteurs dans quatre moteurs et vous dit quoi corriger en premier. 490 euros, cinq jours ouvrés, déduits de votre premier mois.",
+        "post_audit_text": "L'audit de citations IA teste votre marque sur 40 questions d'acheteurs dans {{engines-n}} moteurs et vous dit quoi corriger en premier. 490 euros, cinq jours ouvrés, déduits de votre premier mois.",
         "post_call_title": "Envie de l'appliquer à votre propre expertise ?",
         "post_call_text": "Réservez un appel de 30 minutes. Nous regardons où les moteurs d'IA parlent aujourd'hui de votre domaine et ce qu'il faudrait pour qu'ils parlent de vous.",
         "nl_title": "Une analyse GEO, deux fois par mois",
@@ -375,7 +390,7 @@ def dropdown(lang, key, label, groups, current):
 
 
 SOLUTION_GROUPS = lambda t: [(t["by_audience"], ["b2b", "creators", "ecommerce"]), (t["by_source"], ["from-blog", "from-youtube", "from-podcast", "from-webinar"])]
-RESOURCE_GROUPS = [(None, ["resources", "blog", "stone", "glossary", "compare", "about"])]
+RESOURCE_GROUPS = [(None, ["resources", "blog", "echo-test", "glossary", "compare", "about"])]
 
 
 def lang_links(lang, pid, mobile=False):
@@ -582,7 +597,7 @@ def footer(lang, pid="home"):
 </div>
 <div class="footer-bottom"><span>&copy; 2026 {t["rights"]}</span>{footer_lang(lang, pid, t)}<nav aria-label="Legal">{legal}<button type="button" class="link-btn" data-consent-open>{t["consent_settings"]}</button></nav></div>
 </div>
-<p class="footer-stack">{t["stack_line"]}</p>
+
 </footer>'''
 
 
@@ -629,21 +644,55 @@ def checklist_form(lang, place):
         f'<div class="nl-row"><input id="{fid}" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="{f["label"]}">'
         f'<button class="btn btn-primary pageclip-form__submit" type="submit" data-cta="checklist-{place}">{f["btn"]}</button></div>'
         f'<p class="form-note">{f["note"]}</p>'
-        f'<p class="nl-status is-error" data-form-error hidden role="alert">{f["err"]}</p></form>'
+        f'<p class="nl-status is-error" data-form-error hidden role="alert" data-msg="{f["err"]}"></p></form>'
     )
 
 
 PROOF = json.loads((Path(__file__).resolve().parent.parent / "data" / "citations.json").read_text(encoding="utf-8"))
+QUESTIONS = json.loads((Path(__file__).resolve().parent.parent / "data" / "questions.json").read_text(encoding="utf-8"))
+RUN_FILES = sorted((Path(__file__).resolve().parent.parent / "data" / "runs").glob("run-[0-9][0-9][0-9].json"))
+
+
+def load_runs():
+    qtext = {q["id"]: q for q in QUESTIONS["questions"]}
+    rows = []
+    for f in RUN_FILES:
+        run = json.loads(f.read_text(encoding="utf-8"))
+        for r in run["results"]:
+            q = qtext.get(r["q"], {})
+            others = ", ".join(h for h in r.get("sources", []) if h not in QUESTIONS["domains"])
+            rows.append({"date": r.get("date") or run["date"], "engine": r["engine"], "question": q.get(run.get("lang", "en"), r["q"]), "named": r["named"], "cited": r["cited"], "others": others})
+    return rows
+
+
+PROOF["runs"] = PROOF["runs"] or load_runs()
+PQ_TEXT = {
+    "en": {"title": "The 40 questions", "lead": "Grouped by buying stage. We ask each one, word for word, in every engine on the list."},
+    "fr": {"title": "Les 40 questions", "lead": "Classées par étape d'achat. Nous posons chacune, mot pour mot, à chaque moteur de la liste."},
+}
+
+
+def proof_questions(lang):
+    code = lang if lang in ("en", "fr") else "en"
+    t = PQ_TEXT[code]
+    groups = []
+    start = 1
+    for st in QUESTIONS["stages"]:
+        qs = [q for q in QUESTIONS["questions"] if q["stage"] == st["id"]]
+        items = "".join(f"<li>{html.escape(q[code])}</li>" for q in qs)
+        groups.append(f'<div class="pq-group"><h4>{st[code]}</h4><ol start="{start}">{items}</ol></div>')
+        start += len(qs)
+    return f'<details class="deeper pq"><summary>{icon("plus")}{t["title"]}</summary><p>{t["lead"]}</p><div class="pq-grid">{"".join(groups)}</div></details>'
 CASES = json.loads((Path(__file__).resolve().parent.parent / "data" / "case-studies.json").read_text(encoding="utf-8"))
 PROOF_TEXT = {
-    "en": {"date": "Date", "engine": "Engine and surface", "question": "Question", "named": "Named", "cited": "Cited", "others": "Others cited", "yes": "Yes", "no": "No", "none": "The first dated run has not been published yet. When it is, the full results land here: every question, every engine, what we found and what we changed.", "caption": "Citation log for echolith.studio", "changes": "Date", "change": "What changed", "case_none": "No case study is published yet. This page is the layout future case studies will use, and it stays out of the sitemap and the navigation until a real one exists.", "challenge": "Challenge", "approach": "Approach", "results": "Results", "quote": "In the client's words", "asof": "Measured"},
-    "fr": {"date": "Date", "engine": "Moteur et interface", "question": "Question", "named": "Nommé", "cited": "Cité", "others": "Autres cités", "yes": "Oui", "no": "Non", "none": "La première série datée n'est pas encore publiée. Quand elle le sera, les résultats complets arriveront ici : chaque question, chaque moteur, ce que nous avons trouvé et ce que nous avons changé.", "caption": "Journal des citations de echolith.studio", "changes": "Date", "change": "Ce qui a changé", "case_none": "Aucune étude de cas n'est encore publiée. Cette page est la mise en page que les futures études de cas utiliseront, et elle reste hors du sitemap et de la navigation tant qu'une vraie étude n'existe pas.", "challenge": "Enjeu", "approach": "Approche", "results": "Résultats", "quote": "Dans les mots du client", "asof": "Mesuré"},
+    "en": {"date": "Date", "engine": "Engine and surface", "question": "Question", "named": "Named", "cited": "Cited", "others": "Others cited", "yes": "Yes", "no": "No", "none": "Run 1 scheduled. When it is done, every answer lands here: question, engine, date, whether we were named, whether we were cited, and who was cited instead. A run where we are rarely cited will be published as it is.", "caption": "Citation log for echolith.studio", "changes": "Date", "change": "What changed", "case_none": "No case study is published yet. This page is the layout future case studies will use, and it stays out of the sitemap and the navigation until a real one exists.", "challenge": "Challenge", "approach": "Approach", "results": "Results", "quote": "In the client's words", "asof": "Measured"},
+    "fr": {"date": "Date", "engine": "Moteur et interface", "question": "Question", "named": "Nommé", "cited": "Cité", "others": "Autres cités", "yes": "Oui", "no": "Non", "none": "Premier relevé programmé. Une fois terminé, chaque réponse arrivera ici : question, moteur, date, si nous sommes nommés, si nous sommes cités, et qui l'est à notre place. Un relevé où nous sommes rarement cités sera publié tel quel.", "caption": "Journal des citations de echolith.studio", "changes": "Date", "change": "Ce qui a changé", "case_none": "Aucune étude de cas n'est encore publiée. Cette page est la mise en page que les futures études de cas utiliseront, et elle reste hors du sitemap et de la navigation tant qu'une vraie étude n'existe pas.", "challenge": "Enjeu", "approach": "Approche", "results": "Résultats", "quote": "Dans les mots du client", "asof": "Mesuré"},
 }
 
 
 PROOF_CHART_TEXT = {
-    "en": ("Questions where echolith.studio is cited, by monthly run", "No runs logged yet", "The first monthly run of the 40-question test on our own site appears here, with the raw log below it.", "Run", "Real data from the log below. Empty until the first run is logged; nothing here is estimated."),
-    "fr": ("Questions où echolith.studio est cité, par passage mensuel", "Aucun passage consigné pour l'instant", "Le premier passage mensuel du test à 40 questions sur notre propre site s'affichera ici, avec le relevé brut en dessous.", "Passage", "Données réelles issues du relevé ci-dessous. Vide jusqu'au premier passage consigné ; rien n'est estimé ici."),
+    "en": ("Questions where echolith.studio is cited, by monthly run", "Run 1 scheduled", "The first monthly run of the 40-question test on our own site appears here, with the raw log below it.", "Run", "Real data from the log below. Empty until the first run is logged; nothing here is estimated."),
+    "fr": ("Questions où echolith.studio est cité, par passage mensuel", "Premier relevé programmé", "Le premier passage mensuel du test à 40 questions sur notre propre site s'affichera ici, avec le relevé brut en dessous.", "Passage", "Données réelles issues du relevé ci-dessous. Vide jusqu'au premier passage consigné ; rien n'est estimé ici."),
 }
 
 
@@ -714,7 +763,7 @@ DEMO_TEXT = {
         "replay": "Replay",
         "caption": "Sample run with example content",
         "example": "Example",
-        "count": "10 assets from one source, the size of a GHOST month. SWARM runs 20 to 24 per source.",
+        "count": "10 assets from one source, the size of an Etch month. Carve runs 20 to 24 per source.",
         "done": "Run complete. 10 assets ready for review.",
         "assets": "Assets from this source",
         "stages": "Pipeline stages",
@@ -729,7 +778,7 @@ DEMO_TEXT = {
         "replay": "Rejouer",
         "caption": "Essai avec du contenu d'exemple",
         "example": "Exemple",
-        "count": "10 contenus à partir d'une source, la taille d'un mois GHOST. SWARM en produit 20 à 24 par source.",
+        "count": "10 contenus à partir d'une source, la taille d'un mois Gravure. Taille en produit 20 à 24 par source.",
         "done": "Essai terminé. 10 contenus prêts pour la relecture.",
         "assets": "Contenus issus de cette source",
         "stages": "Étapes de la chaîne",
@@ -779,74 +828,61 @@ def demo_block(lang):
 CALC_TEXT = {
     "en": {
         "eyebrow": "Your numbers",
-        "title": "Compare what you spend with what Echolith costs",
-        "lead": "Move the sliders to match how you work today. The numbers update as you go, and nothing leaves this page.",
-        "assets": "Assets you need per month",
-        "rate": "What you pay per asset today",
-        "hours": "Hours you spend on content each week",
-        "value": "Value of your time",
-        "per_hour": "per hour",
-        "current": "Your current monthly cost",
-        "ours": "Echolith plan for that volume",
-        "production": "Production",
-        "time": "your time",
+        "title": "What would the same output cost in-house?",
+        "lead": "Three inputs, your own figures. The tool sizes the plan that matches your video output and prices the same volume of work done by your team. Nothing leaves this page.",
+        "videos": "Videos or recordings you publish per month",
+        "hours": "Hours your team spends on one finished piece",
+        "rate": "Loaded hourly cost of that time",
+        "inhouse": "In-house cost for the same volume",
+        "ours": "Recommended plan",
         "from": "from",
         "per_month": "per month",
-        "verdict_more": "At your volume, {plan} costs more than your current spend. It wins on consistency and citations, not on price.",
-        "verdict_less": "At your volume, {plan} costs about {diff} less than your current spend.",
-        "verdict_titan": "At your volume, TITAN starts at {price}. Scope and price are set together on a call.",
-        "note": "Price does not capture assets built to be cited, with schema, interlinking and a human editor.",
-        "fit": "Which plan fits: up to 10 assets a month maps to GHOST, 11 to 24 to SWARM, and 25 or more to TITAN.",
+        "basis": "{assets} pieces × {hours} h × {rate}",
+        "why_carve": "Carve fits one source a month: the full cluster of 20 to 24 pieces with schema, internal linking and a monthly strategy call. The comparison uses 20 pieces, the low end. Etch is the smaller entry at 10 pieces.",
+        "why_monolith": "Monolith is the only plan that processes two or more sources a month, at 28 or more pieces each. The comparison uses 28 pieces per source.",
+        "more": "At these inputs your team would spend {diff} less than {plan} a month. The plan earns its price on editing, structure and citation checks, not on hours.",
+        "less": "At these inputs {plan} costs {diff} less a month than your team's time for the same volume.",
+        "note": "Your inputs, not a quote. It compares budgets for the same number of pieces, not identical work: recruiting, tools and management time are not counted.",
         "book": "Book a strategy call",
-        "perasset": {"GHOST": "10 assets, about €250 each.", "SWARM": "20 to 24 assets, about €230 to €275 each.", "TITAN": "28 or more assets per source, two or more sources, about €215 each or less."},
-        "price_note": "Rates and hours are your own inputs. This compares budgets, not identical output.",
         "plan_msg": "Plan from the calculator",
     },
     "fr": {
         "eyebrow": "Vos chiffres",
-        "title": "Comparez ce que vous dépensez avec ce que coûte Echolith",
-        "lead": "Réglez les curseurs selon votre façon de travailler aujourd'hui. Les chiffres se mettent à jour en direct, et rien ne quitte cette page.",
-        "assets": "Contenus dont vous avez besoin par mois",
-        "rate": "Ce que vous payez par contenu aujourd'hui",
-        "hours": "Heures que vous passez sur le contenu chaque semaine",
-        "value": "Valeur de votre temps",
-        "per_hour": "de l'heure",
-        "current": "Votre coût mensuel actuel",
-        "ours": "L'offre Echolith pour ce volume",
-        "production": "Production",
-        "time": "votre temps",
+        "title": "Que coûterait la même production en interne ?",
+        "lead": "Trois données, vos propres chiffres. L'outil choisit l'offre qui correspond à votre rythme de vidéos et chiffre le même volume produit par votre équipe. Rien ne quitte cette page.",
+        "videos": "Vidéos ou enregistrements publiés par mois",
+        "hours": "Heures de votre équipe pour un contenu fini",
+        "rate": "Coût horaire chargé de ce temps",
+        "inhouse": "Coût interne pour le même volume",
+        "ours": "Offre recommandée",
         "from": "dès",
         "per_month": "par mois",
-        "verdict_more": "À votre volume, {plan} coûte plus que votre dépense actuelle. Elle l'emporte sur la régularité et les citations, pas sur le prix.",
-        "verdict_less": "À votre volume, {plan} coûte environ {diff} de moins que votre dépense actuelle.",
-        "verdict_titan": "À votre volume, TITAN démarre à {price}. Le périmètre et le prix se fixent ensemble lors d'un appel.",
-        "note": "Le prix ne mesure pas des contenus conçus pour être cités, avec schema, maillage interne et une relecture humaine.",
-        "fit": "Quelle offre convient : jusqu'à 10 contenus par mois correspond à GHOST, 11 à 24 à SWARM, et 25 ou plus à TITAN.",
+        "basis": "{assets} contenus × {hours} h × {rate}",
+        "why_carve": "Taille convient à une source par mois : le cluster complet de 20 à 24 contenus, avec schema, maillage interne et un appel stratégique mensuel. La comparaison retient 20 contenus, le bas de la fourchette. Gravure est l'entrée plus légère, à 10 contenus.",
+        "why_monolith": "Monolithe est la seule offre qui traite deux sources ou plus par mois, à 28 contenus ou plus chacune. La comparaison retient 28 contenus par source.",
+        "more": "Avec ces données, votre équipe dépenserait {diff} de moins que {plan} par mois. L'offre se justifie par la relecture, la structure et le contrôle des citations, pas par les heures.",
+        "less": "Avec ces données, {plan} coûte {diff} de moins par mois que le temps de votre équipe pour le même volume.",
+        "note": "Vos données, pas un devis. On compare des budgets pour un même nombre de contenus, pas un travail identique : recrutement, outils et temps de management ne sont pas comptés.",
         "book": "Réserver un appel stratégique",
-        "perasset": {"GHOST": "10 contenus, environ 250 € chacun.", "SWARM": "20 à 24 contenus, environ 230 à 275 € chacun.", "TITAN": "28 contenus ou plus par source, deux sources ou plus, environ 215 € chacun ou moins."},
-        "price_note": "Les tarifs et les heures sont vos propres données. Cela compare des budgets, pas des livrables identiques.",
         "plan_msg": "Offre issue du calculateur",
     },
 }
-CALC_DEFAULTS = {"assets": 12, "rate": 250, "hours": 4, "value": 60}
-CALC_PLANS = {"GHOST": 2500, "SWARM": 5500, "TITAN": 12000}
-
-
-def calc_plan(assets):
-    return "GHOST" if assets <= 10 else "SWARM" if assets <= 24 else "TITAN"
+CALC_DEFAULTS = {"videos": 1, "hours": 4, "rate": 60}
+TIER_NAMES = {"en": {"etch": "Etch", "carve": "Carve", "monolith": "Monolith"}, "fr": {"etch": "Gravure", "carve": "Taille", "monolith": "Monolithe"}}
+TIER_PRICES = {"etch": 2500, "carve": 5500, "monolith": 12000}
 
 
 def calc_money(lang, n):
     digits = f"{int(n):,}"
     if lang == "fr":
-        return digits.replace(",", " ") + " €"
+        return digits.replace(",", "\u202f") + "\u00a0€"
     return "€" + digits
 
 
-def calc_numbers(assets, rate, hours, value):
-    production = assets * rate
-    own_time = int(hours * 52 / 12 * value + 0.5)
-    return production, own_time, production + own_time
+def calc_result(videos, hours, rate):
+    tier = "monolith" if videos >= 2 else "carve"
+    assets = 28 * videos if tier == "monolith" else 20
+    return tier, assets, assets * hours * rate
 
 
 def calc_block(lang):
@@ -854,35 +890,31 @@ def calc_block(lang):
         return ""
     t = CALC_TEXT[lang]
     d = CALC_DEFAULTS
-    production, own_time, current = calc_numbers(d["assets"], d["rate"], d["hours"], d["value"])
-    plan = calc_plan(d["assets"])
-    price = CALC_PLANS[plan]
+    tier, assets, inhouse = calc_result(d["videos"], d["hours"], d["rate"])
+    name = TIER_NAMES[lang][tier]
+    price = TIER_PRICES[tier]
     m = lambda n: calc_money(lang, n)
-    if plan == "TITAN":
-        verdict = t["verdict_titan"].format(price=m(price))
-    elif price > current:
-        verdict = t["verdict_more"].format(plan=plan)
-    else:
-        verdict = t["verdict_less"].format(plan=plan, diff=m(current - price))
-    options = "".join(f'<option value="{v}"{" selected" if v == d["value"] else ""}>{m(v)} {t["per_hour"]}</option>' for v in (30, 60, 100))
-    notes = urllib.parse.quote(f'{t["plan_msg"]}: {plan}')
-    book = f'{CAL_URL}?lng={lang}&notes={notes}'
+    diff = abs(inhouse - price)
+    verdict = (t["more"] if inhouse < price else t["less"]).format(plan=name, diff=m(diff))
+    notes = urllib.parse.quote(f'{t["plan_msg"]}: {name}')
+    i18n = {k: t[k] for k in ("basis", "why_carve", "why_monolith", "more", "less")}
+    i18n["names"] = TIER_NAMES[lang]
     return (
         f'<section class="section" data-ix="calc" aria-labelledby="calc2-title"><div class="wrap">'
         f'<div class="section-head"><span class="eyebrow">{t["eyebrow"]}</span><h2 id="calc2-title">{t["title"]}</h2><p>{t["lead"]}</p></div>'
-        f'<div class="calc2 glass" data-module="calc" data-lang="{lang}" data-book="{CAL_URL}?lng={lang}" data-from="{t["from"]}" data-plan-msg="{t["plan_msg"]}" data-i18n="{html.escape(json.dumps({k: t[k] for k in ("verdict_more", "verdict_less", "verdict_titan", "perasset")}, ensure_ascii=False))}">'
-        f'<form class="calc2-form" onsubmit="return false">'
-        f'<div class="cf"><label for="cx-assets">{t["assets"]}</label><output for="cx-assets" data-out="assets">{d["assets"]}</output><input id="cx-assets" type="range" min="4" max="40" step="1" value="{d["assets"]}" data-key="assets"></div>'
-        f'<div class="cf"><label for="cx-rate">{t["rate"]}</label><output for="cx-rate" data-out="rate">{m(d["rate"])}</output><input id="cx-rate" type="range" min="50" max="600" step="10" value="{d["rate"]}" data-key="rate"></div>'
-        f'<div class="cf"><label for="cx-hours">{t["hours"]}</label><output for="cx-hours" data-out="hours">{d["hours"]}</output><input id="cx-hours" type="range" min="0" max="20" step="1" value="{d["hours"]}" data-key="hours"></div>'
-        f'<div class="cf cf-select"><label for="cx-value">{t["value"]}</label><select id="cx-value" data-key="value">{options}</select></div>'
+        f'<div class="calc2" data-module="calc" data-lang="{lang}" data-plan-msg="{t["plan_msg"]}" data-i18n="{html.escape(json.dumps(i18n, ensure_ascii=False))}">'
+        f'<form class="calc2-form" action="#calc2-title">'
+        f'<div class="cf"><label for="cx-videos">{t["videos"]}</label><output for="cx-videos" data-out="videos">{d["videos"]}</output><input id="cx-videos" type="range" min="1" max="6" step="1" value="{d["videos"]}" data-key="videos"></div>'
+        f'<div class="cf"><label for="cx-hours">{t["hours"]}</label><output for="cx-hours" data-out="hours">{d["hours"]}</output><input id="cx-hours" type="range" min="1" max="16" step="1" value="{d["hours"]}" data-key="hours"></div>'
+        f'<div class="cf"><label for="cx-rate">{t["rate"]}</label><output for="cx-rate" data-out="rate">{m(d["rate"])}</output><input id="cx-rate" type="range" min="20" max="200" step="5" value="{d["rate"]}" data-key="rate"></div>'
         f'</form>'
         f'<div class="calc2-out" aria-live="polite" aria-atomic="true">'
-        f'<div class="co-grid"><div class="co-col"><h3>{t["current"]}</h3><p class="co-big" data-current>{m(current)}</p><p class="co-sub">{t["production"]} <span data-production>{m(production)}</span>, {t["time"]} <span data-time>{m(own_time)}</span></p></div>'
-        f'<div class="co-col"><h3>{t["ours"]}</h3><p class="co-big"><span class="co-from" data-from-label{" hidden" if plan != "TITAN" else ""}>{t["from"]} </span><span data-plan-price>{m(price)}</span></p><p class="co-sub"><strong data-plan-name>{plan}</strong> {t["per_month"]}. <span data-perasset>{t["perasset"][plan]}</span></p></div></div>'
+        f'<div class="co-grid"><div class="co-col"><h3>{t["inhouse"]}</h3><p class="co-big" data-current>{m(inhouse)}</p><p class="co-sub" data-basis>{t["basis"].format(assets=assets, hours=d["hours"], rate=m(d["rate"]))}</p></div>'
+        f'<div class="co-col co-ours"><h3>{t["ours"]}</h3><p class="co-big"><span class="co-from" data-from-label{"" if tier == "monolith" else " hidden"}>{t["from"]} </span><span data-plan-price>{m(price)}</span></p><p class="co-sub"><strong data-plan-name>{name}</strong> {t["per_month"]}</p></div></div>'
+        f'<p class="co-why" data-why>{t["why_" + tier]}</p>'
         f'<p class="co-verdict" data-verdict>{verdict}</p>'
-        f'<p class="co-note">{t["note"]}</p><p class="co-note" data-fit>{t["fit"]}</p><p class="co-note">{t["price_note"]}</p>'
-        f'<a class="btn btn-primary" href="{book}" {BOOK_ATTRS} data-cta="calc" data-calc-book>{t["book"]}{icon("arrow", "flip")}</a>'
+        f'<p class="co-note">{t["note"]}</p>'
+        f'<a class="btn btn-primary" href="{CAL_URL}?lng={lang}&notes={notes}" {BOOK_ATTRS} data-cta="calc" data-calc-book>{t["book"]}{icon("arrow", "flip")}</a>'
         f'</div></div></div></section>'
     )
 
@@ -967,7 +999,7 @@ def teaser_block(lang, pid):
         f'<div class="nl-row"><label class="visually-hidden" for="{fid}-e">{t["email"]}</label><input id="{fid}-e" type="email" name="email" required autocomplete="email" placeholder="{t["email"]}">'
         f'<label class="visually-hidden" for="{fid}-w">{t["site"]}</label><input id="{fid}-w" type="url" name="website" required inputmode="url" placeholder="{t["site"]} (https://)">'
         f'<button class="btn btn-primary pageclip-form__submit" type="submit" data-cta="teaser-lead">{t["send"]}</button></div>'
-        f'<p class="nl-status" data-form-ok hidden role="status"></p><p class="nl-status is-error" data-form-error hidden role="alert">{t["err"]}</p></form>'
+        f'<p class="nl-status" data-form-ok hidden role="status"></p><p class="nl-status is-error" data-form-error hidden role="alert" data-msg="{t["err"]}"></p></form>'
         f'<p class="tz-audit">{audit}</p></div></div></section>'
     )
 
@@ -992,8 +1024,8 @@ def newsletter_form(lang, pid, place):
         f'<label class="visually-hidden" for="{fid}">{t["nl_label"]}</label>'
         f'<div class="nl-row"><input id="{fid}" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="{t["nl_label"]}">'
         f'<button class="btn btn-primary pageclip-form__submit" type="submit" data-cta="newsletter-{place}">{t["nl_btn"]}</button></div>'
-        f'<p class="nl-status" data-form-ok hidden role="status">{t["nl_ok"]}</p>'
-        f'<p class="nl-status is-error" data-form-error hidden role="alert">{t["nl_err"]}</p>'
+        f'<p class="nl-status" data-form-ok hidden role="status" data-msg="{t["nl_ok"]}"></p>'
+        f'<p class="nl-status is-error" data-form-error hidden role="alert" data-msg="{t["nl_err"]}"></p>'
         '</form>'
     )
 
@@ -1033,7 +1065,7 @@ def audit_request(lang):
         f'<div class="field"><label for="a-email">{f["email"]}</label><input id="a-email" name="email" type="email" required autocomplete="email"></div></div>'
         f'<button class="btn btn-primary pageclip-form__submit" type="submit" data-cta="audit-request">{f["send"]}{icon("arrow", "flip")}</button>'
         f'<p class="form-note">{f["note"]} {UI.get(lang, UI["en"]).get("audit_note", UI["en"]["audit_note"])}</p>'
-        f'<p class="form-status is-error" data-form-error hidden role="alert">{f["err"]}</p></form>'
+        f'<p class="form-status is-error" data-form-error hidden role="alert" data-msg="{f["err"]}"></p></form>'
     )
 
 
@@ -1087,14 +1119,14 @@ AUDIT_POSTS = {"the-anatomy-of-a-cited-page", "geo-for-francophone-markets", "co
 
 def cta_band(lang, invert=False):
     t = UI[lang]
-    second = f'<a class="btn btn-ghost" href="{url(lang, "audit")}" data-track="band-audit">{t["audit_cta"]}</a>' if exists(lang, "audit") else (f'<a class="btn btn-ghost" href="{url(lang, "pricing")}" data-track="band-pricing">{t["see_pricing"]}</a>' if exists(lang, "pricing") else "")
+    second = f'<a class="btn btn-ghost" href="{url(lang, "audit")}" data-track="band-audit">{t["band_audit"]}</a>' if exists(lang, "audit") else (f'<a class="btn btn-ghost" href="{url(lang, "pricing")}" data-track="band-pricing">{t["see_pricing"]}</a>' if exists(lang, "pricing") else "")
     return f'''<section class="cta-band{" band-invert" if invert else ""}" aria-labelledby="cta-band-title">
 <div class="wrap">
 <span class="eyebrow">{t["cta_kicker"]}</span>
 <h2 id="cta-band-title">{t["cta_title"]}</h2>
 <p>{t["cta_text"]}</p>
 {ladder_short(lang)}
-<div class="hero-actions"><a class="btn btn-primary" href="{book_href(lang)}" {BOOK_ATTRS} data-track="band-book">{t["book"]}{icon("arrow", "flip")}</a>{second}</div>
+<div class="hero-actions"><a class="btn btn-primary" href="{book_href(lang)}" {BOOK_ATTRS} data-track="band-book">{t["band_book"]}{icon("arrow", "flip")}</a>{second}</div>
 <p class="book-note">{t["book_note"]}</p>
 <p class="hero-note">{t["cta_terms"]}</p>
 </div>
@@ -1211,11 +1243,13 @@ def blog_index(lang):
         summary = meta.get("summary", meta["description"])
         hay = html.escape((title + " " + summary).lower(), quote=True)
         cls = "glass card list-card bx-card" + (" bx-feature" if feature else "")
+        kicker = f'<span class="kicker">{cats[cat][code]} · {t["featured"]}</span>' if feature else ""
+        badge = f' <span class="bx-badge is-new">{t["new"]}</span>' if days_since(meta["date"]) <= 14 else ""
         return (
             f'<a class="{cls}" href="{url(lang, pid)}" data-cat="{cat}" data-hay="{hay}">'
             f'<div class="card-cover"{"" if cover else " data-anim"}>{cover or art.cover_svg(pid)}</div>'
-            f'<span class="kicker">{cats[cat][code]}{" · " + t["featured"] if feature else ""}</span><h3>{title}</h3><p>{summary}</p>'
-            f'<p class="card-meta">{human_date(lang, meta["date"])} · {reading_time(body)} {lt["min"]} {post_badge(code, meta)}</p>'
+            f'{kicker}<h3>{title}</h3><p>{summary}</p>'
+            f'<p class="card-meta">{card_date(lang, meta["date"])} · <span>{reading_time(body)} min</span>{badge}</p>'
             f'<span class="card-link">{lt["read"]}{icon("arrow")}</span></a>'
         )
 
@@ -1287,7 +1321,7 @@ def glossary_index(lang):
             slug = pid.split("/", 1)[1]
             why = GLOSS_EXTRA.get(slug, {}).get(lang, "")
             summary = meta.get("summary", meta["description"])
-            back = f'<span class="kicker">{t["why"]}</span><p>{why}</p>' if why else ""
+            back = f'<p>{why}</p>' if why else ""
             cards.append(
                 f'<article class="glass card gt"><div class="gt-faces"><div class="gt-face gt-front"><h3><a href="{url(lang, pid)}">{title}</a></h3><p>{summary}</p></div>'
                 f'<div class="gt-face gt-back">{back}<a class="card-link" href="{url(lang, pid)}">{LIST_TEXT[lang]["read"]}{icon("arrow")}</a></div></div></article>'
@@ -1297,57 +1331,11 @@ def glossary_index(lang):
     return f'<div class="gl" data-ix="gl" data-module="glossary" data-i18n="{i18n}"><nav class="gl-rail" aria-label="{t["rail"]}">{rail}</nav><div class="gl-body">{"".join(sections)}</div></div>'
 
 
-def related_graph(lang, pid):
-    if lang not in GL_TEXT or not pid.startswith("glossary/"):
-        return ""
-    slug = pid.split("/", 1)[1]
-    rel = [r for r in GLOSS_EXTRA.get(slug, {}).get("related", []) if exists(lang, "glossary/" + r)][:4]
-    if not rel:
-        return ""
-    t = GL_TEXT[lang]
-
-    def label(p):
-        meta, _ = parse_page(source_path(lang, p))
-        return strip_tags(meta.get("h1", meta["title"]))
-
-    def lines(text, width=19):
-        words, rows, cur = text.split(), [], ""
-        for w in words:
-            if len(cur) + len(w) + 1 > width and cur:
-                rows.append(cur)
-                cur = w
-            else:
-                cur = (cur + " " + w).strip()
-        rows.append(cur)
-        return rows[:3]
-
-    def node(cx, cy, text, href=None, cls=""):
-        rows = lines(text)
-        h = 22 + 16 * len(rows)
-        tspans = "".join(f'<tspan x="{cx}" dy="{16 if i else 0}">{html.escape(r)}</tspan>' for i, r in enumerate(rows))
-        ty = cy - (len(rows) - 1) * 8 + 5
-        body = f'<rect x="{cx - 82}" y="{cy - h / 2:.0f}" width="164" height="{h}" rx="14"/><text x="{cx}" y="{ty:.0f}" text-anchor="middle">{tspans}</text>'
-        if href:
-            return f'<a class="rg-n {cls}" href="{href}">{body}</a>'
-        return f'<g class="rg-c">{body}</g>'
-
-    cx, cy = 300, 150
-    pos = [(95, 54), (505, 54), (95, 246), (505, 246)][: len(rel)]
-    edges = "".join(f'<line class="rg-e e{i}" x1="{cx}" y1="{cy}" x2="{x}" y2="{y}"/>' for i, (x, y) in enumerate(pos))
-    nodes = "".join(node(x, y, label("glossary/" + r), url(lang, "glossary/" + r), f"n{i}") for i, ((x, y), r) in enumerate(zip(pos, rel)))
-    here = label(pid)
-    lis = "".join(f'<li><a href="{url(lang, "glossary/" + r)}">{label("glossary/" + r)}</a></li>' for r in rel)
-    return (
-        f'<section class="rg-wrap" data-ix="rg" aria-labelledby="rg-title"><h2 id="rg-title">{t["related"]}</h2>'
-        f'<div class="rg"><svg viewBox="0 0 600 300" role="group" aria-label="{t["related"]}" focusable="false">{edges}{node(cx, cy, here)}{nodes}</svg></div>'
-        f'<ul class="rg-list">{lis}</ul></section>'
-    )
-
-
 MIX_TEXT = {
-    "en": {"title": "Pick the source you have", "lead": "The same pipeline reads each source differently. Choose one to see what we pull out of it and what it becomes.", "pull": "What we pull out", "becomes": "What it becomes", "more": "See the full page", "label": "Source type"},
-    "fr": {"title": "Choisissez la source que vous avez", "lead": "Le même pipeline lit chaque source différemment. Choisissez-en une pour voir ce que nous en tirons et ce qu'elle devient.", "pull": "Ce que nous en tirons", "becomes": "Ce qu'elle devient", "more": "Voir la page complète", "label": "Type de source"},
+    "en": {"title": "Pick the source you have", "lead": "The same pipeline reads each source differently. Here is what we pull out of each one.", "label": "Source type"},
+    "fr": {"title": "Choisissez la source que vous avez", "lead": "La même chaîne de production lit chaque source différemment. Voici ce que nous tirons de chacune.", "label": "Type de source"},
 }
+MIX_MORE = {"en": {"blog": "How a blog post becomes pages", "video": "How a YouTube video becomes pages", "podcast": "How a podcast becomes pages", "webinar": "How a webinar becomes pages"}, "fr": {"blog": "Comment un article devient des pages", "video": "Comment une vidéo devient des pages", "podcast": "Comment un podcast devient des pages", "webinar": "Comment un webinaire devient des pages"}}
 MIX_LABEL = {"en": {"blog": "Blog post", "video": "YouTube video", "podcast": "Podcast", "webinar": "Webinar"}, "fr": {"blog": "Article de blog", "video": "Vidéo YouTube", "podcast": "Podcast", "webinar": "Webinaire"}}
 
 
@@ -1355,21 +1343,16 @@ def mix_block(lang):
     if lang not in MIX_TEXT:
         return ""
     t = MIX_TEXT[lang]
-    chips, panels = [], []
-    for i, s in enumerate(SOURCE_MIX["sources"]):
+    rows = []
+    for s in SOURCE_MIX["sources"]:
         sid = s["id"]
         d = s[lang]
-        chips.append(f'<label class="demo-chip"><input type="radio" name="mix-source" value="{sid}"{" checked" if i == 0 else ""}><span>{MIX_LABEL[lang][sid]}</span></label>')
-        pulls = "".join(f"<li>{icon('check')}<span>{html.escape(html.unescape(x))}</span></li>" for x in d["pull"])
-        becomes = "".join(f'<li><strong>{html.escape(html.unescape(b["name"]))}</strong><span>{html.escape(html.unescape(b["desc"]))}</span></li>' for b in d["becomes"])
-        more = f'<a class="text-link" href="{url(lang, s["page"])}">{t["more"]}</a>' if exists(lang, s["page"]) else ""
-        panels.append(
-            f'<div class="mix-panel" data-panel="{sid}"><h3 class="mix-h">{MIX_LABEL[lang][sid]}</h3><div class="mix-cols"><div><h4>{t["pull"]}</h4><ul class="checklist">{pulls}</ul></div>'
-            f'<div><h4>{t["becomes"]}</h4><ul class="mix-becomes">{becomes}</ul></div></div><p>{more}</p></div>'
-        )
+        pulls = "".join(f"<li>{html.escape(html.unescape(x))}</li>" for x in d["pull"])
+        more = f'<a class="text-link" href="{url(lang, s["page"])}">{MIX_MORE[lang][sid]}</a>' if exists(lang, s["page"]) else ""
+        rows.append(f'<div class="mix-row"><dt>{MIX_LABEL[lang][sid]}</dt><dd><ul>{pulls}</ul>{more}</dd></div>')
     return (
-        f'<section class="section" data-ix="mix" aria-labelledby="mix-title"><div class="wrap"><div class="section-head"><span class="eyebrow">{t["label"]}</span><h2 id="mix-title">{t["title"]}</h2><p>{t["lead"]}</p></div>'
-        f'<div class="mix glass" data-module="mix"><fieldset class="demo-sources mix-chips"><legend class="visually-hidden">{t["label"]}</legend>{"".join(chips)}</fieldset><div class="mix-panels">{"".join(panels)}</div></div></div></section>'
+        f'<section class="section" aria-labelledby="mix-title"><div class="wrap"><div class="section-head"><span class="eyebrow">{t["label"]}</span><h2 id="mix-title">{t["title"]}</h2><p>{t["lead"]}</p></div>'
+        f'<dl class="mix-list">{"".join(rows)}</dl></div></section>'
     )
 
 
@@ -1397,20 +1380,20 @@ def post_nav(lang, pid):
 
 LADDER_TEXT = {
     "en": {
-        "eyebrow": "The ladder", "title": "Three steps, each one credited toward the next", "lead": "Start where the risk is lowest. Each step answers a bigger question than the one before.",
+        "eyebrow": "The ladder", "title": "Three steps, from a free call to a monthly plan", "lead": "Start where the risk is lowest. Each step answers a bigger question than the one before.",
         "steps": [
             ("01", "Free", "Strategy call", "30 minutes. We test 3 of your buyers' questions live in the AI engines and tell you what we see.", "Book the call", "book"),
-            ("02", "€490", "AI Citation Audit", "40 questions, four engines, a written report and a 90-day plan. Credited against your first month.", "See the audit", "audit"),
-            ("03", "From €2,500 a month", "Plans", "The system running monthly: GHOST, SWARM or TITAN, with a citation check in every plan.", "Compare the plans", "plans"),
+            ("02", "€490", "AI Citation Audit", "40 questions, {{engines-n}} engines, a written report and a 90-day plan. Credited against your first month.", "See the audit", "audit"),
+            ("03", "From €2,500 a month", "Plans", "The system running monthly: Etch, Carve or Monolith, with a citation check in every plan.", "Compare the plans", "plans"),
         ],
         "short": ["Free strategy call: 3 questions tested live", "AI Citation Audit, €490: 40 questions and a report", "Plans: the system running monthly"],
     },
     "fr": {
-        "eyebrow": "L'échelle", "title": "Trois étapes, chacune déduite de la suivante", "lead": "Commencez là où le risque est le plus faible. Chaque étape répond à une question plus grande que la précédente.",
+        "eyebrow": "L'échelle", "title": "Trois étapes, d'un appel gratuit à une offre mensuelle", "lead": "Commencez là où le risque est le plus faible. Chaque étape répond à une question plus grande que la précédente.",
         "steps": [
             ("01", "Gratuit", "Appel stratégique", "30 minutes. Nous testons en direct 3 des questions de vos acheteurs dans les moteurs d'IA et vous disons ce que nous voyons.", "Réserver l'appel", "book"),
-            ("02", "490 €", "Audit de citations IA", "40 questions, quatre moteurs, un rapport écrit et un plan sur 90 jours. Déduit de votre premier mois.", "Voir l'audit", "audit"),
-            ("03", "À partir de 2 500 € par mois", "Offres", "Le système qui tourne chaque mois : GHOST, SWARM ou TITAN, avec un contrôle des citations dans chaque offre.", "Comparer les offres", "plans"),
+            ("02", "490 €", "Audit de citations IA", "40 questions, {{engines-n}} moteurs, un rapport écrit et un plan sur 90 jours. Déduit de votre premier mois.", "Voir l'audit", "audit"),
+            ("03", "À partir de 2 500 € par mois", "Offres", "Le système qui tourne chaque mois : Gravure, Taille ou Monolithe, avec un contrôle des citations dans chaque offre.", "Comparer les offres", "plans"),
         ],
         "short": ["Appel stratégique gratuit : 3 questions testées en direct", "Audit de citations IA, 490 € : 40 questions et un rapport", "Offres : le système qui tourne chaque mois"],
     },
@@ -1425,11 +1408,11 @@ def ladder_block(lang):
     for n, price, name, text, cta, key in t["steps"]:
         attrs = f' {BOOK_ATTRS}' if key == "book" else ""
         cards.append(
-            f'<li class="ld-step"><span class="ld-n">{n}</span><span class="ld-price">{price}</span><h3>{name}</h3><p>{text}</p>'
+            f'<li class="ld-step"><span class="ld-price">{price}</span><h3>{name}</h3><p>{text}</p>'
             f'<a class="ld-link" href="{links[key]}"{attrs} data-cta="ladder-{key}">{cta}{icon("arrow")}</a></li>'
         )
     return (
-        f'<section class="section band-invert ld-sec" data-ix="ladder" data-nav="{t["eyebrow"]}" aria-labelledby="ladder-title"><div class="wrap">'
+        f'<section class="section ld-sec" data-ix="ladder" data-nav="{t["eyebrow"]}" aria-labelledby="ladder-title"><div class="wrap">'
         f'<div class="section-head"><span class="eyebrow">{t["eyebrow"]}</span><h2 id="ladder-title">{t["title"]}</h2><p>{t["lead"]}</p></div>'
         f'<ol class="ld">{"".join(cards)}</ol></div></section>'
     )
@@ -1551,7 +1534,7 @@ def mark_wins(body):
     return re.sub(r"<table\b.*?</table>", table, body, flags=re.S)
 
 
-WIN_TEXT = {"en": "better fit", "fr": "meilleure option"}
+WIN_TEXT = {"en": "better", "fr": "meilleur"}
 
 
 def data_tables(body, lang):
@@ -1682,6 +1665,69 @@ def label_article_heads(body):
     return head + sep + tail
 
 
+def dedupe_visual_text(body):
+    norm = lambda t: re.sub(r"\s+", " ", html.unescape(t)).strip()
+    clean = re.sub(r"<!--(?!vx:)[\s\S]*?-->|<script[\s\S]*?</script>|<style[\s\S]*?</style>", "", body)
+    counts = {}
+    for t in re.findall(r">([^<]+)<", clean):
+        k = norm(t)
+        if len(k) >= 12:
+            counts[k] = counts.get(k, 0) + 1
+    seen_outside = set()
+    parts = re.split(r"(<!--vx:start-->|<!--vx:end-->)", body)
+    depth = 0
+    for i, part in enumerate(parts):
+        if part == "<!--vx:start-->":
+            depth += 1
+        elif part == "<!--vx:end-->":
+            depth -= 1
+        elif depth == 0:
+            for t in re.findall(r">([^<]+)<", part):
+                seen_outside.add(norm(t))
+    kept = set()
+    out = []
+    depth = 0
+    for part in parts:
+        if part == "<!--vx:start-->":
+            depth += 1
+            continue
+        if part == "<!--vx:end-->":
+            depth -= 1
+            continue
+        if depth == 0:
+            out.append(part)
+            continue
+
+        def sub(m):
+            prev, text = m.group(1), m.group(2)
+            k = norm(text)
+            if len(k) < 12 or counts.get(k, 0) < 2 or re.match(r"<(?:text|tspan|title|option|textarea|script|style)\b", prev):
+                return m.group(0)
+            if k not in seen_outside and k not in kept:
+                kept.add(k)
+                return m.group(0)
+            lead = text[: len(text) - len(text.lstrip())]
+            trail = text[len(text.rstrip()) :]
+            return f'{prev}{lead}<span data-dup="{html.escape(k, quote=True)}" aria-hidden="true"></span>{trail}'
+
+        out.append(re.sub(r"(<[^<>]+>)([^<]+)(?=<)", sub, part))
+    return "".join(out)
+
+
+def dedupe_labels(body):
+    seen = set()
+
+    def sub(m):
+        tag, cls, inner = m.group(1), m.group(2), m.group(3)
+        key = html.unescape(strip_tags(inner)).strip()
+        if len(key) < 12 or key not in seen:
+            seen.add(key)
+            return m.group(0)
+        return f'<{tag} class="{cls}" data-label="{html.escape(key, quote=True)}"></{tag}>'
+
+    return re.sub(r'<(span|p) class="((?:vx-label|sample-badge)[^"]*)">((?:(?!</\1>).)*)</\1>', sub, body, flags=re.S)
+
+
 def rail_targets(body, pid, kind):
     is_article = kind == "article" or pid.startswith(("blog/", "teardowns/"))
     if not is_article and pid not in RAIL_PAGES:
@@ -1693,7 +1739,7 @@ def rail_nav(lang, targets):
     if len(targets) < 3:
         return ""
     items = "".join(
-        f'<li><a href="#{t}" data-rail-link><span class="rail-t"><span class="rail-n">{i + 1:02d}</span> <span class="rail-l">{html.escape(l)}</span></span><i aria-hidden="true"></i></a></li>' for i, (t, l) in enumerate(targets)
+        f'<li><a href="#{t}" data-rail-link data-jump-to="{i + 1:02d}"><span class="rail-t"><span class="rail-n">{i + 1:02d}</span> <span class="rail-l">{html.escape(l)}</span></span><i aria-hidden="true"></i></a></li>' for i, (t, l) in enumerate(targets)
     )
     return f'<nav class="rail" data-rail data-module="rail" aria-label="{RAIL_TEXT[lang]}"><ol>{items}</ol></nav>'
 
@@ -1736,8 +1782,6 @@ def anatomy(body, pid):
                 attrs = re.sub(r'\sdata-nav="[^"]*"', "", attrs) + f' data-rail-label="{html.escape(rail_label(label), quote=True)}"'
                 if not re.search(r'\sid="', attrs) and label_id:
                     attrs += f' id="s-{label_id}"'
-            inner = inner.replace('<span class="eyebrow">', f'<span class="eyebrow"><span class="sx-n" aria-hidden="true">{count[0]:02d}</span>', 1)
-            inner = inner.replace('<div class="section-head"', f'<div data-n="{count[0]:02d}" class="section-head"', 1)
         return f"<section{attrs}>{inner}</section>"
 
     out = re.sub(r"<section(\s[^>]*class=\"section[^>]*)>(.*?)</section>", one, body, flags=re.S)
@@ -1767,7 +1811,6 @@ def resolve(body, lang):
     body = re.sub(r'<a[^>]*?href="@([a-z0-9/-]+)[^"]*"[^>]*>(.*?)</a>', anchor, body, flags=re.S)
     body = re.sub(r'(href|action)="@([a-z0-9/-]+)', lambda m: f'{m.group(1)}="{url(lang, m.group(2))}', body)
     body = re.sub(r"\{\{list:([a-z]+)\}\}", lambda m: listing(lang, m.group(1)), body)
-    body = re.sub(r'(<div class="hero-actions">(?:(?!</div>).)*?href="@@book".*?</div>)(?!\s*<p class="book-note")', lambda m: m.group(1) + f'<p class="book-note">{UI[lang]["book_note"]}</p>', body, flags=re.S)
     body = body.replace("{{booknote}}", UI[lang]["book_note"])
     body = body.replace('href="@@book"', f'href="{book_href(lang)}" {BOOK_ATTRS}')
     body = body.replace("@@book", book_href(lang))
@@ -1782,7 +1825,7 @@ def resolve(body, lang):
     body = body.replace("{{teaser}}", teaser_block(lang, "teaser"))
     body = body.replace("{{calc}}", calc_block(lang))
     body = body.replace("{{checklist_items}}", checklist_items(lang))
-    body = body.replace("{{proof_chart}}", proof_chart(lang)).replace("{{proof_log}}", proof_log(lang)).replace("{{proof_screens}}", proof_screens(lang)).replace("{{proof_changelog}}", proof_changelog(lang)).replace("{{case_studies}}", case_studies(lang))
+    body = body.replace("{{proof_questions}}", proof_questions(lang)).replace("{{proof_chart}}", proof_chart(lang)).replace("{{proof_log}}", proof_log(lang)).replace("{{proof_screens}}", proof_screens(lang)).replace("{{proof_changelog}}", proof_changelog(lang)).replace("{{case_studies}}", case_studies(lang))
     body = body.replace("{{checklist_form_top}}", checklist_form(lang, "top")).replace("{{checklist_form_bottom}}", checklist_form(lang, "bottom"))
     body = body.replace("@@contact_action", CONTACT_ACTION).replace("@@leads_action", LEADS_ACTION)
     body = body.replace("@@linkedin", LINKEDIN)
@@ -1795,10 +1838,20 @@ LIST_TEXT = {
     "en": {"read": "Read", "min": "min read", "by": "By", "updated": "Updated", "in_short": "In short", "author": "Hamza Bentarhlia", "related": "Keep reading"},
     "fr": {"read": "Lire", "min": "min de lecture", "by": "Par", "updated": "Mis à jour le", "in_short": "En bref", "author": "Hamza Bentarhlia", "related": "À lire ensuite"},
 }
+MONTHS_SHORT = {
+    "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "fr": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+}
 MONTHS = {
     "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
     "fr": ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
 }
+
+
+def card_date(lang, iso):
+    y, m, d = iso.split("-")
+    month = MONTHS_SHORT.get(lang, MONTHS_SHORT["en"])[int(m) - 1]
+    return f'<time datetime="{iso}"><b>{int(d)}</b> {month} {y}</time>'
 
 
 def human_date(lang, iso):
@@ -1886,7 +1939,7 @@ def article_wrap(lang, pid, meta, body):
 </div></header>
 <div class="wrap narrow article-body prose"{' data-module="article"' if hub in ("blog", "teardowns") else ""}>
 {article_cta(lang, pid, body)}
-{related_graph(lang, pid)}
+
 {newsletter_block(lang, pid, "post") if hub == "blog" else ""}
 {post_nav(lang, pid)}
 </div>
@@ -1999,9 +2052,9 @@ def schema(lang, pid, meta, body):
         })
     if "service" in extras:
         offers = [
-            ("GHOST", "2500", "1 source per month, 10 assets per source, monthly citation check on 10 buyer questions, editorial review, delivery in 5 business days."),
-            ("SWARM", "5500", "1 source per month, 20 to 24 assets per source, schema markup and internal linking, monthly citation check on 10 buyer questions, monthly strategy call."),
-            ("TITAN", "12000", "2 or more sources per month, 28 or more assets per source, full citation tracking with competitors, off-site authority work, dedicated operator."),
+            ("Etch", "2500", "1 source per month, 10 assets per source: 2 long-form articles and 8 LinkedIn assets, editorial review, monthly citation check, delivery in 5 business days."),
+            ("Carve", "5500", "1 source per month, 20 to 24 assets per source: a 4-article cluster and 12 to 16 social assets, schema markup and internal linking, monthly citation check, monthly strategy call."),
+            ("Monolith", "12000", "2 or more sources per month, 28 or more assets per source, competitor comparison program, citation dashboard, dedicated operator and weekly calls, delivery in 3 to 4 business days."),
         ]
         graph.append({
             "@type": "Service",
@@ -2016,7 +2069,7 @@ def schema(lang, pid, meta, body):
                     "name": name,
                     "description": desc,
                     "priceCurrency": "EUR",
-                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "EUR", "unitText": "MONTH", **({"minPrice": price} if name == "TITAN" else {})},
+                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": price, "priceCurrency": "EUR", "unitText": "MONTH", **({"minPrice": price} if name == "Monolith" else {})},
                 }
                 for name, price, desc in offers
             ],
@@ -2264,7 +2317,7 @@ def ar_latin(body):
 
 
 SOLUTION_PIDS = {"solutions", "b2b", "creators", "ecommerce", "from-blog", "from-youtube", "from-podcast", "from-webinar"}
-LEAD_VIDEO = {"pricing": "dashboard-{lang}", "audit": "report-{lang}", "stone": "echo-{lang}", "glossary": "glossary-{lang}", **{p: "pipeline-{lang}" for p in SOLUTION_PIDS}}
+LEAD_VIDEO = {"audit": "report-{lang}", "echo-test": "echo-{lang}", "glossary": "glossary-{lang}", **{p: "pipeline-{lang}" for p in SOLUTION_PIDS}}
 LEAD_BAND = {"pricing": "film-saffron", "audit": "film-fountain", "contact": "film-cedar-door", "resources": "film-loom", "how-it-works": "film-plaster", **{p: "film-dusk-keys" for p in SOLUTION_PIDS}}
 
 
@@ -2288,7 +2341,7 @@ def render(lang, pid, critical, css_v, js_v):
         body = article_wrap(lang, pid, meta, body)
     if pid == "blog":
         body = body + newsletter_block(lang, pid, "index")
-    body = resolve(body, lang)
+    body = engines_macros(resolve(body, lang), lang)
     body, has_invert = anatomy(body, pid)
     body = key_phrase(body)
     body = split_headline(body)
@@ -2302,7 +2355,12 @@ def render(lang, pid, critical, css_v, js_v):
     body = hiw_logs(body, lang, pid)
     if meta.get("kind") == "article" or pid.startswith("teardowns/"):
         body = label_article_heads(body)
-    rail = rail_nav(lang, rail_targets(body, pid, meta.get("kind", "")))
+    body = dedupe_visual_text(dedupe_labels(body))
+    targets = rail_targets(body, pid, meta.get("kind", ""))
+    rail = rail_nav(lang, targets)
+    if rail:
+        for i, (t, _) in enumerate(targets):
+            body = re.sub(rf'(<(?:section|h2)\b[^>]*\sid="{re.escape(t)}")', rf'\1 data-section-no="{i + 1:02d}"', body, count=1)
     direction = ""
     band = "" if meta.get("band") == "no" else cta_band(lang, invert=not has_invert)
     page = f'''<!doctype html>
@@ -2320,8 +2378,6 @@ def render(lang, pid, critical, css_v, js_v):
 {band}
 </main>
 {rail}
-{book_bar(lang, pid)}
-{newsletter_slide(lang, pid) if pid.startswith("blog/") else ""}
 {footer(lang, pid)}
 {consent_banner(lang)}
 {ANALYTICS}
@@ -2448,7 +2504,22 @@ def redirect_page(target_lang, pid, old=""):
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>Echolith</title>'
         f'<link rel="canonical" href="{full}"><meta name="robots" content="noindex, follow">'
         f'<meta http-equiv="refresh" content="0; url={path}"></head>'
-        f'<body><p><a href="{path}">{full}</a></p></body></html>\n'
+        f'<body><p><a href="{path}">{full}</a></p>{BILLING_STUB[lang] if pid == "pricing" else ""}</body></html>\n'
+    )
+
+
+BILLING_STUB = {"en": "<p>Prices are in EUR. A USD invoice is available on request. Any VAT or sales tax is shown on the quote.</p>", "fr": "<p>Prix en EUR. Facture en USD sur demande. La TVA ou la taxe applicable figure sur le devis.</p>"}
+
+
+def moved_page(lang, pid, old_title):
+    path = url(lang, pid)
+    full = DOMAIN + path
+    text = {"en": ("This page moved to", "The echo test"), "fr": ("Cette page a déménagé :", "Le test d'écho")}[lang]
+    return (
+        f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+        f'<title>{old_title}</title><link rel="canonical" href="{full}">'
+        f'<meta http-equiv="refresh" content="0; url={path}"></head>'
+        f'<body><p>{text[0]} <a href="{path}">{text[1]}</a>.</p></body></html>\n'
     )
 
 
@@ -2459,16 +2530,18 @@ def llms_txt():
         "> Echolith is a GEO, SEO and content creation studio based in Fès, Morocco, serving clients worldwide. A client provides one source (a blog post, YouTube video, podcast episode or webinar) and Echolith turns it into up to 30+ assets built to be cited by AI answer engines such as ChatGPT, Perplexity, Gemini, Google AI Overviews and Claude, and ranked by search engines. Expertise is extracted from the client's own content, never invented, and a person reviews everything before publication.",
         "",
         "## Plans",
-        "- GHOST: €2,500 per month. 1 source per month, 10 assets per source, monthly citation check on 10 buyer questions, delivery in 5 business days.",
-        "- SWARM: €5,500 per month. 1 source per month, 20 to 24 assets per source, schema markup and internal linking, monthly citation check on 10 buyer questions, monthly strategy call.",
-        "- TITAN: from €12,000 per month. 2 or more sources per month, 28 or more assets per source, full citation tracking with competitors, off-site authority work, delivery in 3 to 4 business days.",
-        "- Every plan: no setup fees, month to month with 30 days' notice, the client owns 100% of the content.",
+        "- Etch: €2,500 per month. 1 source per month, 10 assets per source (2 long-form articles, 8 LinkedIn assets), editorial review, monthly citation check, delivery in 5 business days.",
+        "- Carve (recommended): €5,500 per month. 1 source per month, 20 to 24 assets per source (4-article cluster, 12 to 16 social assets), schema markup and internal linking, monthly citation check, monthly strategy call, delivery in 5 business days.",
+        "- Monolith: from €12,000 per month. 2 or more sources per month, 28 or more assets per source, competitor comparison program (7 or more competitors), citation dashboard, dedicated operator and weekly calls, delivery in 3 to 4 business days.",
+        "- Every plan: no setup fees, month to month with 30 days' notice, the client owns 100% of the content. Engines in the monthly citation check: " + ", ".join(ENGINES["engines"]) + ".",
+        "- Billing: prices in EUR; a USD invoice is available on request; any VAT or sales tax is shown on the quote.",
+        "- Entry offer: AI Citation Audit, €490. 40 buyer questions, a written report and a 90-day plan, credited in full against the first month of a plan.",
         "",
         "Founder: Hamza Bentarhlia. Contact: " + EMAIL + ". Book a strategy call: " + CAL_URL,
         "",
         "## Key pages",
     ]
-    for pid in ["home", "how-it-works", "pricing", "audit", "checklist", "stone", "proof", "solutions", "b2b", "creators", "ecommerce", "resources", "compare", "glossary", "blog", "about", "contact"]:
+    for pid in ["home", "how-it-works", "pricing", "audit", "checklist", "echo-test", "proof", "solutions", "b2b", "creators", "ecommerce", "resources", "compare", "glossary", "blog", "about", "contact"]:
         if exists("en", pid):
             meta, _ = parse_page(source_path("en", pid))
             lines.append(f"- [{strip_tags(meta.get('h1', meta['title']))}]({abs_url('en', pid)}): {meta['description']}")
@@ -2517,6 +2590,9 @@ def main():
         target = OUT / old
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(redirect_page(lang, pid, old), encoding="utf-8")
+    for lang in LANGS:
+        target = OUT / url(lang, "home").lstrip("/") / "stone" / "index.html"
+        target.write_text(moved_page(lang, "echo-test", "Echolith"), encoding="utf-8")
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     for lang in LANGS:
         feed_path = OUT / url(lang, "blog").lstrip("/") / "feed.xml"

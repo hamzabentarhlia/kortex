@@ -14,7 +14,7 @@ a{color:inherit}
 h1,h2,h3,h4{margin:0;font-weight:700;line-height:1.1;text-wrap:balance}h1,h2{font-family:var(--ff-display);font-weight:400;letter-spacing:-.01em;line-height:1}h1 em,h2 em,.display em{font-style:italic}h3,h4{font-family:var(--ff-body);font-weight:600;letter-spacing:-.005em}
 p{margin:0}
 :focus-visible{outline:2px solid var(--accent-text);outline-offset:3px;border-radius:6px}
-.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.visually-hidden,.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip-link{position:absolute;inset-inline-start:16px;top:-60px;z-index:100;background:var(--accent);color:var(--on-accent);padding:10px 16px;border-radius:var(--radius-sm);font-weight:600;text-decoration:none}
 .skip-link:focus{top:16px}
 .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gutter)}

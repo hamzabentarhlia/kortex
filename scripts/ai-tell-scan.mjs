@@ -115,7 +115,8 @@ for (const f of html) {
   if (/kortexlab\.me/i.test(src)) fail(f, "F07", "reference to kortexlab.me");
   if (/kortex/i.test(text) && !/blog-/.test(f)) warn(f, "T08", "legacy brand string KORTEX");
 
-  if (!isEditorial && /\b(n8n|whisper|gemini|odoo)\b/i.test(text)) fail(f, "F09", "commodity tool name on a commercial surface");
+  const toolText = engines ? engines.engines.reduce((t, e) => t.replace(new RegExp(`\\b${e}\\b`, "gi"), ""), text) : text;
+  if (!isEditorial && /\b(n8n|whisper|gemini|odoo)\b/i.test(toolText)) fail(f, "F09", "commodity tool name on a commercial surface");
 
   if (/0\s?1\s?2\s?3\s?4\s?5\s?6\s?7\s?8\s?9/.test(text)) fail(f, "F03", "odometer digit reel present in raw HTML text");
 

@@ -1,0 +1,4 @@
+curl -sI, 2026-12-12
+https://kortexlab.me/ 301 -> https://echolith.studio/
+https://www.kortexlab.me/ 301 -> https://echolith.studio/
+https://www.kortexlab.me/pricing/ 301 -> https://echolith.studio/pricing/
