@@ -15,7 +15,7 @@ function track(name, props) {
   if (window.kxGA && typeof window.gtag === 'function') window.gtag('event', name, props || {});
 }
 
-const LEGACY_PAGES = { '/blog.html': '/fr/blog/', '/contact.html': '/fr/contact/', '/login.html': '/fr/login/', '/solutions.html': '/fr/how-it-works/', '/pricing.html': '/pricing/' };
+const LEGACY_PAGES = { '/blog.html': '/fr/blog/', '/contact.html': '/fr/contact/', '/login.html': '/fr/login/', '/solutions.html': '/fr/method/', '/pricing.html': '/pricing/' };
 
 function redirectLegacyPage() {
   const target = LEGACY_PAGES[location.pathname];

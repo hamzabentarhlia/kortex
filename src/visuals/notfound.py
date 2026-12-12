@@ -2,7 +2,7 @@ from .kit import T, icon, chip
 
 
 def nf_answer(lang):
-    links = [("/", T(lang, "Home", "Accueil", "الرئيسية")), ("/how-it-works/", T(lang, "How it works", "Méthode", "طريقة العمل")), ("/pricing/", T(lang, "Pricing", "Tarifs", "الأسعار")), ("/blog/", T(lang, "Blog", "Blog", "المدونة"))]
+    links = [("/", T(lang, "Home", "Accueil", "الرئيسية")), ("/method/", T(lang, "Method", "Méthode", "طريقة العمل")), ("/pricing/", T(lang, "Pricing", "Tarifs", "الأسعار")), ("/blog/", T(lang, "Blog", "Blog", "المدونة"))]
     pills = "".join(f'<a class="nf-link st" style="--i:{i + 4}" href="{h}">{icon("link")}{t}</a>' for i, (h, t) in enumerate(links))
     return (
         '<div class="nf-card">'

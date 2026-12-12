@@ -51,7 +51,7 @@ BUILD_DATE = "2026-10-18"
 
 PAGES = {
     "home": "/",
-    "how-it-works": "/how-it-works/",
+    "how-it-works": "/method/",
     "solutions": "/solutions/",
     "b2b": "/solutions/b2b/",
     "creators": "/solutions/creators/",
@@ -93,7 +93,7 @@ UI = {
     "en": {
         "skip": "Skip to main content",
         "nav_label": "Main",
-        "how": "How it works",
+        "how": "Method",
         "solutions": "Solutions",
         "by_audience": "By audience",
         "by_source": "By source",
@@ -144,8 +144,8 @@ UI = {
         "checklist": "GEO Audit Checklist",
         "proof": "Citation log",
         "audit_cta": "Get the AI Citation Audit, €490",
-        "band_book": "Book your 30-minute call",
-        "band_audit": "Or start with the €490 audit",
+        "band_book": "Book a strategy call",
+        "band_audit": "Get the AI Citation Audit, €490",
         "audit_cta_short": "AI Citation Audit, €490",
         "audit_note": "Credited in full against your first month on any plan.",
         "post_kicker": "Next step",
@@ -216,8 +216,8 @@ UI = {
         "checklist": "Checklist d'audit GEO",
         "proof": "Journal des citations",
         "audit_cta": "Commander l'audit de citations IA, 490 €",
-        "band_book": "Réserver votre appel de 30 minutes",
-        "band_audit": "Ou commencer par l'audit à 490 €",
+        "band_book": "Réserver un appel stratégique",
+        "band_audit": "Commander l'audit de citations IA, 490 €",
         "audit_cta_short": "Audit de citations IA, 490 €",
         "audit_note": "Déduit en totalité de votre premier mois, quelle que soit l'offre.",
         "post_kicker": "Étape suivante",
@@ -1117,9 +1117,9 @@ def article_cta(lang, pid, body):
 AUDIT_POSTS = {"the-anatomy-of-a-cited-page", "geo-for-francophone-markets", "content-decay-in-ai-answers", "b2b-buyer-questions-map", "llms-txt-what-to-do", "schema-markup-ai-engines-read", "measure-ai-citations", "get-cited-by-chatgpt-perplexity-gemini", "webinar-to-content-system", "content-audit-ai-retrieval", "answer-engine-visibility-guide", "entity-seo-for-founders", "repurposing-mistakes-that-kill-authority", "geo-in-french-and-arabic"}
 
 
-def cta_band(lang, invert=False):
+def cta_band(lang, invert=False, has_audit=False):
     t = UI[lang]
-    second = f'<a class="btn btn-ghost" href="{url(lang, "audit")}" data-track="band-audit">{t["band_audit"]}</a>' if exists(lang, "audit") else (f'<a class="btn btn-ghost" href="{url(lang, "pricing")}" data-track="band-pricing">{t["see_pricing"]}</a>' if exists(lang, "pricing") else "")
+    second = f'<a class="btn btn-ghost" href="{url(lang, "audit")}" data-track="band-audit">{t["band_audit"]}</a>' if exists(lang, "audit") and not has_audit else (f'<a class="btn btn-ghost" href="{url(lang, "pricing")}" data-track="band-pricing">{t["see_pricing"]}</a>' if exists(lang, "pricing") else "")
     return f'''<section class="cta-band{" band-invert" if invert else ""}" aria-labelledby="cta-band-title">
 <div class="wrap">
 <span class="eyebrow">{t["cta_kicker"]}</span>
@@ -1366,7 +1366,7 @@ LADDER_TEXT = {
     "en": {
         "eyebrow": "The ladder", "title": "Three steps, from a free call to a monthly plan", "lead": "Start where the risk is lowest. Each step answers a bigger question than the one before.",
         "steps": [
-            ("01", "Free", "Strategy call", "30 minutes. We test 3 of your buyers' questions live in the AI engines and tell you what we see.", "Book the call", "book"),
+            ("01", "Free", "Strategy call", "30 minutes. We test 3 of your buyers' questions live in the AI engines and tell you what we see.", "Book a strategy call", "book"),
             ("02", "€490", "AI Citation Audit", "40 questions, {{engines-n}} engines, a written report and a 90-day plan. Credited against your first month.", "See the audit", "audit"),
             ("03", "From €2,500 a month", "Plans", "The system running monthly: Etch, Carve or Monolith, with a citation check in every plan.", "Compare the plans", "plans"),
         ],
@@ -1375,7 +1375,7 @@ LADDER_TEXT = {
     "fr": {
         "eyebrow": "L'échelle", "title": "Trois étapes, d'un appel gratuit à une offre mensuelle", "lead": "Commencez là où le risque est le plus faible. Chaque étape répond à une question plus grande que la précédente.",
         "steps": [
-            ("01", "Gratuit", "Appel stratégique", "30 minutes. Nous testons en direct 3 des questions de vos acheteurs dans les moteurs d'IA et vous disons ce que nous voyons.", "Réserver l'appel", "book"),
+            ("01", "Gratuit", "Appel stratégique", "30 minutes. Nous testons en direct 3 des questions de vos acheteurs dans les moteurs d'IA et vous disons ce que nous voyons.", "Réserver un appel stratégique", "book"),
             ("02", "490 €", "Audit de citations IA", "40 questions, {{engines-n}} moteurs, un rapport écrit et un plan sur 90 jours. Déduit de votre premier mois.", "Voir l'audit", "audit"),
             ("03", "À partir de 2 500 € par mois", "Offres", "Le système qui tourne chaque mois : Gravure, Taille ou Monolithe, avec un contrôle des citations dans chaque offre.", "Comparer les offres", "plans"),
         ],
@@ -2343,7 +2343,7 @@ def render(lang, pid, critical, css_v, js_v):
         for i, (t, _) in enumerate(targets):
             body = re.sub(rf'(<(?:section|h2)\b[^>]*\sid="{re.escape(t)}")', rf'\1 data-section-no="{i + 1:02d}"', body, count=1)
     direction = ""
-    band = "" if meta.get("band") == "no" else cta_band(lang, invert=not has_invert)
+    band = "" if meta.get("band") == "no" or 'data-cta="post-' in body else cta_band(lang, invert=not has_invert, has_audit=(fr_typo(UI[lang]["audit_cta"]) if lang == "fr" else UI[lang]["audit_cta"]) in body)
     page = f'''<!doctype html>
 <html lang="{lang}"{direction}>
 <head>
@@ -2479,6 +2479,9 @@ BLOG_SLUGS = {
 }
 
 
+GLOSSARY_MERGED = {"citation-share": "share-of-model", "entity-consistency": "entity", "zero-click-search": "ai-overviews", "prompt-level-demand": "query-fan-out", "hreflang": "search-engine-optimization", "e-e-a-t": "topical-authority", "knowledge-graph": "entity", "content-decay": "information-gain", "source-authority": "topical-authority", "grounding": "retrieval-augmented-generation"}
+
+
 def redirects():
     table = {
         "tarifs.html": ("fr", "pricing"),
@@ -2502,6 +2505,9 @@ def redirects():
         "fr/compare/kortex-vs-seo-agency/index.html": ("fr", "compare/echolith-vs-seo-agency"),
         "fr/legal/index.html": ("fr", "privacy"),
     }
+    for old, new in GLOSSARY_MERGED.items():
+        table[f"glossary/{old}/index.html"] = ("en", f"glossary/{new}")
+        table[f"fr/glossary/{old}/index.html"] = ("fr", f"glossary/{new}")
     for en_slug, fr_slug in BLOG_SLUGS.items():
         table[f"blog-{fr_slug}.html"] = ("fr", f"blog/{en_slug}")
         table[f"blog-{en_slug}.html"] = ("en", f"blog/{en_slug}")
@@ -2525,10 +2531,13 @@ def redirect_page(target_lang, pid, old=""):
 BILLING_STUB = {"en": "<p>Prices are in EUR. A USD invoice is available on request. Any VAT or sales tax is shown on the quote.</p>", "fr": "<p>Prix en EUR. Facture en USD sur demande. La TVA ou la taxe applicable figure sur le devis.</p>"}
 
 
+MOVED_LABEL = {"echo-test": {"en": "The echo test", "fr": "Le test d'écho"}, "how-it-works": {"en": "The method", "fr": "La méthode"}}
+
+
 def moved_page(lang, pid, old_title):
     path = url(lang, pid)
     full = DOMAIN + path
-    text = {"en": ("This page moved to", "The echo test"), "fr": ("Cette page a déménagé\u202f:", "Le test d'écho")}[lang]
+    text = ({"en": "This page moved to", "fr": "Cette page a déménagé\u202f:"}[lang], MOVED_LABEL[pid][lang])
     return (
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
         f'<title>{old_title}</title><link rel="canonical" href="{full}">'
@@ -2607,6 +2616,9 @@ def main():
     for lang in LANGS:
         target = OUT / url(lang, "home").lstrip("/") / "stone" / "index.html"
         target.write_text(moved_page(lang, "echo-test", "Echolith"), encoding="utf-8")
+        target = OUT / url(lang, "home").lstrip("/") / "how-it-works" / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(moved_page(lang, "how-it-works", "Echolith"), encoding="utf-8")
     (OUT / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY, encoding="utf-8")
     for lang in LANGS:
         feed_path = OUT / url(lang, "blog").lstrip("/") / "feed.xml"

@@ -14,9 +14,9 @@ Founder: Hamza Bentarhlia. Contact: contact@echolith.studio. Book a strategy cal
 
 ## Key pages
 - [Echolith: GEO, SEO and content studio](https://echolith.studio/): Echolith turns one video, podcast, webinar or blog post into pages that AI engines can quote and search engines can rank, for B2B companies and high-ticket experts.
-- [How Echolith works](https://echolith.studio/how-it-works/): The Echolith method in plain words: we extract expertise from your source, structure it, produce assets, review them with a person and measure citations.
+- [How Echolith works](https://echolith.studio/method/): The Echolith method in plain words: we extract expertise from your source, structure it, produce assets, review them with a person and measure citations.
 - [Pricing](https://echolith.studio/pricing/): Etch €2,500, Carve €5,500, Monolith from €12,000 a month. Pages built from your own recordings, checked by an editor, tracked in AI answers.
-- [AI Citation Audit](https://echolith.studio/audit/): A €490 audit that tests your brand on 40 real buyer questions in ChatGPT, Perplexity, Gemini and Google AI Overviews. Delivered in 5 business days.
+- [AI Citation Audit](https://echolith.studio/audit/): A €490 audit that tests your brand on 40 real buyer questions in ChatGPT, Perplexity, Gemini, Claude and Google AI Overviews.
 - [The GEO Audit Checklist](https://echolith.studio/checklist/): The 27 checks we run before any engagement, across access, pages, entity and trust, structured data and measurement. Read the list, get the PDF.
 - [The echo test](https://echolith.studio/echo-test/): Paste a paragraph and see how citation-ready it is: direct answer, specific claims, named sources, numbers in context, headings. Runs in your browser.
 - [Citation log](https://echolith.studio/proof/): Our own AI citation log: the 40-question method, a dated results table and a changelog of what we changed on echolith.studio. Published as we run it.
@@ -36,27 +36,17 @@ Founder: Hamza Bentarhlia. Contact: contact@echolith.studio. Book a strategy cal
 - [Answer-first content](https://echolith.studio/glossary/answer-first-content/): Answer-first content opens each page or section with a direct, complete answer before adding detail. Why AI engines quote it more easily.
 - [Citation](https://echolith.studio/glossary/citation/): A citation is the link an AI answer shows to its source. How it differs from being named, why it matters for your brand, and how to log it each month.
 - [Citation rate](https://echolith.studio/glossary/citation-rate/): Citation rate is the share of tracked questions for which an AI engine names or links your brand in its answer. How it is measured and why it varies.
-- [Citation share](https://echolith.studio/glossary/citation-share/): Citation share is the portion of sources AI answers link for your buyer questions that point to your pages. How to count it, and how it differs from rate.
-- [Content decay](https://echolith.studio/glossary/content-decay/): Content decay is the slow loss of accuracy, relevance and visibility of a page over time. Why it matters for citations and how to review.
-- [E-E-A-T](https://echolith.studio/glossary/e-e-a-t/): E-E-A-T stands for experience, expertise, authoritativeness and trustworthiness. What Google says it is, what it is not, and how to show it on a B2B site.
 - [Entity](https://echolith.studio/glossary/entity/): An entity is a person, company, product, place or concept that a machine can identify without ambiguity. Why consistent entities help AI engines cite you.
-- [Entity consistency](https://echolith.studio/glossary/entity-consistency/): Entity consistency means describing your company the same way everywhere: name, founder, city, offer. Why machines need it, and an hour-long check.
 - [Generative Engine Optimization (GEO)](https://echolith.studio/glossary/generative-engine-optimization/): Generative Engine Optimization (GEO) structures content so AI answer engines can understand it, quote it and name you as the source. Definition, examples.
 - [Google AI Overviews](https://echolith.studio/glossary/ai-overviews/): Google AI Overviews are AI-written summaries shown at the top of some Google results, with links to the sources used. How they affect visibility.
-- [Grounding](https://echolith.studio/glossary/grounding/): Grounding anchors an AI answer in retrieved, checkable sources. Why answers show citations, and what it means for the pages you publish and update.
-- [hreflang](https://echolith.studio/glossary/hreflang/): hreflang tells search engines which language or regional version of a page to show to which user. The rules, an example and the common mistake.
 - [Information gain](https://echolith.studio/glossary/information-gain/): Information gain is what a page adds that other pages on the topic do not. How it relates to originality, and what adds it in practice.
-- [Knowledge graph](https://echolith.studio/glossary/knowledge-graph/): A knowledge graph stores entities and the relationships between them. What it is, how it relates to your site, and what you can and cannot control.
 - [llms.txt](https://echolith.studio/glossary/llms-txt/): llms.txt is a proposed plain-text file at the root of a website that gives language models a short description of the site and links to its best pages.
-- [Prompt-level demand](https://echolith.studio/glossary/prompt-level-demand/): Prompt-level demand is the range of full questions people put to AI assistants about a topic. How to estimate it when no engine publishes volumes.
 - [Query fan-out](https://echolith.studio/glossary/query-fan-out/): Query fan-out is when an AI search system turns one question into several related searches. Why it matters for how you structure your content.
 - [Retrieval-augmented generation (RAG)](https://echolith.studio/glossary/retrieval-augmented-generation/): Retrieval-augmented generation lets an AI model fetch relevant, current pages before it writes an answer. How it works and what it means for your content.
 - [Schema markup](https://echolith.studio/glossary/schema-markup/): Schema markup is structured data that tells machines what a page contains: an article, a product, an FAQ, an organization. Why it helps AI and search.
 - [Search Engine Optimization (SEO)](https://echolith.studio/glossary/search-engine-optimization/): Search Engine Optimization (SEO) makes pages easy for search engines to crawl, understand and rank. Why it still matters when AI engines answer questions.
 - [Share of model](https://echolith.studio/glossary/share-of-model/): Share of model is a loose term for how often an AI model names or cites a brand next to others. A plain way to compute it, and why decimals mislead.
-- [Source authority](https://echolith.studio/glossary/source-authority/): Source authority is how far an engine can trust a source on a subject. What engines say about it, the signals a reader can see, and what you can change.
 - [Topical authority](https://echolith.studio/glossary/topical-authority/): Topical authority is the degree to which search and AI engines see a site as a reliable source on a subject, built by covering it deeply and consistently.
-- [Zero-click search](https://echolith.studio/glossary/zero-click-search/): Zero-click search is a search that ends on the results page or in the answer, with no visit to a site. What it changes for content.
 
 ## Comparisons
 - [Echolith vs a freelance writer](https://echolith.studio/compare/echolith-vs-freelance-writer/): A good freelancer writes good articles. Echolith delivers a structured month of content across formats, shaped for AI citation. When each one fits.

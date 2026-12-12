@@ -280,3 +280,6 @@ main{padding:0!important}
 h1,h2,h3{color:#000!important;break-after:avoid}
 figure,table,pre,blockquote{break-inside:avoid}
 }
+.routes-table{min-width:860px}
+.routes-table td{text-align:left;font-size:14px;line-height:1.45}
+.routes-table tbody th{width:18%}
