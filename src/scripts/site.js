@@ -323,6 +323,18 @@ function initConsent() {
   if (!window.kxConsent) show(false);
 }
 
+function initSeek() {
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-seek]');
+    if (!b) return;
+    const box = document.getElementById(b.dataset.for);
+    const v = box && (box.tagName === 'VIDEO' ? box : box.querySelector('video'));
+    if (!v) return;
+    v.currentTime = +b.dataset.seek;
+    v.play().catch(() => { });
+  });
+}
+
 function initAmbient() {
   const fes = document.querySelector('[data-fes]');
   if (fes) {
@@ -651,6 +663,7 @@ initAnimVisibility();
 initVisuals();
 initOnePrimary();
 initAmbient();
+initSeek();
 initScroll();
 initPipeline();
 initFinder();

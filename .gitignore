@@ -1,2 +1,6 @@
 __pycache__/
 .audit/
+media/incoming/*
+!media/incoming/README.md
+media/owner/*.mp4
+media/owner/*.mov
