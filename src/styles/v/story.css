@@ -19,7 +19,7 @@
 .story.is-live .story-track{height:460vh}
 .story.is-live .story-stage{position:sticky;top:0;height:100vh;height:100svh;padding:96px 0 28px}
 .story.is-live .story-steps{position:relative;display:block;min-height:120px}
-.story.is-live .sy-step{position:absolute;inset:0 auto auto 0;max-width:44rem;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline;border:0;padding:0;opacity:0;animation:sy-cap 1s linear both paused;animation-delay:calc(var(--p) * -1s);--a:calc(var(--k) * .2);animation-name:sy-cap-0}
+.story.is-live .sy-step{position:absolute;inset:0 auto auto 0;max-width:44rem;grid-template-columns:auto 1fr;column-gap:16px;align-items:baseline;border:0;padding:0;opacity:0;animation:sy-cap 1ms both;animation-delay:calc(var(--p) * -1s);--a:calc(var(--k) * .2);animation-name:sy-cap-0}
 .story.is-live .sy-step .sy-d{grid-column:2}
 .story.is-live .sy-step:nth-child(1){animation-name:sy-cap-0}
 .story.is-live .sy-step:nth-child(2){animation-name:sy-cap-1}

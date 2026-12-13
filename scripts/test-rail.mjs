@@ -8,7 +8,7 @@ const vidDir = root + 'docs/audit/motion/rail/';
 let pass = 0, fail = 0;
 const check = (name, ok, detail = '') => { if (ok) pass++; else fail++; console.log(`${ok ? 'pass' : 'FAIL'}  ${name}${ok || !detail ? '' : '  ' + detail}`); };
 const browser = await chromium.launch();
-const pages = { home: '/', 'how-it-works': '/how-it-works/', article: '/blog/the-anatomy-of-a-cited-page/', 'home-fr': '/fr/' };
+const pages = { home: '/', method: '/method/', article: '/blog/the-anatomy-of-a-cited-page/', 'home-fr': '/fr/' };
 for (const w of [1440, 1920]) {
   for (const [name, path] of Object.entries(pages)) {
     if (name === 'home-fr' && w === 1920) continue;

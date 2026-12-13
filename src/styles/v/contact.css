@@ -11,7 +11,7 @@
 .ct-arc-0{stroke:var(--ink-muted)}.ct-arc-1{stroke:var(--ink-muted)}.ct-arc-2{stroke:var(--ink-muted)}
 .ct-ticks line{stroke:var(--ink-muted);stroke-width:1.2;stroke-linecap:round}
 .ct-hand line{stroke:var(--ink);stroke-width:2.5;stroke-linecap:round}
-.ct-hand{transform-box:view-box;transform-origin:60px 60px;animation:ctspin 12s linear infinite}
+.ct-hand{transform-box:view-box;transform-origin:60px 60px;animation:ctspin 1ms both}
 @keyframes ctspin{to{transform:rotate(360deg)}}
 .ct-hub{fill:var(--ink-muted)}
 .ct-ht{display:grid;gap:4px}
@@ -27,11 +27,11 @@
 .ct-body h3{margin:6px 0 4px;font:700 16px/1.3 var(--ff-body);color:var(--ink)}
 .ct-body p{margin:0;font-size:14px;line-height:1.5;color:var(--ink-muted)}
 .ct-mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.ct-src{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);animation:ctbob 3.2s ease-in-out infinite}
+.ct-src{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);animation:ctbob 1ms both}
 .ct-src:nth-child(2){animation-delay:.25s}.ct-src:nth-child(3){animation-delay:.5s}.ct-src:nth-child(4){animation-delay:.75s}
 @keyframes ctbob{50%{transform:translateY(-3px)}}
 .ct-eng .vx-chip:nth-child(2)::before{animation-delay:.6s}.ct-eng .vx-chip:nth-child(3)::before{animation-delay:1.2s}
-.ct-eng .vx-chip::before{animation:ctblink 1.8s ease-in-out infinite}
+.ct-eng .vx-chip::before{animation:ctblink 1ms both}
 @keyframes ctblink{50%{opacity:.25}}
 .ct-plan{display:grid;gap:7px;width:100%;max-width:250px;padding:10px 12px;border:1px solid var(--chip-line);border-radius:12px;background:var(--chip-bg)}
 .ct-plan-l{display:flex;align-items:center;gap:8px;color:var(--success)}

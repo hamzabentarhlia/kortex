@@ -1,7 +1,7 @@
 .pw{position:relative;padding-bottom:40px}
 .pw-browser{width:88%;will-change:transform}
 .pw-phone{position:absolute;inset-inline-end:0;bottom:0;width:230px;z-index:2;will-change:transform}
-.pw .vx-browser,.pw .vx-phone{transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.pw .vx-browser,.pw .vx-phone{transition:transform .6s var(--ease)}
 @media (hover:hover) and (pointer:fine){.pw-browser:hover .vx-browser{transform:scale(1.015)}.pw-phone:hover .vx-phone{transform:scale(1.04) rotate(-1deg)}}
 .pw .vx-phone{width:100%}
 .pw .vx-phone-screen{min-height:0}

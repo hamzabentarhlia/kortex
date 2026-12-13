@@ -1,7 +1,7 @@
 .hpipe{position:relative}
 .hp-tabs{display:flex;gap:8px;margin-bottom:18px;overflow-x:auto;scrollbar-width:none;padding:2px}
 .hp-tabs::-webkit-scrollbar{display:none}
-.hp-tabs button{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;min-height:44px;padding:0 15px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink-muted);font:600 14px var(--ff-body);cursor:pointer;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.hp-tabs button{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;min-height:44px;padding:0 15px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink-muted);font:600 14px var(--ff-body);cursor:pointer;transition:transform .25s var(--ease)}
 .hp-tabs button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hp-tabs button:hover{color:var(--ink);transform:translateY(-1px)}
 .hp-tabs button[aria-selected=true]{background:var(--chip-bg);border-color:var(--chip-line);color:var(--accent-text);box-shadow:none}
@@ -32,20 +32,20 @@
 .hp-track{position:absolute;inset-inline:10px;bottom:10px;display:flex;gap:3px;height:5px}
 .hp-chap{flex:1;border-radius:3px;background:var(--line-strong)}
 .hp-chap:nth-child(2){background:var(--surface-2)}
-.hp-head{position:absolute;inset:0;animation:hphead 6s linear infinite}
+.hp-head{position:absolute;inset:0;animation:hphead 1ms both}
 .hp-head i{position:absolute;top:-4px;inset-inline-start:-6px;width:13px;height:13px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 3px var(--line-strong)}
 @keyframes hphead{from{transform:translateX(0)}to{transform:translateX(100%)}}
 [dir=rtl] .hp-head{animation-name:hpheadr}
 @keyframes hpheadr{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .hp-wave{display:flex;align-items:center;gap:4px;height:96px;padding:0 8px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
-.hp-wave i{flex:1;height:84%;border-radius:3px;background:linear-gradient(var(--surface-2),var(--surface-2));transform:scaleY(var(--h));animation:hpwave 1.6s ease-in-out infinite alternate;animation-delay:calc(var(--n) * -.13s)}
+.hp-wave i{flex:1;height:84%;border-radius:3px;background:linear-gradient(var(--surface-2),var(--surface-2));transform:scaleY(var(--h));animation:hpwave 1ms both;animation-delay:calc(var(--n) * -.13s)}
 @keyframes hpwave{to{transform:scaleY(calc(var(--h) * .45))}}
 .hp-slide{position:relative;display:grid;gap:10px;aspect-ratio:16/10;padding:14px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
 .hp-slide-t{display:block;width:55%;height:9px;border-radius:5px;background:var(--ink-muted)}
 .hp-slide-bars{display:flex;align-items:flex-end;gap:8px;height:100%}
 .hp-slide-bars i{flex:1;height:100%;border-radius:5px 5px 2px 2px;background:var(--chip-bg);border:1px solid var(--chip-line);transform-origin:bottom;transform:scaleY(var(--h))}
 .hp-slide-bars i:last-child{background:var(--surface-2)}
-.hp-qa{position:absolute;inset-inline-end:-10px;top:-10px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--surface-2);color:var(--ink);animation:hpbob 2.4s var(--ease) infinite}
+.hp-qa{position:absolute;inset-inline-end:-10px;top:-10px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--surface-2);color:var(--ink);animation:hpbob 1ms both}
 .hp-qa svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 @keyframes hpbob{50%{transform:translateY(-4px)}}
 .hp-pulls{list-style:none;margin:0;padding:0;gap:6px}
@@ -60,13 +60,13 @@
 .hp-built-row{display:flex}
 .hp-built{align-items:center;gap:6px;font-size:12px;color:var(--ink-muted)}
 .hp-built svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
-.hpipe.run .hp-src{animation:hpin .55s var(--ease) both}
-.hpipe.run .hp-mark::after{animation:hpmark .7s var(--ease) both;animation-delay:.35s}
+.hpipe.run .hp-src{animation:hpin 1ms both}
+.hpipe.run .hp-mark::after{animation:hpmark 1ms both;animation-delay:.35s}
 .hpipe.run .hp-mark:nth-of-type(5)::after{animation-delay:.6s}
-.hpipe.run .hp-pulls li{animation:hpslide .5s var(--ease) both;animation-delay:calc(.75s + var(--i) * .15s)}
-.hpipe.run .hp-tile{animation:hpfan .55s var(--ease) both;animation-delay:calc(1.2s + var(--i) * .09s)}
-.hpipe.run .hp-answer{animation:hprise .7s var(--ease) both;animation-delay:1.9s}
-.hpipe.run .hp-cite{animation:hpglow 1.4s var(--ease) both;animation-delay:2.5s}
+.hpipe.run .hp-pulls li{animation:hpslide 1ms both;animation-delay:calc(.75s + var(--i) * .15s)}
+.hpipe.run .hp-tile{animation:hpfan 1ms both;animation-delay:calc(1.2s + var(--i) * .09s)}
+.hpipe.run .hp-answer{animation:hprise 1ms both;animation-delay:1.9s}
+.hpipe.run .hp-cite{animation:hpglow 1ms both;animation-delay:2.5s}
 @keyframes hpin{from{transform:scale(.94)}}
 @keyframes hpmark{to{transform:scaleX(1)}}
 @keyframes hpslide{from{transform:translateX(-14px)}}
@@ -145,7 +145,7 @@
 .ht-c.is-cited i{background:var(--surface-2);border-color:var(--line-strong);color:var(--ink);box-shadow:none}
 .ht-c svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .js .vx:not(.is-in) .ht-c i{transform:scale(.6)}
-.ht-scan{position:absolute;inset-inline:0;top:0;height:calc(100% / 11);border-radius:8px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface-2) 14%,transparent),transparent);pointer-events:none;animation:htscan 7s linear infinite}
+.ht-scan{position:absolute;inset-inline:0;top:0;height:calc(100% / 11);border-radius:8px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface-2) 14%,transparent),transparent);pointer-events:none;animation:htscan 1ms both}
 @keyframes htscan{from{transform:translateY(100%)}to{transform:translateY(1100%)}}
 .ht-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--ink-muted)}
 .ht-foot b{font:600 18px var(--ff-body);color:var(--ink)}

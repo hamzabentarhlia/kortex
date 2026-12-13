@@ -37,7 +37,7 @@
 .pa-step b{font-size:14.5px;line-height:1.3}
 .pa-step p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-muted);max-width:22ch}
 .pa-loop{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 0;font-size:13.5px;font-weight:600;color:var(--ink-muted)}
-.pa-loop svg{width:17px;height:17px;color:var(--ink);animation:paspin 6s linear infinite}
+.pa-loop svg{width:17px;height:17px;color:var(--ink);animation:paspin 1ms both}
 @keyframes paspin{to{transform:rotate(360deg)}}
 @media (max-width:900px){.pa-line{display:none}.pa-steps{grid-template-columns:1fr;gap:0}.pa-step{grid-template-columns:46px 1fr;grid-template-areas:"dot day" "dot b" "dot p";justify-items:start;text-align:start;column-gap:14px;row-gap:2px;padding-bottom:18px;position:relative}.pa-step:not(:last-child)::before{content:"";position:absolute;inset-inline-start:22px;top:50px;bottom:0;width:2px;background:var(--line-strong)}.pa-dot{grid-area:dot}.pa-day{grid-area:day}.pa-step b{grid-area:b}.pa-step p{grid-area:p;max-width:none}}
 @media (prefers-reduced-motion:reduce){.ps-t{opacity:1!important;transform:none!important}.pa-loop svg{animation:none}}

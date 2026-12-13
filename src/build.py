@@ -121,6 +121,8 @@ UI = {
         "from-webinar": ("From a webinar", "Live sessions and recorded demos"),
         "footer_blurb": "What you say, set in stone. A GEO, SEO and content studio: one source becomes a month of pages that AI engines quote and search engines rank.",
         "footer_place": "Based in Fès, Morocco. Working with clients worldwide.",
+        "fes_time": "Local time in Fès",
+        "slots": "New client slots open this month",
         "col_product": "Product",
         "col_solutions": "Solutions",
         "col_resources": "Resources",
@@ -159,7 +161,6 @@ UI = {
         "nl_ok": "You are on the list. Check your inbox to confirm.",
         "nl_err": "That did not send. Check your connection and try again.",
         "nl_close": "Close",
-        "nl_slide_title": "Get the next teardown",
     },
     "fr": {
         "skip": "Aller au contenu principal",
@@ -192,6 +193,8 @@ UI = {
         "from-webinar": ("À partir d'un webinaire", "Sessions live et démos enregistrées"),
         "footer_blurb": "Ce que vous dites, gravé dans la pierre. Un studio GEO, SEO et contenu : une source devient un mois de pages que les moteurs d'IA citent et que la recherche classe.",
         "footer_place": "Basé à Fès, au Maroc. Clients dans le monde entier.",
+        "fes_time": "Heure locale à Fès",
+        "slots": "Places clients ouvertes ce mois-ci",
         "col_product": "Offre",
         "col_solutions": "Solutions",
         "col_resources": "Ressources",
@@ -230,7 +233,6 @@ UI = {
         "nl_ok": "Vous êtes inscrit. Vérifiez votre boîte de réception pour confirmer.",
         "nl_err": "L'envoi a échoué. Vérifiez votre connexion et réessayez.",
         "nl_close": "Fermer",
-        "nl_slide_title": "Recevoir la prochaine analyse",
     },
 }
 
@@ -423,6 +425,7 @@ def header(lang, pid):
     mobile_langs = f'<div class="mobile-langs">{lang_links(lang, pid, True)}</div>' if len(available(pid)) > 1 else ""
     mobile_login = f'<a class="btn btn-outline" href="{url(lang, "login")}">{t["login"]}</a>' if exists(lang, "login") else ""
     return f'''<a class="skip-link" href="#main">{t["skip"]}</a>
+<div class="thread" data-thread aria-hidden="true"></div>
 <header class="site-header" data-header>
 <nav class="nav-pill" aria-label="{t["nav_label"]}">
 <a class="brand" href="{url(lang, "home")}" aria-label="Echolith">{LOGO}{WORDMARK}</a>
@@ -549,6 +552,15 @@ def footer_lang(lang, pid, t):
     return f'<nav class="footer-lang" aria-label="{t["language"]}">{lang_links(lang, pid)}</nav>'
 
 
+STUDIO = json.loads((DATA_DIR / "studio.json").read_text(encoding="utf-8"))
+
+
+def studio_line(t):
+    if not STUDIO.get("updated"):
+        return ""
+    return f'<p class="ambient-line" data-studio data-updated="{STUDIO["updated"]}" hidden>{t["slots"]}: <strong>{int(STUDIO["slotsOpen"])}</strong></p>'
+
+
 def footer(lang, pid="home"):
     t = UI[lang]
 
@@ -569,6 +581,7 @@ def footer(lang, pid="home"):
 <div class="footer-nl">{newsletter_block(lang, "footer", "footer")}</div>
 <div class="footer-grid">
 <div class="footer-brand"><a class="brand" href="{url(lang, "home")}" aria-label="Echolith">{LOGO}{WORDMARK_USE}</a><p>{t["footer_blurb"]}</p><p>{t["footer_place"]}</p>
+<p class="ambient-line" data-fes hidden>{t["fes_time"]} <time data-fes-clock></time></p>{studio_line(t)}
 <p><a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a></p>
 <p><a class="text-link" href="{book_href(lang)}" {BOOK_ATTRS} data-track="footer-book">{t["book"]}</a></p>
 <p><a class="text-link" href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a></p></div>
@@ -1015,14 +1028,6 @@ def newsletter_block(lang, pid, place):
     if place == "footer":
         return f'<div class="nl-block glass">{inner}</div>'
     return f'<section class="nl-block glass" aria-labelledby="nl-title-{place}">{inner}</section>'
-
-
-def newsletter_slide(lang, pid):
-    t = UI[lang]
-    return (
-        f'<aside class="nl-slide glass" data-slide hidden aria-labelledby="nl-slide-title"><button class="nl-close" type="button" data-slide-close aria-label="{t["nl_close"]}">{icon("x")}</button>'
-        f'<h2 id="nl-slide-title">{t["nl_slide_title"]}</h2><p>{t["nl_text"]}</p>{newsletter_form(lang, pid, "slide")}</aside>'
-    )
 
 
 AUDIT_FORM = {

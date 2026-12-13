@@ -15,9 +15,9 @@
 .tz-who{font:600 11.5px/1.4 var(--ff-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
 .tz-msg p{margin:0;color:var(--ink-muted);font-size:15.5px;line-height:1.55}
 .tz-msg p strong{color:var(--ink)}
-.tz-typed{display:grid;gap:8px;animation:tzwipe 1.4s steps(28) forwards}
+.tz-typed{display:grid;gap:8px;animation:tzwipe 1ms both}
 .tz-caption{margin:0;color:var(--ink-muted);font-size:13px}
-.tz-punch{margin:0;font:600 clamp(18px,2.2vw,24px)/1.35 var(--ff-body);color:var(--ink);animation:tzfade var(--dur-base) var(--ease-out) 1.5s both}
+.tz-punch{margin:0;font:600 clamp(18px,2.2vw,24px)/1.35 var(--ff-body);color:var(--ink);animation:tzfade 1ms both}
 .tz-skip{justify-self:start;padding:0;border:0;background:none;color:var(--ink-muted);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 .tz-pane.is-skipped .tz-typed,.tz-pane.is-skipped .tz-punch{animation:none}
 .tz-pane.is-skipped .tz-skip{display:none}

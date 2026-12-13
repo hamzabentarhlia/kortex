@@ -28,3 +28,5 @@ mark.et-k-q,.et-legend .et-k-q{font-weight:600;outline:1px solid var(--line-stro
 .et-next{display:grid;gap:18px;margin-top:22px}
 .et-next .card h3{margin:8px 0 10px}
 @media (max-width:640px){.et-c{grid-template-columns:1fr}.et-c span:last-child{grid-column:1}.et-st{grid-row:auto}.et-count{margin-left:0}}
+.et-echo{position:relative;margin:0 0 12px;font:400 clamp(1.25rem,1rem + 1vw,1.75rem)/1.2 var(--ff-display);color:var(--ink)}
+.et-echo::after{content:attr(data-g);position:absolute;inset:0;opacity:0;pointer-events:none;animation:echo-ghost 1.6s var(--ease-out) 200ms both}

@@ -11,13 +11,13 @@ SLOTS = [
 def signature(lang):
     fr = lang == "fr"
     slots = "".join(
-        f'<li class="sig-slot sig-{k}"><span class="sig-shard" aria-hidden="true"></span><b>{fr_name if fr else en_name}</b><span>{fr_d if fr else en_d}</span></li>'
-        for k, en_name, fr_name, en_d, fr_d in SLOTS
+        f'<li class="sig-slot sig-{k}" style="--s:{0.12 + i * 0.17:.2f}"><span class="sig-shard" aria-hidden="true"></span><b>{fr_name if fr else en_name}</b><span>{fr_d if fr else en_d}</span></li>'
+        for i, (k, en_name, fr_name, en_d, fr_d) in enumerate(SLOTS)
     )
     frame = '<div class="sig-frame" aria-hidden="true"><span class="sig-play"></span><span class="sig-scrub"></span></div>'
     cap = T(lang, "On the Monolith plan, one video becomes 28 or more assets. Four kinds are shown here.", "Avec l'offre Monolithe, une vidéo devient 28 contenus ou plus. Quatre types sont montrés ici.", "")
     return (
-        f'<figure class="sig" data-module="sig"><div class="sig-track"><div class="sig-stage">{frame}'
+        f'<figure class="sig" data-scrub="pin"><div class="sig-track"><div class="sig-stage">{frame}'
         f'<ol class="sig-slots">{slots}</ol></div></div><figcaption>{cap}</figcaption></figure>'
     )
 

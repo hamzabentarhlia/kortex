@@ -22,7 +22,7 @@
 @keyframes glbright{50%{filter:brightness(1.3)}}
 .gl-en{position:relative;height:440px}
 .gl-en-e{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.gl-en-e line{stroke:var(--ink-muted);stroke-width:1.5;opacity:.5;transform-box:view-box;transform-origin:50% 50%;transition:transform 1.1s var(--ease);transition-delay:calc(var(--i)*90ms + .15s);animation:glpulse 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.6s)}
+.gl-en-e line{stroke:var(--ink-muted);stroke-width:1.5;opacity:.5;transform-box:view-box;transform-origin:50% 50%;transition:transform 1.1s var(--ease);transition-delay:calc(var(--i)*90ms + .15s);animation:glpulse 1ms both;animation-delay:calc(var(--i)*.6s)}
 .js .vx:not(.is-in) .gl-en-e line{transform:scale(0)}
 .gl-en-n,.gl-en-core{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 7px;padding-inline:7px 14px;border:1px solid var(--line-strong);border-radius:var(--v-r);background:var(--surface);box-shadow:var(--v-shadow);white-space:nowrap}
 .gl-en-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--chip-bg);color:var(--ink)}
@@ -33,7 +33,7 @@
 .gl-en-core .gl-en-ic{width:44px;height:44px;border-radius:12px;background:var(--surface-2);color:var(--ink)}
 .gl-en-core .gl-en-ic .gl-i{width:22px;height:22px}
 .gl-en-core b{font-size:16px}
-.gl-en-pulse{position:absolute;inset:-1px;border:1.5px solid var(--line-strong);border-radius:inherit;animation:glring 2.8s ease-out infinite;pointer-events:none}
+.gl-en-pulse{position:absolute;inset:-1px;border:1.5px solid var(--line-strong);border-radius:inherit;animation:glring 1ms both;pointer-events:none}
 .gl-en-l{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;padding:2px 9px;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);font:500 11.5px/1.5 var(--ff-body);color:var(--ink-muted);white-space:nowrap}
 .gl-tp{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:7px 14px;border:1px solid var(--chip-line);border-radius:var(--radius-pill);background:var(--chip-bg);color:var(--ink);font-size:14px}
 .gl-tg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
@@ -44,7 +44,7 @@
 .js .vx:not(.is-in) .gl-tc-f{transform:scaleY(0)}
 .gl-tc.is-gap{border:1.5px dashed var(--line-strong);color:var(--ink-muted)}
 .gl-tc.is-gap .gl-tc-f{display:none}
-.gl-tc.is-gap .gl-i{color:var(--ink);animation:glpulse 2.4s ease-in-out infinite;opacity:.35;animation-delay:calc(var(--i)*.2s)}
+.gl-tc.is-gap .gl-i{color:var(--ink);animation:glpulse 1ms both;opacity:.35;animation-delay:calc(var(--i)*.2s)}
 .gl-tm{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:20px 0 12px;font-size:13px}
 .gl-tm-k{font-weight:600;color:var(--ink-muted)}
 .gl-tm-t{position:relative;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
@@ -67,7 +67,7 @@
 .gl-cr-op{align-self:center;font:600 20px var(--ff-body);color:var(--ink-muted)}
 .gl-cr-dots{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:340px;margin-bottom:14px}
 .gl-cr-dots i{aspect-ratio:1;border-radius:50%;border:1.5px dashed var(--ink-muted)}
-.gl-cr-dots .is-hit{border:0;background:var(--surface-2);box-shadow:none;animation:glbright 2.6s ease-in-out infinite}
+.gl-cr-dots .is-hit{border:0;background:var(--surface-2);box-shadow:none;animation:glbright 1ms both}
 .gl-sc{position:relative}
 .gl-sc-row{display:grid;grid-template-columns:minmax(0,1fr) 232px;align-items:stretch;column-gap:30px}
 .gl-sc-tag{align-self:center}
@@ -94,10 +94,10 @@
 .gl-fig .gl-sc-tag code{padding:0;background:none;font:600 12px var(--ff-mono);color:var(--ink);word-break:normal;white-space:nowrap}
 .gl-sc-tag small{font-size:11.5px;color:var(--ink-muted)}
 .gl-sc-scan{position:absolute;inset-block:0;inset-inline-start:0;width:calc(100% - 262px);border-radius:16px;overflow:hidden;z-index:1;pointer-events:none}
-.gl-sc-scan::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--surface-2) 16%,transparent) 8%,transparent 16%);animation:glscan 5s var(--ease) infinite}
+.gl-sc-scan::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--surface-2) 16%,transparent) 8%,transparent 16%);animation:glscan 1ms both}
 @keyframes glscan{from{transform:translateY(-18%)}to{transform:translateY(100%)}}
 .gl-af{display:grid;gap:16px}
-.gl-af-lift{position:relative;justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;padding-inline:8px 16px;border:1px solid var(--chip-line);border-radius:var(--radius-pill);background:var(--chip-bg);color:var(--ink);font-weight:600;font-size:13.5px;box-shadow:var(--v-glow);animation:glfloat 4s ease-in-out infinite}
+.gl-af-lift{position:relative;justify-self:center;display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;padding-inline:8px 16px;border:1px solid var(--chip-line);border-radius:var(--radius-pill);background:var(--chip-bg);color:var(--ink);font-weight:600;font-size:13.5px;box-shadow:var(--v-glow);animation:glfloat 1ms both}
 .gl-af-lift::after{content:"";position:absolute;top:100%;left:50%;height:16px;border-left:1.5px dashed var(--line-strong)}
 .gl-af-qm{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface-2);color:var(--ink)}
 .gl-af-qm .gl-i{width:15px;height:15px}
@@ -109,7 +109,7 @@
 .gl-af-l.is-a{--a:0%;--b:9%;min-height:136px;background:linear-gradient(180deg,var(--surface-2),var(--surface-2));color:var(--ink)}
 .gl-af-l.is-a small{color:var(--ink)}
 .gl-af-q{font-size:clamp(15px,1.8vw,18px);font-weight:600;line-height:1.4}
-.gl-af-l.is-a::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,color-mix(in srgb,var(--surface) 40%,transparent) 50%,transparent 65%);animation:glsheen 4.5s var(--ease) infinite 1.4s}
+.gl-af-l.is-a::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,color-mix(in srgb,var(--surface) 40%,transparent) 50%,transparent 65%);animation:glsheen 1ms both}
 .gl-af-l.is-b{--a:10%;--b:19%;background:color-mix(in srgb,var(--surface-2) 20%,var(--surface))}
 .gl-af-l.is-c{--a:20%;--b:29%;padding-inline:30%;background:color-mix(in srgb,var(--surface-2) 8%,var(--surface))}
 .gl-gs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
@@ -123,12 +123,12 @@
 .gl-gs-c.is-off{border-style:dashed;background:none}
 .gl-gs-links{width:100%;height:64px}
 .gl-gs-links path{fill:none;stroke:var(--ink-muted);stroke-width:1.5;vector-effect:non-scaling-stroke;opacity:.6}
-.gl-gs-links .is-hl{stroke:var(--ink-muted);stroke-width:2.5;opacity:.6;animation:glpulse 2.2s ease-in-out infinite}
+.gl-gs-links .is-hl{stroke:var(--ink-muted);stroke-width:2.5;opacity:.6;animation:glpulse 1ms both}
 .gl-gs-links .is-off{stroke-dasharray:3 6;opacity:.35}
 [dir=rtl] .gl-gs-links{transform:scaleX(-1)}
 .gl-ga{display:grid;gap:10px;max-width:580px;margin:0 auto;padding:16px 18px;border:1px solid var(--chip-line);border-radius:var(--v-r-lg);background:var(--surface);box-shadow:var(--v-glow),var(--v-shadow)}
 .gl-ga-h{display:flex;justify-content:space-between;align-items:center}
-.gl-ga-sp{color:var(--ink);animation:glbright 3s ease-in-out infinite}
+.gl-ga-sp{color:var(--ink);animation:glbright 1ms both}
 .gl-ga-q{display:flex;gap:9px;align-items:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-weight:600;font-size:14px}
 .gl-ga-q .gl-i,.gl-ae-q .gl-i,.gl-ao-q .gl-i,.gl-se-bar .gl-i{width:16px;height:16px;margin-top:2px;color:var(--ink-muted)}
 .gl-ga-p{font-size:14.5px;line-height:1.55;color:var(--ink)}
@@ -148,7 +148,7 @@
 .gl-ae-k{display:grid;gap:5px;width:78%}
 .gl-ae-k i{height:5px;width:var(--w,100%);border-radius:3px;background:var(--line-strong)}
 .gl-ae-w{display:flex;align-items:center;gap:4px;height:18px}
-.gl-ae-w i{width:3px;height:18px;border-radius:2px;background:var(--surface-2);transform:scaleY(.55);animation:glwave 1.1s ease-in-out infinite}
+.gl-ae-w i{width:3px;height:18px;border-radius:2px;background:var(--surface-2);transform:scaleY(.55);animation:glwave 1ms both}
 .gl-ae-w i:nth-child(2){animation-delay:.15s}.gl-ae-w i:nth-child(3){animation-delay:.3s}.gl-ae-w i:nth-child(4){animation-delay:.45s}.gl-ae-w i:nth-child(5){animation-delay:.6s}
 @keyframes glwave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 .gl-se{display:grid;grid-template-columns:220px 1fr;gap:22px;align-items:start}
@@ -173,13 +173,13 @@
 .gl-se-p i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--line-strong)}
 .gl-se-p .is-f{background:var(--surface-2);border-color:var(--line-strong)}
 .gl-se-r.is-hl{background:var(--chip-bg)}
-.gl-se-r.is-hl::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--surface-2);animation:glpulse 2.4s ease-in-out infinite;opacity:.4}
+.gl-se-r.is-hl::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:var(--surface-2);animation:glpulse 1ms both;opacity:.4}
 .gl-se-r.is-hl .gl-se-n,.gl-se-r.is-hl small{color:var(--ink);font-weight:700}
 .gl-aio .vx-browser-body{padding:16px}
 .gl-ao{display:grid;gap:12px}
 .gl-ao-q{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);font-weight:600;font-size:14px}
 .gl-ao-ov{position:relative;overflow:hidden;padding:16px;border:1px solid var(--chip-line);border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--surface-2) 12%,var(--surface)),var(--surface) 70%);box-shadow:var(--v-glow)}
-.gl-ao-sh{position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,color-mix(in srgb,var(--surface-2) 14%,transparent) 50%,transparent 60%);animation:glsheen 5s var(--ease) infinite;pointer-events:none}
+.gl-ao-sh{position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,color-mix(in srgb,var(--surface-2) 14%,transparent) 50%,transparent 60%);animation:glsheen 1ms both;pointer-events:none}
 .gl-ao-oh{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:14px;color:var(--ink)}
 .gl-ao-b{position:relative;display:grid;grid-template-columns:1fr 210px;gap:16px}
 .gl-ao-txt{display:grid;gap:8px;align-content:start}
@@ -205,7 +205,7 @@
 .gl-lf-b{padding:10px 0!important;font:500 12.5px/1.55 var(--ff-mono)}
 :lang(ar) .gl-lf-b{font-family:var(--ff-body)}
 .gl-lf-b li{position:relative;display:grid;grid-template-columns:30px 1fr;gap:12px;min-height:26px;padding:2px 14px 2px 0;padding-inline:0 14px}
-.gl-lf-b li::before{content:"";position:absolute;inset:0;z-index:0;background:var(--chip-bg);border-inline-start:2px solid var(--line-strong);opacity:0;animation:glread 9s linear infinite;animation-delay:calc(var(--i)*1.1s + 1.2s)}
+.gl-lf-b li::before{content:"";position:absolute;inset:0;z-index:0;background:var(--chip-bg);border-inline-start:2px solid var(--line-strong);opacity:0;animation:glread 1ms both;animation-delay:calc(var(--i)*1.1s + 1.2s)}
 @keyframes glread{0%,1%{opacity:0}3%,11%{opacity:1}13%,100%{opacity:0}}
 .gl-lf-b li>span{position:relative;z-index:1}
 .gl-lt-n{color:var(--ink-muted);text-align:end}
@@ -214,7 +214,7 @@
 .gl-lt-m{color:var(--ink-muted)}
 .gl-lt-u{overflow-wrap:anywhere}
 .gl-lr{display:grid;gap:14px;justify-items:start}
-.gl-lr-ar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--chip-line);background:var(--chip-bg);color:var(--ink);animation:glnudge 2.4s ease-in-out infinite}
+.gl-lr-ar{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--chip-line);background:var(--chip-bg);color:var(--ink);animation:glnudge 1ms both}
 [dir=rtl] .gl-lr-ar .gl-i{transform:scaleX(-1)}
 @keyframes glnudge{50%{translate:6px 0}}
 [dir=rtl] .gl-lr-ar{animation-name:glnudger}
@@ -225,12 +225,12 @@
 [data-v=glossary-sky]{height:100%}
 @media (min-width:1040px){.page-hero:has([data-v=glossary-sky]){min-height:520px;display:flex;align-items:center}.page-hero:has([data-v=glossary-sky])>.wrap{width:100%}}
 .gl-sk{position:absolute;inset:0;overflow:hidden}
-.gl-sk-d{position:absolute;inset:4% 0 4% 0;animation:gldrift 40s ease-in-out infinite alternate}
+.gl-sk-d{position:absolute;inset:4% 0 4% 0;animation:gldrift 1ms both}
 @keyframes gldrift{to{transform:translate(-2%,3%) rotate(-1deg)}}
 .gl-sk svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.gl-sk line{stroke:var(--ink-muted);stroke-width:1;opacity:.3;animation:gltw 7s ease-in-out infinite;animation-delay:calc(var(--i)*-.9s)}
+.gl-sk line{stroke:var(--ink-muted);stroke-width:1;opacity:.3;animation:gltw 1ms both;animation-delay:calc(var(--i)*-.9s)}
 @keyframes gltw{50%{opacity:.7}}
-.gl-sk-n{position:absolute;left:var(--x);top:var(--y);width:0;height:0;animation:glbob 9s ease-in-out infinite;animation-delay:calc(var(--i)*-1.3s)}
+.gl-sk-n{position:absolute;left:var(--x);top:var(--y);width:0;height:0;animation:glbob 1ms both;animation-delay:calc(var(--i)*-1.3s)}
 @keyframes glbob{50%{transform:translateY(-7px)}}
 .gl-sk-n i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--surface-2);box-shadow:0 0 0 4px color-mix(in srgb,var(--line-strong) 18%,transparent)}
 .gl-sk-n b{position:absolute;left:14px;top:0;translate:0 -50%;padding:3px 10px;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);font:600 13px/1.4 var(--ff-body);color:var(--ink-muted);white-space:nowrap}

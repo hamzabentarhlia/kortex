@@ -9,7 +9,7 @@
 .sd-vid .vid-btn{width:44px;height:44px;top:8px;right:8px}
 .js .vx .sd-row[data-fan].is-ready .sd{transform:translate(var(--fx,0px),var(--fy,0px)) rotate(var(--fr,0deg));transition:opacity .3s var(--ease),transform 1s var(--ease-out);transition-delay:0s,calc(380ms + var(--fi,0) * 80ms)}
 .js .vx.is-in .sd-row[data-fan].is-ready .sd{transform:none}
-.sd{display:grid;gap:9px;align-content:start;padding:15px;border:1px solid var(--line-strong);border-radius:var(--v-r);background:var(--surface);box-shadow:var(--v-shadow);font-size:13px;line-height:1.5;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .3s}
+.sd{display:grid;gap:9px;align-content:start;padding:15px;border:1px solid var(--line-strong);border-radius:var(--v-r);background:var(--surface);box-shadow:var(--v-shadow);font-size:13px;line-height:1.5;transition:transform .45s var(--ease)}
 .sd:nth-child(even){margin-top:26px}
 @media (hover:hover) and (pointer:fine){.sd:hover{transform:translateY(-6px) rotate(-.6deg);border-color:var(--chip-line);box-shadow:var(--v-glow),var(--v-shadow)}}
 .sd-k{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:650;color:var(--ink)}

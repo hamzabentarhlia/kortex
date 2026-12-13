@@ -11,7 +11,7 @@
 .vx-node-t b{font-weight:650;font-size:15px}
 .vx-node-t small{font-size:12.5px;color:var(--ink-muted)}
 .vx-beam{position:relative;display:block;height:2px;overflow:hidden;border-radius:2px;background:var(--line)}
-.vx-beam i{position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--surface-2) 40%,var(--surface-2) 60%,transparent);transform:translateX(-100%);animation:vxbeam 2.4s var(--ease) infinite}
+.vx-beam i{position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--surface-2) 40%,var(--surface-2) 60%,transparent);transform:translateX(-100%);animation:vxbeam 1ms both}
 [dir=rtl] .vx-beam i{animation-name:vxbeamr}
 @keyframes vxbeam{to{transform:translateX(100%)}}
 @keyframes vxbeamr{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
@@ -95,7 +95,7 @@
 @media (hover:hover) and (pointer:fine){.vx [data-tip]{position:relative}.vx [data-tip]::after{content:attr(data-tip);position:absolute;inset-inline-start:50%;bottom:calc(100% + 8px);z-index:5;width:max-content;max-width:220px;padding:7px 10px;border-radius:10px;background:var(--ink);color:var(--bg);font:500 12px/1.35 var(--ff-body);opacity:0;transform:translate(-50%,4px);pointer-events:none;transition:opacity .2s,transform .2s}[dir=rtl] .vx [data-tip]::after{transform:translate(50%,4px)}.vx [data-tip]:hover::after,.vx [data-tip]:focus-visible::after{opacity:1;transform:translate(-50%,0)}[dir=rtl] .vx [data-tip]:hover::after{transform:translate(50%,0)}}
 @media (prefers-reduced-motion:reduce){.js .vx .st,.js .vx .pop{opacity:1;transform:none}.js .vx .vx-wipe{transform:none}.vg-needle{transform:rotate(var(--deg))!important}.vb-track i{transform:scaleX(var(--s))!important}.vd-ring svg{transform:none!important;opacity:1!important}.vx-beam i{display:none}}
 [data-type]{position:relative}
-.is-typing::after{content:"";position:absolute;inset:-2px -4px;border-radius:6px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface-2) 22%,transparent),transparent);transform:translateX(-100%);animation:vxsweep 1.1s var(--ease) var(--type-delay,300ms) both;pointer-events:none}
+.is-typing::after{content:"";position:absolute;inset:-2px -4px;border-radius:6px;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--surface-2) 22%,transparent),transparent);transform:translateX(-100%);animation:vxsweep 1ms both;pointer-events:none}
 [dir=rtl] .is-typing::after{animation-name:vxsweepr}
 @keyframes vxsweep{to{transform:translateX(100%);opacity:0}}
 @keyframes vxsweepr{from{transform:translateX(100%)}to{transform:translateX(-100%);opacity:0}}

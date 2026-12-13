@@ -29,6 +29,8 @@ export function init(nav) {
   };
 
   const io = new IntersectionObserver(sync, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  let queued = false;
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; sync(); }); } }, { passive: true });
   pairs.forEach((p) => io.observe(p.t));
   if (hero) io.observe(hero);
   if (stop) io.observe(stop);
