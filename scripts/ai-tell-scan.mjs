@@ -23,6 +23,27 @@ const rel = (f) => "/" + relative(root, f).replace(/\\/g, "/");
 const fail = (f, id, msg) => fails.push(`${id} ${rel(f)} ${msg}`);
 const warn = (f, id, msg) => warns.push(`${id} ${rel(f)} ${msg}`);
 
+const imageryDoc = join(root, "docs/media/IMAGERY.md");
+const imagery = existsSync(imageryDoc) ? [...readFileSync(imageryDoc, "utf8").matchAll(/`\/?((?:media|assets)\/[^`\s]+)`/g)].map((m) => m[1]) : [];
+const listed = (u) => {
+  const p = u.replace(/^https?:\/\/[^/]+/, "").replace(/^\//, "").split(/[?#]/)[0];
+  return imagery.some((e) => (e.endsWith("*") ? p.startsWith(e.slice(0, -1)) : p === e));
+};
+const imgPaths = (src) => {
+  const out = [];
+  for (const m of src.matchAll(/<(?:img|source)\b[^>]*>/gi)) {
+    for (const a of m[0].matchAll(/\b(src|srcset)=["']([^"']+)["']/gi)) {
+      if (/^data:/.test(a[2])) continue;
+      if (/^<source/i.test(m[0]) && a[1].toLowerCase() === "src") continue;
+      for (const part of a[1].toLowerCase() === "srcset" ? a[2].split(",") : [a[2]]) {
+        const u = part.trim().split(/\s+/)[0];
+        if (u && /\.(avif|webp|jpe?g|png|gif|svg)$/i.test(u.split(/[?#]/)[0])) out.push(u);
+      }
+    }
+  }
+  return out;
+};
+
 const bannedPhrases = [
   "ai-powered", "supercharge", "unlock the", "elevate your", "seamless", "robust", "game-changer",
   "game changer", "cutting-edge", "revolutionize", "leverage", "delve", "in today's", "fast-paced",
@@ -247,6 +268,7 @@ for (const f of html) {
   if (/fonts\.googleapis\.com/i.test(src)) warn(f, "T02", "Google Fonts request; self-host instead");
   for (const m of src.matchAll(/<link[^>]+fonts\.googleapis\.com[^>]*>/gi)) for (const b of bannedFonts) if (new RegExp(`family=${b.replace(/ /g, "\\+")}[:&"]`, "i").test(m[0])) fail(f, "T02", `banned font ${b}`);
   for (const m of src.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)) checkCss(f, m[1]);
+  for (const u of new Set(imgPaths(src))) if (!listed(u)) fail(f, "T07", `image ${u} is not listed in docs/media/IMAGERY.md`);
 }
 
 for (const f of css) checkCss(f, readFileSync(f, "utf8"));

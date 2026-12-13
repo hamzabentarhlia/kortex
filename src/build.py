@@ -526,6 +526,66 @@ def band(lang, slot):
     return f'<div class="vid-band" data-band>{inner}</div>' if inner else ""
 
 
+IMG_CONF = json.loads((DATA_DIR / "imagery.json").read_text(encoding="utf-8"))
+IMAGES = {e["name"]: e for e in IMG_CONF["images"]}
+IMG_DIR = OUT / "media" / "images"
+IMG_INDEX = json.loads((IMG_DIR / "index.json").read_text(encoding="utf-8")) if (IMG_DIR / "index.json").exists() else {}
+IMG_FOCAL = json.loads((IMG_DIR / "focal.json").read_text(encoding="utf-8")) if (IMG_DIR / "focal.json").exists() else {}
+BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="
+COVER_POOL = ["sand-pour", "amphitheatre-water", "courtyard-line"]
+
+
+def img_ready(name, crop):
+    return crop in IMG_INDEX.get(name, {}).get("crops", {})
+
+
+def pic(lang, name, crop, sizes, cls="", eager=False, deco=False, mobile=None, only=None):
+    if not img_ready(name, crop):
+        return ""
+    e = IMAGES[name]
+    c = IMG_INDEX[name]["crops"][crop]
+    rw, rh = (int(x) for x in crop.split("x"))
+    groups = []
+    if mobile and img_ready(mobile[0], mobile[1]):
+        groups.append((mobile[0], mobile[1], IMG_INDEX[mobile[0]]["crops"][mobile[1]], f"(max-width: {mobile[2]}px)"))
+    groups.append((name, crop, c, ""))
+    sources = []
+    for n, cr, cd, wq in groups:
+        for ext in ("avif", "webp"):
+            for v in sorted((x for x in cd["lqip"] if not only or x in only), key=lambda v: v != "light"):
+                ws = [w for w in cd["widths"] if ext == "avif" or w <= 1024]
+                media = (wq + " and " if wq else "") + f"(prefers-color-scheme: {v})"
+                dw = f' data-w="{wq}"' if wq else ""
+                srcset = ", ".join(f"/media/images/{n}-{cr}-{v}-{w}.{ext} {w}w" for w in ws)
+                sources.append(f'<source type="image/{ext}" data-m="{v}"{dw} media="{media}" srcset="{srcset}" sizes="{sizes}">')
+    variants = [v for v in c["lqip"] if not only or v in only]
+    fallback = f"/media/images/{name}-{crop}-dark-{c['jpeg']}.jpg" if "light" in variants else BLANK_GIF
+    w = c["widths"][-1]
+    h = round(w * rh / rw)
+    alt = "" if deco else e.get(f"alt_{lang}") or e.get("alt_en", "")
+    load = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+    fx, fy = IMG_FOCAL.get(name, [0.5, 0.5])
+    lq_d = c["lqip"].get("dark", "")
+    lq_l = c["lqip"].get("light", lq_d)
+    style = f"--fx:{fx * 100:.0f}%;--fy:{fy * 100:.0f}%;--ar:{rw}/{rh};--lq-l:url({lq_l});--lq-d:url({lq_d})"
+    hide = ' aria-hidden="true"' if deco else ""
+    donly = " im-dark-only" if variants == ["dark"] else ""
+    tag = f'<img src="{fallback}" width="{w}" height="{h}" alt="{html.escape(alt, quote=True)}" sizes="{sizes}" {load}>'
+    after = "<script>window.kxPic&&kxPic()</script>" if eager else ""
+    lp = e.get("loop")
+    loopv = video(lang, lp, "vid-loop", "hero") if lp and lp in VIDEOS and (OUT / "media" / "video" / f"{lp}-poster.jpg").exists() else ""
+    return f'<figure class="im{donly}{" " + cls if cls else ""}" style="{style}" data-im="{name}"{hide}><picture>{"".join(sources)}{tag}</picture>{loopv}</figure>{after}'
+
+
+def img_macro(lang, spec):
+    parts = spec.split("|")
+    name, crop = parts[0], parts[1]
+    sizes = parts[2] if len(parts) > 2 and parts[2] else "(max-width: 900px) 100vw, 50vw"
+    cls = parts[3] if len(parts) > 3 else ""
+    flags = parts[4] if len(parts) > 4 else ""
+    return pic(lang, name, crop, sizes, cls, eager="eager" in flags, deco="deco" in flags)
+
+
 EXPLAINER = json.loads((DATA_DIR / "explainer.json").read_text(encoding="utf-8"))
 XP_TEXT = {
     "en": {"eyebrow": "Founder explainer", "title": "How Echolith works, in Hamza's words", "lead": "A short video from the founder, with captions in English and French, chapters and the full transcript on this page.", "week": "Recording this week", "prep": "In preparation", "pending": "The video is not recorded yet. It will cover these five points, in this order.", "chapters": "Chapters", "transcript": "Transcript", "en": "English", "fr": "French", "alt": "Hamza Bentarhlia, founder of Echolith, explains how the studio works"},
@@ -1247,6 +1307,7 @@ def cta_band(lang, invert=False, has_audit=False):
     second = f'<a class="btn btn-ghost" href="{url(lang, "audit")}" data-track="band-audit">{t["band_audit"]}</a>' if exists(lang, "audit") and not has_audit else (f'<a class="btn btn-ghost" href="{url(lang, "pricing")}" data-track="band-pricing">{t["see_pricing"]}</a>' if exists(lang, "pricing") else "")
     return f'''<section class="cta-band{" band-invert" if invert else ""}" aria-labelledby="cta-band-title">
 <div class="wrap">
+{pic(lang, "rotunda-pool", "21x9", "(max-width: 1100px) 92vw, 1040px", "im-cta", deco=True)}
 <span class="eyebrow">{t["cta_kicker"]}</span>
 <h2 id="cta-band-title">{t["cta_title"]}</h2>
 <p>{t["cta_text"]}</p>
@@ -1998,7 +2059,12 @@ def article_wrap(lang, pid, meta, body):
         )
         related = f'<section class="section" aria-labelledby="related-title"><div class="wrap"><h2 id="related-title" class="kicker" style="margin-bottom:20px">{t["related"]}</h2><div class="grid grid-3">{cards}</div></div></section>'
     kicker = meta.get("kicker", hub_label)
-    cover_block = f'<div class="article-cover glass" data-anim>{art.cover_svg(pid)}</div>' if hub == "blog" else ""
+    cover_block = ""
+    if hub == "blog":
+        order = sorted(c[0] for c in children(lang, hub))
+        cname = COVER_POOL[order.index(pid) % len(COVER_POOL)] if pid in order else COVER_POOL[0]
+        cover_block = f'<div class="article-cover" data-anim>{pic(lang, cname, "3x2", "(max-width: 900px) 92vw, 760px", "im-cover", eager=True, deco=True)}</div>'
+
     crumbs = f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{url(lang, hub)}">{hub_label}</a></nav>' if "/" in pid and exists(lang, hub) else ""
     return f'''<article>
 <header class="page-hero article-hero"><div class="wrap narrow">
@@ -2214,7 +2280,7 @@ def head(lang, pid, meta, body, critical, css_v, js_v):
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
-<script>(function(d){{d.classList.add("js");try{{var t=localStorage.getItem("kx-theme");if(t==="light"||t==="dark")d.dataset.theme=t}}catch(e){{}}try{{if(sessionStorage.getItem("kx-in"))d.classList.add("no-entry");else sessionStorage.setItem("kx-in","1")}}catch(e){{}}}})(document.documentElement)</script>
+<script>(function(d){{d.classList.add("js");try{{var t=localStorage.getItem("kx-theme");if(t==="light"||t==="dark")d.dataset.theme=t}}catch(e){{}}window.kxPic=function(){{var m=d.dataset.theme;document.querySelectorAll("source[data-m]").forEach(function(s){{var w=s.dataset.w||"",q=m?(s.dataset.m===m?(w||"all"):"not all"):((w?w+" and ":"")+"(prefers-color-scheme: "+s.dataset.m+")");if(s.media!==q)s.media=q}})}};try{{if(sessionStorage.getItem("kx-in"))d.classList.add("no-entry");else sessionStorage.setItem("kx-in","1")}}catch(e){{}}}})(document.documentElement)</script>
 {preload}
 <style>{critical}</style>
 <link rel="preload" href="/assets/css/site.css?v={css_v}" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -2299,6 +2365,7 @@ def decorate(body, pid, meta, lang):
     body = re.sub(r"\{\{v:([a-z0-9-]+)\}\}", lambda m: visuals.render(m.group(1), lang), body)
     body = re.sub(r"\{\{video:([a-z0-9{}-]+)(?:\|([a-z0-9 -]*))?(?:\|([a-z]+))?\}\}", lambda m: video(lang, m.group(1).replace("{lang}", lang), m.group(2) or "", m.group(3) or ""), body)
     body = re.sub(r"\{\{band:([a-z0-9{}-]+)\}\}", lambda m: band(lang, m.group(1)), body)
+    body = re.sub(r"\{\{img:([^}]+)\}\}", lambda m: img_macro(lang, m.group(1)), body)
     body = re.sub(r"\{\{slot:([a-z0-9-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: photo_slot(lang, m.group(1), m.group(2) or ""), body)
     body = re.sub(r"\{\{video:([a-z0-9-]+)(?:\|([a-z0-9 -]*))?(?:\|([a-z]+))?\}\}", lambda m: video(lang, m.group(1).replace("{lang}", lang), m.group(2) or "", m.group(3) or ""), body)
     body = re.sub(r"\{\{slot:([a-z0-9-]+)(?:\|([a-z0-9 -]+))?\}\}", lambda m: photo_slot(lang, m.group(1), m.group(2) or ""), body)
@@ -2318,7 +2385,11 @@ def decorate(body, pid, meta, lang):
         if meta.get("case") == "sentence":
             copy = re.sub(r'(<h1[^>]*class="display)', r"\1 display-sentence", copy, count=1)
         kind = meta.get("hero", "")
-        panel = inline or (visuals.render(vis, lang) if vis else "")
+        if vis.startswith("img:"):
+            _, iname, icrop = vis.split(":")
+            panel = pic(lang, iname, icrop, "(max-width: 900px) 92vw, 44vw", "hero-im", eager=True)
+        else:
+            panel = inline or (visuals.render(vis, lang) if vis else "")
         section = head.group(0)
         if kind in HERO_KINDS and panel:
             section = section.replace('class="page-hero', f'class="page-hero hero-{kind}', 1)
@@ -2391,9 +2462,12 @@ LEAD_VIDEO = {"audit": "report-{lang}", "echo-test": "echo-{lang}", "glossary": 
 LEAD_BAND = {"pricing": "film-saffron", "proof": "film-dust", "case-studies": "film-relief", "audit": "film-fountain", "contact": "film-cedar-door", "resources": "film-loom", "how-it-works": "film-plaster", **{p: "film-dusk-keys" for p in SOLUTION_PIDS}}
 
 
+LEAD_IMAGE = {"how-it-works": "{{img:arcade-channel|21x9|100vw|im-bleed|deco}}"}
+
+
 def lead_media(body, lang, pid):
     lead = f'<div class="vid-lead"><div class="wrap">{{{{video:{LEAD_VIDEO[pid]}|vid-lead-v}}}}</div></div>' if pid in LEAD_VIDEO else ""
-    bandm = f"{{{{band:{LEAD_BAND[pid]}}}}}" if pid in LEAD_BAND else ""
+    bandm = LEAD_IMAGE.get(pid) or (f"{{{{band:{LEAD_BAND[pid]}}}}}" if pid in LEAD_BAND else "")
     if not lead and not bandm:
         return body
     i = body.find("</section>")
@@ -2404,6 +2478,10 @@ def render(lang, pid, critical, css_v, js_v):
     meta, body = parse_page(source_path(lang, pid))
     body = lead_media(body, lang, pid)
     body = decorate(body, pid, meta, lang)
+    if pid == "home":
+        still = '<div class="stone-still" aria-hidden="true"></div>'
+        body = body.replace(still, still + pic(lang, "pavilion-pool", "21x9", "100vw", "hero-photo", eager=True, deco=True, mobile=("spiral-dome", "9x16", 700), only=("dark",)), 1)
+        body = body.replace('<span class="sig-play"></span>', pic(lang, "spiral-dome", "16x10", "(max-width: 900px) 92vw, 40vw", "sig-im", deco=True), 1)
     if lang == "fr":
         body = re.sub(r">([^<]+)<", lambda m: ">" + fr_typo(m.group(1)) + "<", body)
         meta = {k: fr_typo(v) for k, v in meta.items()}

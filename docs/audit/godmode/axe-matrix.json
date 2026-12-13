@@ -1,219 +1,112 @@
 {
- "axe": "axe-core 4.10.3, wcag2a/aa, wcag21a/aa, best-practice; 12 pages x EN/FR x light/dark x 375/1280",
- "violations": [],
- "matrix": {
-  "screenshots": 192,
-  "console_errors": [
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 375,
-    "theme": "light",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 768,
-    "theme": "light",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 1280,
-    "theme": "light",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 1920,
-    "theme": "light",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 375,
-    "theme": "dark",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 768,
-    "theme": "dark",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 1280,
-    "theme": "dark",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 1920,
-    "theme": "dark",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 375,
-    "theme": "light",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 768,
-    "theme": "light",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 1280,
-    "theme": "light",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 1920,
-    "theme": "light",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 375,
-    "theme": "dark",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 768,
-    "theme": "dark",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 1280,
-    "theme": "dark",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 1920,
-    "theme": "dark",
-    "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
-   }
+  "console": [
+    {
+      "url": "http://localhost:8765/contact/",
+      "w": 375,
+      "theme": "light",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/contact/",
+      "w": 1280,
+      "theme": "light",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/contact/",
+      "w": 375,
+      "theme": "dark",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/contact/",
+      "w": 1280,
+      "theme": "dark",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/fr/contact/",
+      "w": 375,
+      "theme": "light",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/fr/contact/",
+      "w": 1280,
+      "theme": "light",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/fr/contact/",
+      "w": 375,
+      "theme": "dark",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/fr/contact/",
+      "w": 1280,
+      "theme": "dark",
+      "text": "Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+    }
   ],
-  "failed_requests": [
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 375,
-    "theme": "light",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 768,
-    "theme": "light",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 1280,
-    "theme": "light",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 1920,
-    "theme": "light",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 375,
-    "theme": "dark",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 768,
-    "theme": "dark",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 1280,
-    "theme": "dark",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/contact/",
-    "w": 1920,
-    "theme": "dark",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 375,
-    "theme": "light",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 768,
-    "theme": "light",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 1280,
-    "theme": "light",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 1920,
-    "theme": "light",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 375,
-    "theme": "dark",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 768,
-    "theme": "dark",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 1280,
-    "theme": "dark",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   },
-   {
-    "url": "http://localhost:8765/fr/contact/",
-    "w": 1920,
-    "theme": "dark",
-    "req": "https://app.cal.com/embed/embed.js",
-    "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
-   }
-  ]
- }
+  "failed": [
+    {
+      "url": "http://localhost:8765/contact/",
+      "w": 375,
+      "theme": "light",
+      "req": "https://app.cal.com/embed/embed.js",
+      "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/contact/",
+      "w": 1280,
+      "theme": "light",
+      "req": "https://app.cal.com/embed/embed.js",
+      "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/contact/",
+      "w": 375,
+      "theme": "dark",
+      "req": "https://app.cal.com/embed/embed.js",
+      "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/contact/",
+      "w": 1280,
+      "theme": "dark",
+      "req": "https://app.cal.com/embed/embed.js",
+      "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/fr/contact/",
+      "w": 375,
+      "theme": "light",
+      "req": "https://app.cal.com/embed/embed.js",
+      "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/fr/contact/",
+      "w": 1280,
+      "theme": "light",
+      "req": "https://app.cal.com/embed/embed.js",
+      "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/fr/contact/",
+      "w": 375,
+      "theme": "dark",
+      "req": "https://app.cal.com/embed/embed.js",
+      "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    },
+    {
+      "url": "http://localhost:8765/fr/contact/",
+      "w": 1280,
+      "theme": "dark",
+      "req": "https://app.cal.com/embed/embed.js",
+      "f": "net::ERR_TUNNEL_CONNECTION_FAILED"
+    }
+  ],
+  "axe": [],
+  "shots": 112
 }

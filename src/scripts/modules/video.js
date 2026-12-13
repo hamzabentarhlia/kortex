@@ -59,6 +59,7 @@ export function init(fig) {
   };
   new MutationObserver(apply).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', apply);
+  new MutationObserver(() => setTimeout(elect, 50)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   if (calm) {
     v.removeAttribute('autoplay');
@@ -107,7 +108,7 @@ export function init(fig) {
     btn.classList.toggle('is-paused', v.paused);
     btn.setAttribute('aria-label', v.paused ? btn.dataset.play : btn.dataset.pause);
   };
-  p.wants = () => p.ratio > 0.2 && !p.user && !document.hidden && (!hero || !hero.querySelector('.stone-gl.on')) && fig.dataset.ready !== '0' && (!band || band.classList.contains('is-revealed'));
+  p.wants = () => p.ratio > 0.2 && fig.getClientRects().length > 0 && !p.user && !document.hidden && (!hero || !hero.querySelector('.stone-gl.on')) && fig.dataset.ready !== '0' && (!band || band.classList.contains('is-revealed'));
   p.start = () => { if (v.paused) v.play().catch(() => { }); };
   p.stop = () => { if (!v.paused) v.pause(); };
   players.add(p);
