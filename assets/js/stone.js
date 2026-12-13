@@ -57,6 +57,14 @@ export function init(host) {
   if (!still && (matchMedia('(prefers-reduced-motion: reduce)').matches || saveData)) return;
   const start = () => run(host, still);
   if (still) return start();
+  if (host.querySelector('.hero-photo') && !isLight()) {
+    const wait = () => { if (!isLight()) return; mo.disconnect(); mq.removeEventListener('change', wait); start(); };
+    const mo = new MutationObserver(wait);
+    const mq = matchMedia('(prefers-color-scheme: light)');
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    mq.addEventListener('change', wait);
+    return;
+  }
   const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 300));
   if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
 }
@@ -178,11 +186,13 @@ function run(host, still) {
   }, { passive: true });
   host.addEventListener('pointerdown', (e) => { const p = toStone(e.clientX, e.clientY); spawn(p.x, p.y, 1.3, now()); kick(); }, { passive: true });
 
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting && !document.hidden; kick(); }).observe(host);
-  document.addEventListener('visibilitychange', () => { visible = !document.hidden; kick(); });
+  const shown = () => !host.querySelector('.hero-photo') || isLight();
+  let inView = true;
+  new IntersectionObserver(([en]) => { inView = en.isIntersecting; visible = inView && !document.hidden && shown(); kick(); }).observe(host);
+  document.addEventListener('visibilitychange', () => { visible = inView && !document.hidden && shown(); kick(); });
   let rt = 0;
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); kick(); }, 150); }, { passive: true });
-  const retheme = () => { const l = isLight(); if (l !== light) { light = l; bake(); kick(); } };
+  const retheme = () => { const l = isLight(); visible = inView && !document.hidden && shown(); if (l !== light) { light = l; bake(); kick(); } };
   new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: light)').addEventListener('change', retheme);
   spawn(-0.2, 0.05, 0.9, now() + 0.2);

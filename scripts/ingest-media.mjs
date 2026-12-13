@@ -35,12 +35,14 @@ Rules for every shot:
 
 How to add a shot: drop the file into \`media/incoming/\` named after its slot (for example \`media/incoming/film-dust.mp4\`), run \`node scripts/ingest-media.mjs\`, then \`python3 src/build.py\`. The script trims, loops, grades, encodes AV1 and H.264 at 1080p and 720p, writes AVIF, WebP and JPEG posters, records the file in \`media/manifest.json\` and checks the media budget (under 45 MB in total, no file over 8 MB).
 
+Loop shots (\`loop-*\`) start from one of the brand stills in \`media/incoming/images/\` (the \`still\` named in the table). Generate image-to-video from that still at 16:9, then drop the clip into \`media/incoming/\` as \`loop-hero.mp4\` and so on. After the build, the clip plays over the still in every slot that still fills, cropped to the slot by its focal point in \`media/images/focal.json\`. The still stays visible as the poster until the clip plays, and stays in place for reduced motion and Save-Data.
+
 The founder explainer uses the same folder: \`founder-explainer-en.mp4\`, \`founder-explainer-fr.mp4\`, captions as \`founder-explainer-en.vtt\` and \`founder-explainer-fr.vtt\`, chapters as \`founder-explainer-en-chapters.vtt\` and \`founder-explainer-fr-chapters.vtt\`. The about page swaps its "in preparation" state for the player, chapter list and transcript once a video and its captions exist.
 
 | # | Slot | Where it plays | Duration | Loop point | Framing | Motion | Mood |
 |---|---|---|---|---|---|---|---|
 `;
-  const rows = shotsData.shots.map((s, i) => `| ${i + 1} | \`${s.slot}\` | ${s.where} | ${s.seconds} s | cut at ${s.loop.cut.toFixed(1)} s, ${s.loop.crossfade} s crossfade into 0.0 s | ${s.framing} | ${s.motion} | ${s.mood} |`).join('\n');
+  const rows = shotsData.shots.map((s, i) => `| ${i + 1} | \`${s.slot}\`${s.still ? ` (still: \`${s.still}\`)` : ''} | ${s.where} | ${s.seconds} s | cut at ${s.loop.cut.toFixed(1)} s, ${s.loop.crossfade} s crossfade into 0.0 s | ${s.framing} | ${s.motion} | ${s.mood} |`).join('\n');
   const prompts = shotsData.shots.map((s, i) => `${i + 1}. \`${s.slot}\` (${s.seconds} s, loop at ${s.loop.cut.toFixed(1)} s): ${s.prompt}`).join('\n\n');
   writeFileSync(join(root, 'docs/media/SHOT-LIST.md'), `${head}${rows}\n\n## Text-to-video prompts (Veo, Runway, Kling)\n\nPaste as written. Each prompt carries the grade, the duration and the exclusions.\n\n${prompts}\n`);
   console.log('docs/media/SHOT-LIST.md written');
@@ -114,7 +116,7 @@ function budget() {
     if (f.startsWith('.')) return;
     const p = join(d, f);
     const s = statSync(p);
-    if (s.isDirectory()) { if (p !== incoming && p !== owner) walk(p); return; }
+    if (s.isDirectory()) { if (p !== incoming && p !== owner && p !== join(root, 'media/images')) walk(p); return; }
     total += s.size;
     if (s.size > 8 * MB) over.push(`${p.slice(root.length + 1)} ${(s.size / MB).toFixed(1)} MB`);
   });

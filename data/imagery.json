@@ -1,0 +1,246 @@
+{
+  "source": "Owner-generated with Gemini, supplied 2026-12-13",
+  "grade": {
+    "shadow": "#0D2621",
+    "highlight": "#F3EEE3",
+    "shadow_amount": 0.22,
+    "highlight_amount": 0.14,
+    "dark_ev": -0.6,
+    "vignette": 0.28
+  },
+  "excluded": [
+    {
+      "subject": "notebook, fountain pen and coffee by a zellige wall",
+      "reason": "stock-lifestyle cliché"
+    },
+    {
+      "subject": "arcade with a water channel opening to the sea",
+      "reason": "reads as a real landmark; not in the slot map"
+    },
+    {
+      "subject": "travertine courtyard with a bridge over a green pool",
+      "reason": "not in the slot map; 17 slots already filled"
+    }
+  ],
+  "images": [
+    {
+      "name": "pavilion-pool",
+      "paste": 4,
+      "subject": "travertine pavilion and infinity pool at dawn",
+      "slot": "Home hero, dark mode, desktop and tablet",
+      "stands_in_for": "stone slab over sand ripples",
+      "loop": "loop-hero",
+      "crops": {
+        "21x9": 2560
+      },
+      "full_bleed": true,
+      "alt_en": "A travertine pavilion beside a green-tiled pool that runs to the edge of a hillside at dawn.",
+      "alt_fr": "Un pavillon en travertin à côté d'un bassin carrelé de vert qui court jusqu'au bord d'une colline à l'aube.",
+      "qa": "pass: clean travertine edges and water line, no seams"
+    },
+    {
+      "name": "spiral-dome",
+      "paste": 12,
+      "subject": "spiral of stone and zellige seen from below, brass rings",
+      "slot": "Home hero on phones (dark mode), home signature frame, Open Graph cards",
+      "loop": "loop-spiral",
+      "crops": {
+        "9x16": 1024,
+        "16x10": 1600
+      },
+      "alt_en": "Rings of pale stone and green tile spiral up to a round skylight circled by brass.",
+      "alt_fr": "Des anneaux de pierre claire et de carreaux verts montent en spirale vers une verrière ronde cerclée de laiton.",
+      "qa": "pass: tread edges hold at 100%, mild noise in the oculus"
+    },
+    {
+      "name": "ripple-pool",
+      "paste": 20,
+      "subject": "ripples in a zellige-edged pool",
+      "slot": "/echo-test/ hero",
+      "loop": "loop-ripple",
+      "crops": {
+        "4x5": 1600
+      },
+      "alt_en": "Rings spread across a square pool edged with basalt and green tile, reflecting the arcade above.",
+      "alt_fr": "Des cercles s'étendent sur un bassin carré bordé de basalte et de carreaux verts, où se reflète l'arcade.",
+      "qa": "pass: ripple rings and tile grout sharp"
+    },
+    {
+      "name": "arcade-channel",
+      "paste": 19,
+      "subject": "arcade with a green water channel",
+      "slot": "/method/ full-bleed band under the hero",
+      "crops": {
+        "21x9": 2560
+      },
+      "full_bleed": true,
+      "alt_en": "A long stone arcade with a narrow channel of green-tiled water running down its centre.",
+      "alt_fr": "Une longue arcade en pierre parcourue en son centre par un étroit canal d'eau carrelé de vert.",
+      "qa": "pass: column edges clean, channel tiles regular"
+    },
+    {
+      "name": "layered-cube",
+      "paste": 9,
+      "subject": "layered stone, basalt, glass and brass cube",
+      "slot": "/pricing/ hero",
+      "crops": {
+        "1x1": 1600
+      },
+      "alt_en": "A cube built from layers of rough limestone, black basalt and green glass, separated by thin brass lines.",
+      "alt_fr": "Un cube formé de couches de calcaire brut, de basalte noir et de verre vert, séparées par de fins filets de laiton.",
+      "qa": "pass: glass layers and chisel marks hold"
+    },
+    {
+      "name": "skylight-pool",
+      "paste": 15,
+      "subject": "tall stone room, light beam on a green pool",
+      "slot": "Home engines and citation section",
+      "stands_in_for": "hanging green glass in a light beam",
+      "crops": {
+        "4x5": 1600
+      },
+      "alt_en": "A beam of light falls from a narrow skylight onto a green-tiled pool in a tall stone room.",
+      "alt_fr": "Un rai de lumière tombe d'une étroite verrière sur un bassin carrelé de vert, dans une haute salle de pierre.",
+      "qa": "pass: light shaft and tile grid clean"
+    },
+    {
+      "name": "fluted-glass",
+      "paste": 17,
+      "subject": "fluted glass blocks and a zellige tile",
+      "slot": "/proof/ hero",
+      "crops": {
+        "1x1": 1600
+      },
+      "alt_en": "Four fluted glass blocks, a green glazed tile and a stone bar on a travertine plinth.",
+      "alt_fr": "Quatre blocs de verre cannelé, un carreau émaillé vert et une barre de pierre sur un socle en travertin.",
+      "qa": "pass: flutes regular, no banding"
+    },
+    {
+      "name": "cistern-walkway",
+      "paste": 1,
+      "subject": "vaulted cistern with a stone walkway over green water",
+      "slot": "/audit/ hero",
+      "stands_in_for": "brass mobile with green crystals",
+      "crops": {
+        "16x9": 1600
+      },
+      "alt_en": "A stone walkway crosses green water between rows of columns under vaulted skylights.",
+      "alt_fr": "Une passerelle de pierre traverse une eau verte entre des rangées de colonnes, sous des voûtes percées de lumière.",
+      "qa": "pass: arches and walkway clean, deep shadows carry slight noise"
+    },
+    {
+      "name": "paper-sheets",
+      "paste": 7,
+      "subject": "handmade paper sheets and a green tile",
+      "slot": "/about/, above the story section",
+      "crops": {
+        "16x9": 1600
+      },
+      "alt_en": "Sheets of deckle-edged paper, stone bars, a green tile and a twist of brass thread on travertine.",
+      "alt_fr": "Des feuilles de papier aux bords bruts, des barres de pierre, un carreau vert et un fil de laiton sur du travertin.",
+      "qa": "pass: fibre texture reads as paper, no artefacts"
+    },
+    {
+      "name": "lens-ledge",
+      "paste": 6,
+      "subject": "camera lens on a stone ledge",
+      "slot": "/method/ steps, left of the pair",
+      "crops": {
+        "16x9": 1024
+      },
+      "alt_en": "A camera lens resting on a stone ledge beside a wall of green tile.",
+      "alt_fr": "Un objectif photo posé sur un rebord de pierre, à côté d'un mur de carreaux verts.",
+      "qa": "pass: lens rings and tile edges clean, no text on the barrel"
+    },
+    {
+      "name": "microphone-paper",
+      "paste": 5,
+      "subject": "microphone and paper on stone",
+      "slot": "/method/ steps, right of the pair",
+      "crops": {
+        "16x9": 1024
+      },
+      "alt_en": "A microphone on a brass stand next to a folded sheet of paper on a stone counter.",
+      "alt_fr": "Un micro sur un pied en laiton à côté d'une feuille de papier pliée, sur un plan de pierre.",
+      "qa": "pass: grille and brass stand clean, paper is blank"
+    },
+    {
+      "name": "rotunda-pool",
+      "paste": 16,
+      "subject": "domed stone rotunda around a round pool",
+      "slot": "Final CTA band, dark mode only",
+      "stands_in_for": "lantern hammam, dark",
+      "crops": {
+        "21x9": 1600
+      },
+      "dark_only": true,
+      "alt_en": "",
+      "alt_fr": "",
+      "qa": "pass: shown dark-graded and contained only"
+    },
+    {
+      "name": "arch-amphitheatre",
+      "paste": 14,
+      "subject": "arched doorway above stepped seats and a green pool",
+      "slot": "/contact/ hero",
+      "crops": {
+        "4x5": 1600
+      },
+      "alt_en": "Curved stone steps lead down to a round green pool, with an arched doorway above.",
+      "alt_fr": "Des gradins de pierre incurvés descendent vers un bassin rond vert, sous une porte en arc.",
+      "qa": "pass: steps and arch clean"
+    },
+    {
+      "name": "corridor-channel",
+      "paste": 3,
+      "subject": "stone corridor with a water channel to a lit arch",
+      "slot": "404 hero",
+      "stands_in_for": "kintsugi-cracked stone block",
+      "crops": {
+        "4x5": 1024
+      },
+      "alt_en": "A narrow stone corridor with a water channel that leads to an arch open to the evening sky.",
+      "alt_fr": "Un étroit couloir de pierre parcouru d'un filet d'eau qui mène à une arche ouverte sur le ciel du soir.",
+      "qa": "pass: perspective lines straight, sun flare soft"
+    },
+    {
+      "name": "sand-pour",
+      "paste": 10,
+      "subject": "sand pouring into a tiled bowl",
+      "slot": "Article cover rotation",
+      "loop": "loop-sand",
+      "crops": {
+        "3x2": 1600
+      },
+      "alt_en": "Fine sand pours from a carved stone cylinder into a basalt bowl rimmed with green tile.",
+      "alt_fr": "Du sable fin s'écoule d'un cylindre de pierre sculpté dans une coupe en basalte cerclée de carreaux verts.",
+      "qa": "pass: grain stream reads as sand, no smearing"
+    },
+    {
+      "name": "amphitheatre-water",
+      "paste": 11,
+      "subject": "stepped amphitheatre and water",
+      "slot": "Article cover rotation; /solutions/ full-bleed band",
+      "crops": {
+        "3x2": 1600,
+        "21x9": 2560
+      },
+      "full_bleed": true,
+      "alt_en": "Stepped stone seating curves around still water, with an arcade on the right in morning haze.",
+      "alt_fr": "Des gradins de pierre entourent une eau calme, avec une arcade à droite dans la brume du matin.",
+      "qa": "pass with note: distant stairs are stylised at 100%; used at 21:9 and 3:2 where they read as texture"
+    },
+    {
+      "name": "courtyard-line",
+      "paste": 8,
+      "subject": "amphitheatre courtyard with a green line",
+      "slot": "Article cover rotation",
+      "crops": {
+        "3x2": 1600
+      },
+      "alt_en": "Stone steps circle a round dais crossed by a single line of green tile in a sunlit courtyard.",
+      "alt_fr": "Des marches de pierre entourent une estrade ronde traversée d'une ligne de carreaux verts, dans une cour ensoleillée.",
+      "qa": "pass: green line and paving clean"
+    }
+  ]
+}

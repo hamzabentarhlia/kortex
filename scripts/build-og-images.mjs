@@ -43,7 +43,7 @@ const card = ({ lang, title, section, path }) => {
   return `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>${fonts}
 *{box-sizing:border-box;margin:0}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{background:#0D2621 url(file://${root}assets/img/stone/stone-dark-1600.jpg) 70% 50%/cover;color:#F3EEE3;font-family:"Inter",sans-serif;position:relative}
+body{background:#0D2621 url(file://${root}media/images/spiral-dome-16x10-dark-1600.avif) 50% 50%/cover;color:#F3EEE3;font-family:"Inter",sans-serif;position:relative}
 .scrim{position:absolute;inset:0;background:linear-gradient(90deg,#0D2621 0%,rgb(13 38 33/.86) 40%,rgb(13 38 33/.25) 78%,rgb(13 38 33/.1) 100%)}
 .frame{position:absolute;inset:0;padding:60px 72px;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;align-items:center;justify-content:space-between}

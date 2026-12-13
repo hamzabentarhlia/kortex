@@ -43,5 +43,98 @@
     "tbt_ms": 0,
     "fcp_ms": 1503
   },
-  "_note": "Lighthouse 12.6.1, mobile preset, simulated throttling, local server with gzip (scripts/serve.py --gzip), 2026-12-13. Pricing re-runs: 100/100 with TBT 9 and 11 ms."
+  "_note": "Lighthouse 12.6.1, mobile preset, simulated throttling, local server with gzip (scripts/serve.py --gzip), 2026-12-13. Pricing re-runs: 100/100 with TBT 9 and 11 ms.",
+  "imagery_pass": {
+    "/ (light)": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp_ms": 2030,
+      "cls": 0,
+      "tbt_ms": 140
+    },
+    "/about/ (light)": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp_ms": 1951,
+      "cls": 0,
+      "tbt_ms": 0
+    },
+    "/blog/b2b-buyer-questions-map/ (light)": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp_ms": 1877,
+      "cls": 0.001,
+      "tbt_ms": 146
+    },
+    "/contact/ (light)": {
+      "performance": 98,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp_ms": 2177,
+      "cls": 0,
+      "tbt_ms": 14
+    },
+    "/echo-test/ (light)": {
+      "performance": 96,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp_ms": 2629,
+      "cls": 0,
+      "tbt_ms": 0
+    },
+    "/method/ (light)": {
+      "performance": 96,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp_ms": 2028,
+      "cls": 0.007,
+      "tbt_ms": 179
+    },
+    "/pricing/ (light)": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp_ms": 2106,
+      "cls": 0,
+      "tbt_ms": 2
+    },
+    "/ (dark)": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp_ms": 2552,
+      "cls": 0,
+      "tbt_ms": 0
+    },
+    "/method/ (dark)": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp_ms": 2032,
+      "cls": 0.007,
+      "tbt_ms": 165
+    },
+    "/solutions/ (dark)": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100,
+      "lcp_ms": 1881,
+      "cls": 0,
+      "tbt_ms": 26
+    }
+  },
+  "imagery_note": "Lighthouse 12.6.1, mobile preset, simulated throttling, scripts/serve.py --gzip, 2026-12-13, after the image slots were wired. Dark runs use Chrome --force-dark-mode."
 }

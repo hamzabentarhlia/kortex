@@ -1,0 +1,19 @@
+{
+  "pavilion-pool": [0.42, 0.55],
+  "spiral-dome": [0.5, 0.42],
+  "ripple-pool": [0.5, 0.52],
+  "arcade-channel": [0.5, 0.5],
+  "layered-cube": [0.5, 0.52],
+  "skylight-pool": [0.45, 0.62],
+  "fluted-glass": [0.5, 0.5],
+  "cistern-walkway": [0.5, 0.45],
+  "paper-sheets": [0.7, 0.5],
+  "lens-ledge": [0.45, 0.55],
+  "microphone-paper": [0.45, 0.55],
+  "rotunda-pool": [0.5, 0.6],
+  "arch-amphitheatre": [0.55, 0.6],
+  "corridor-channel": [0.5, 0.5],
+  "sand-pour": [0.5, 0.55],
+  "amphitheatre-water": [0.5, 0.55],
+  "courtyard-line": [0.6, 0.6]
+}
