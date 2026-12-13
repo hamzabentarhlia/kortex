@@ -17,5 +17,6 @@
 .js .sig-stage{position:sticky;top:18vh}
 .js .sig-slot{--t:clamp(0,calc((var(--p,1) - var(--s)) * 5),1);opacity:calc(.12 + .88 * var(--t));transform:translateX(calc((1 - var(--t)) * -48%)) scale(calc(.86 + .14 * var(--t)));transform-origin:0 50%}
 .js .sig-shard{transform:scaleY(var(--t));transform-origin:50% 0}
+.js .sig-slot b,.js .sig-slot span:not(.sig-shard){opacity:clamp(0,calc((var(--t) - .8) * 5),1)}
 .js .sig-scrub::after{transform:scaleX(var(--p,1))}
 }

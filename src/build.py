@@ -1776,6 +1776,8 @@ def dedupe_visual_text(body):
                 return m.group(0)
             lead = text[: len(text) - len(text.lstrip())]
             trail = text[len(text.rstrip()) :]
+            if re.match(r"<(?:a|button)\b", prev) and "aria-label" not in prev:
+                prev = prev[:-1] + f' aria-label="{html.escape(k, quote=True)}">'
             return f'{prev}{lead}<span data-dup="{html.escape(k, quote=True)}" aria-hidden="true"></span>{trail}'
 
         out.append(re.sub(r"(<[^<>]+>)([^<]+)(?=<)", sub, part))
