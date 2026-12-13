@@ -6,6 +6,6 @@
 .js .fl input::placeholder{color:transparent}
 .js .fl:focus-within input::placeholder{color:var(--ink-muted)}
 .js .fl .opt{display:none}
-.ff-msg{margin:6px 2px 0;color:var(--accent-text);font-size:14px;font-weight:600}
-.fl input[aria-invalid=true],.fl textarea[aria-invalid=true]{border-color:var(--accent-text)}
+.ff-msg{margin:6px 2px 0;color:var(--ink);font-size:14px;font-weight:600}
+.fl input[aria-invalid=true],.fl textarea[aria-invalid=true]{border-color:var(--line-strong)}
 @media (prefers-reduced-motion:reduce){.js .fl label{transition:none}}

@@ -396,17 +396,24 @@ function initConsent() {
   if (!window.kxConsent) show(false);
 }
 
-function initBookBar() {
-  const bar = document.querySelector('[data-bookbar]');
-  const hero = document.querySelector('main > section, main > article > header');
-  const ends = [...document.querySelectorAll('.site-footer, .cta-band')];
-  if (!bar || !hero || !('IntersectionObserver' in window)) return;
-  let pastHero = false;
-  const seen = new Set();
-  const set = () => bar.classList.toggle('is-on', pastHero && !seen.size);
-  new IntersectionObserver((es) => { pastHero = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; set(); }).observe(hero);
-  const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); set(); });
-  ends.forEach((el) => io.observe(el));
+function initOnePrimary() {
+  const nav = document.querySelector('[data-track="nav-book"]');
+  if (!nav) return;
+  let queued = false;
+  const check = () => {
+    queued = false;
+    const vh = window.innerHeight;
+    const on = [...document.querySelectorAll('.btn-primary:not([data-track="nav-book"]):not([data-track="mobile-book"])')].some((b) => {
+      const r = b.getBoundingClientRect();
+      return r.width > 0 && r.bottom > 64 && r.top < vh;
+    });
+    nav.classList.toggle('is-quiet', on);
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue, { passive: true });
+  document.addEventListener('click', () => setTimeout(queue, 50));
+  check();
 }
 
 function initVisuals() {
@@ -771,7 +778,7 @@ initPrefill();
 initForms();
 initAnimVisibility();
 initVisuals();
-initBookBar();
+initOnePrimary();
 initScroll();
 initPipeline();
 initFinder();

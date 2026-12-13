@@ -8,14 +8,16 @@
   --glow:rgb(242 176 53 / 0.22);--glow-soft:rgb(242 176 53/.08);
   --grain-opacity:0.05;
   --highlight:rgb(243 238 227/.05);
-  --chip-bg:rgb(242 176 53/.12);--chip-line:rgb(246 194 94/.5);
+  --chip-bg:rgb(243 238 227/.06);--chip-line:rgb(243 238 227/.22);
   --shadow:none;
   --nav-bg:rgb(13 38 33/.6);--nav-bg-scrolled:rgb(13 38 33/.9);
-  --canvas-node:rgb(243 238 227/.42);--canvas-link:rgb(242 176 53/.35);--selection:rgb(242 176 53/.38);
+  --canvas-node:rgb(243 238 227/.42);--canvas-link:rgb(243 238 227/.25);--selection:rgb(242 176 53/.38);
   --accent-edge:transparent;
   --ff-display:"Instrument Serif","Instrument Fallback",serif;
   --ff-body:"Hanken Grotesk","Hanken Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ff-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --fs-small:clamp(.875rem,.85rem + .1vw,.9375rem);--fs-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);--fs-h3:clamp(1.5rem,1.2rem + 1vw,2rem);--fs-h2:clamp(2.25rem,1.6rem + 2.6vw,3.5rem);--fs-h1:clamp(3rem,2rem + 4.4vw,5.5rem);--fs-display:clamp(3.5rem,2rem + 7.5vw,9rem);--measure:66ch;
+  --space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:104px;
   --radius:18px;--radius-sm:10px;--radius-pill:999px;
   --wrap:1200px;--gutter:clamp(16px,4vw,40px);
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -32,10 +34,10 @@
   --glow:rgb(242 176 53 / 0.18);--glow-soft:rgb(242 176 53/.06);
   --grain-opacity:0.035;
   --highlight:rgb(255 255 255/.55);
-  --chip-bg:rgb(242 176 53/.14);--chip-line:rgb(138 90 0/.4);
+  --chip-bg:rgb(13 38 33/.05);--chip-line:rgb(13 38 33/.22);
   --shadow:none;
   --nav-bg:rgb(250 247 240/.66);--nav-bg-scrolled:rgb(250 247 240/.92);
-  --canvas-node:rgb(13 38 33/.35);--canvas-link:rgb(138 90 0/.3);--selection:rgb(242 176 53/.35);
+  --canvas-node:rgb(13 38 33/.35);--canvas-link:rgb(13 38 33/.25);--selection:rgb(242 176 53/.35);
   --accent-edge:rgb(13 38 33 / 0.2);
 }
 @media (prefers-color-scheme:light){
@@ -49,10 +51,10 @@
     --glow:rgb(242 176 53 / 0.18);--glow-soft:rgb(242 176 53/.06);
     --grain-opacity:0.035;
     --highlight:rgb(255 255 255/.55);
-    --chip-bg:rgb(242 176 53/.14);--chip-line:rgb(138 90 0/.4);
+    --chip-bg:rgb(13 38 33/.05);--chip-line:rgb(13 38 33/.22);
     --shadow:none;
     --nav-bg:rgb(250 247 240/.66);--nav-bg-scrolled:rgb(250 247 240/.92);
-    --canvas-node:rgb(13 38 33/.35);--canvas-link:rgb(138 90 0/.3);--selection:rgb(242 176 53/.35);
+    --canvas-node:rgb(13 38 33/.35);--canvas-link:rgb(13 38 33/.25);--selection:rgb(242 176 53/.35);
     --accent-edge:rgb(13 38 33 / 0.2);
   }
 }

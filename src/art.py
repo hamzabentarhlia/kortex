@@ -21,7 +21,7 @@ def _use(sym, x, y, w, h, cls=""):
 
 def _glyph(name, cx, cy, size=22):
     s = size / 24
-    return f'<g class="m-glyph" transform="translate({cx - size / 2} {cy - size / 2}) scale({s:.3f})">{ICON_PATHS.get(name, "")}</g>'
+    return f'<g class="m-glyph" transform="translate({cx - size / 2} {cy - size / 2}) scale({s:.3f})">{_icon_path(name)}</g>'
 
 
 def _wire(d, delay=0):
@@ -68,10 +68,8 @@ def _rng(seed):
 
 
 def _icon_path(name):
-    if name in ICON_PATHS:
-        return ICON_PATHS[name]
-    from visuals.kit import EXTRA_ICONS
-    return EXTRA_ICONS.get(name, "")
+    from visuals.kit import icon_path
+    return icon_path(name)
 
 
 def _f(v):

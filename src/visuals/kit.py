@@ -2,31 +2,7 @@ import math
 
 ICONS = {}
 
-EXTRA_ICONS = {
-    "calendar": '<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-    "stamp": '<circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.2l2.6 2.6 5-5.4"/>',
-    "gauge": '<path d="M4.5 16a7.5 7.5 0 1 1 15 0"/><path d="M12 16l3.5-4.5"/>',
-    "wave": '<path d="M3 12h1.5M6.5 8v8M10 5v14M13.5 9v6M17 7v10M20.5 11v2"/>',
-    "slides": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20l5-4 5 4M7 8h6M7 11h9"/>',
-    "question": '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 16.8v.2"/>',
-    "marker": '<path d="M15 4l5 5-8.5 8.5H7v-4.5z"/><path d="M4 20.5h8"/>',
-    "route": '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5"/>',
-    "flag": '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
-    "box": '<path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/>',
-    "star": '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z"/>',
-    "tag": '<path d="M3.5 12.5V4h8.5l8.5 8.5-8 8z"/><circle cx="8" cy="8.5" r="1.4"/>',
-    "scissors": '<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8.2 8.3L20 18M8.2 15.7L20 6"/>',
-    "film": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
-    "columns": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M6 9h3M15 9h3M6 13h3M15 13h3"/>',
-    "send": '<path d="M4 12l16-8-6 16-2.5-6.5z"/><path d="M11.5 13.5L20 4"/>',
-    "bolt": '<path d="M13 3L5 13.5h6L10 21l9-11h-6z"/>',
-    "node": '<circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/>',
-    "pyramid": '<path d="M3 5h18l-9 15z"/><path d="M6 10h12M9 15h6"/>',
-    "code": '<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/>',
-    "map": '<path d="M3.5 6.5l5.5-2 6 2 5.5-2v13l-5.5 2-6-2-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
-    "inbox": '<path d="M3.5 13.5l2.5-8h12l2.5 8v5h-17z"/><path d="M3.5 13.5H9a3 3 0 0 0 6 0h5.5"/>',
-    "lock": '<rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
-}
+icon_path = lambda name: ICONS.get(name, "")
 
 EXAMPLE = {"en": "Example", "fr": "Exemple", "ar": "مثال"}
 DEMO = {"en": "Demo data", "fr": "Données de démo", "ar": "بيانات تجريبية"}
@@ -55,9 +31,11 @@ def T(lang, en, fr, ar):
 
 
 def icon(name, cls=""):
-    path = EXTRA_ICONS.get(name) or ICONS.get(name, "")
+    path = icon_path(name)
+    if not path:
+        return ""
     c = f' class="{cls}"' if cls else ""
-    return f'<svg viewBox="0 0 24 24"{c} fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{path}</svg>'
+    return f'<svg viewBox="0 0 24 24"{c} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">{path}</svg>'
 
 
 def label(text, kind="example"):

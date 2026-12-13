@@ -161,11 +161,7 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opa
 .js .reveal-group.is-in .audience .card-icon svg,.js .audience.is-in .card-icon svg{clip-path:inset(0 -2px 0 0)}
 }
 .section-head h2{isolation:isolate}
-.hl-mark{position:relative;display:inline-block}
-.hl-mark::before{content:"";position:absolute;inset:50% -.1em .04em -.1em;background:var(--glow);border-radius:.12em;z-index:-1}
 @media (prefers-reduced-motion:no-preference){
-.js .reveal:not(.is-in) .hl-mark::before{clip-path:inset(0 100% 0 0)}
-.js .reveal.is-in .hl-mark::before{clip-path:inset(0 0 0 0);transition:clip-path 500ms var(--ease-out) 240ms}
 }
 .odo{display:inline-flex;height:1em;overflow:hidden;line-height:1;vertical-align:top}
 .odo-d{display:block}
@@ -182,12 +178,10 @@ body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opa
 .stat .odo-d>span{height:1.05em;line-height:1.05}
 .tbl tbody tr,.table-wrap tbody tr{transition:background-color var(--dur-fast)}
 .tbl tbody tr:hover td,.table-wrap tbody tr:hover td{background:var(--surface-2)}
-.tbl tbody tr:hover td.win,.table-wrap tbody tr:hover td.win{color:var(--accent-text);-webkit-text-stroke:.4px currentColor}
+.tbl tbody tr:hover td.win,.table-wrap tbody tr:hover td.win{color:var(--ink);-webkit-text-stroke:.4px currentColor}
 td.win{position:relative;padding-inline-end:36px}
-td.win::after{content:"";position:absolute;inset-inline-end:10px;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--accent-text);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 6.5'/%3E%3C/svg%3E") center/contain no-repeat}
+
 @media (prefers-reduced-motion:no-preference){
-.js .reveal:not(.is-in) td.win::after{clip-path:inset(0 100% 0 0)}
-.js .reveal.is-in td.win::after{clip-path:inset(0 0 0 0);transition:clip-path 500ms var(--ease-out) 300ms}
 }
 .sd-row{display:flex!important;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 22px;cursor:grab;overscroll-behavior-x:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .sd-row .sd{flex:0 0 min(320px,82vw);width:min(320px,82vw);scroll-snap-align:start;transition:translate var(--dur-base) var(--ease-out),box-shadow var(--dur-base) var(--ease-out)}

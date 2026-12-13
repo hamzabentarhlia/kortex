@@ -107,7 +107,6 @@ UI = {
         "about": "About",
         "login": "Login",
         "book": "Book a strategy call",
-        "book_bar": "30-minute call",
         "see_pricing": "See pricing",
         "menu": "Open menu",
         "close": "Close menu",
@@ -179,7 +178,6 @@ UI = {
         "about": "À propos",
         "login": "Connexion",
         "book": "Réserver un appel stratégique",
-        "book_bar": "Appel de 30 minutes",
         "see_pricing": "Voir les tarifs",
         "menu": "Ouvrir le menu",
         "close": "Fermer le menu",
@@ -237,43 +235,26 @@ UI = {
 }
 
 ICONS = {
-    "pausebars": '<path d="M9 6v12M15 6v12"/>',
-    "playtri": '<path d="M8 5.5v13l10.5-6.5z"/>',
-    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
-    "chevron": '<path d="M6 9l6 6 6-6"/>',
-    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-    "moon": '<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
-    "globe": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-    "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
-    "close": '<path d="M6 6l12 12M18 6L6 18"/>',
-    "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
-    "plus": '<path d="M12 5v14M5 12h14"/>',
+    "arrow": '<path d="M4 12h15M13 6l6 6-6 6"/>',
+    "check": '<path d="M4.5 12.5l5 5 10-11"/>',
     "minus": '<path d="M5 12h14"/>',
-    "link": '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
-    "doc": '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
-    "play": '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5v5l4-2.5z"/>',
-    "mic": '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',
-    "screen": '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M8 9.5l2.5 2 5-4"/>',
-    "spark": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/>',
-    "layers": '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
-    "quote": '<path d="M5 18h5v-6H6.5A3.5 3.5 0 0 1 10 8.5V6A6 6 0 0 0 4 12v5a1 1 0 0 0 1 1zM14 18h5v-6h-3.5A3.5 3.5 0 0 1 19 8.5V6a6 6 0 0 0-6 6v5a1 1 0 0 0 1 1z"/>',
-    "chart": '<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',
-    "shield": '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
-    "user": '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
-    "linkedin": '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.5c0-2 1.2-3 2.6-3S17 11.4 17 13.3V17"/>',
-    "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/>',
-    "search": '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/>',
-    "building": '<path d="M4 21V5l8-2v18M12 8l8 2v11M3 21h18M7.5 8h1M7.5 12h1M7.5 16h1M15.5 13h1M15.5 17h1"/>',
-    "cart": '<path d="M3 4h2.5l2.2 11h10.6L20.5 8H6.8"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/>',
-    "pen": '<path d="M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10z"/><path d="M14 7l3 3"/>',
-    "eye": '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
-    "target": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
-    "loop": '<path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/>',
-    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-    "chat": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
-    "grid": '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
-    "x": '<path d="M7 7l10 10M17 7L7 17"/>',
+    "plus": '<path d="M12 4.5v15M4.5 12h15"/>',
+    "x": '<path d="M6 6l12 12M18 6L6 18"/>',
+    "chevron": '<path d="M6 9.5l6 6 6-6"/>',
+    "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    "play": '<path d="M8 5v14l11-7z"/>',
+    "pause": '<path d="M9 5.5v13M15 5.5v13"/>',
+    "contrast": '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
+    "doc": '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',
+    "video": '<path d="M3 5h18v14H3zM10 9v6l5-3z"/>',
+    "mic": '<path d="M9 3h6v11H9zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/>',
+    "search": '<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
 }
+ICON_ALIAS = {"close": "x", "playtri": "play", "pausebars": "pause", "sun": "contrast", "moon": "contrast", "film": "video", "screen": "video", "slides": "video", "wave": "mic", "question": "search", "eye": "search", "target": "search", "chat": "doc", "quote": "doc", "mail": "doc", "send": "doc", "inbox": "doc", "pen": "doc", "marker": "doc", "code": "doc", "link": "doc", "columns": "doc"}
+
+
+def icon_path(name):
+    return ICONS.get(ICON_ALIAS.get(name, name), "")
 
 LOGO = f'<svg class="mono" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">{brand.MONOGRAM_BARS}</svg>'
 WORDMARK = f'<svg class="wm" viewBox="{brand.WORDMARK_VIEWBOX}" fill="currentColor" aria-hidden="true"><path id="wm-path" d="{brand.WORDMARK_PATH}"/></svg>'
@@ -282,11 +263,15 @@ WORDMARK_USE = f'<svg class="wm" viewBox="{brand.WORDMARK_VIEWBOX}" fill="curren
 
 art.ICON_PATHS = ICONS
 visuals.kit.ICONS = ICONS
+visuals.kit.icon_path = icon_path
 
 
 def icon(name, cls=""):
+    path = icon_path(name)
+    if not path:
+        return ""
     c = f' class="{cls}"' if cls else ""
-    return f'<svg{c} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+    return f'<svg{c} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">{path}</svg>'
 
 
 def source_path(lang, pid):
@@ -460,13 +445,6 @@ def book_href(lang):
     return f"{CAL_URL}?lng={lang}"
 
 
-def book_bar(lang, pid):
-    if pid in ("contact", "login", "404", "privacy", "terms", "cookies", "thanks", "thanks-audit"):
-        return ""
-    t = UI[lang]
-    return f'<div class="book-bar" data-bookbar><span>{t["book_bar"]}</span><a class="btn btn-primary btn-sm" href="{book_href(lang)}" {BOOK_ATTRS} data-track="bar-book">{t["book"]}</a></div>'
-
-
 BOOK_ATTRS = f'data-cal="{CAL_LINK}" rel="noopener"'
 
 
@@ -592,6 +570,7 @@ def footer(lang, pid="home"):
 <div class="footer-grid">
 <div class="footer-brand"><a class="brand" href="{url(lang, "home")}" aria-label="Echolith">{LOGO}{WORDMARK_USE}</a><p>{t["footer_blurb"]}</p><p>{t["footer_place"]}</p>
 <p><a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p><a class="text-link" href="{book_href(lang)}" {BOOK_ATTRS} data-track="footer-book">{t["book"]}</a></p>
 <p><a class="text-link" href="{LINKEDIN}" rel="me noopener" target="_blank">LinkedIn</a></p></div>
 {"".join(cols)}
 </div>
@@ -1023,7 +1002,7 @@ def newsletter_form(lang, pid, place):
         f'{lead_fields("newsletter", lang, pid)}'
         f'<label class="visually-hidden" for="{fid}">{t["nl_label"]}</label>'
         f'<div class="nl-row"><input id="{fid}" type="email" name="email" required autocomplete="email" inputmode="email" placeholder="{t["nl_label"]}">'
-        f'<button class="btn btn-primary pageclip-form__submit" type="submit" data-cta="newsletter-{place}">{t["nl_btn"]}</button></div>'
+        f'<button class="btn btn-ghost pageclip-form__submit" type="submit" data-cta="newsletter-{place}">{t["nl_btn"]}</button></div>'
         f'<p class="nl-status" data-form-ok hidden role="status" data-msg="{t["nl_ok"]}"></p>'
         f'<p class="nl-status is-error" data-form-error hidden role="alert" data-msg="{t["nl_err"]}"></p>'
         '</form>'
@@ -1543,47 +1522,6 @@ def data_tables(body, lang):
         rest = re.sub(r"<tr>.*?</tr>", row, rest, flags=re.S)
         return head.replace("<table", '<table class="dt"', 1) + sep + rest
     return re.sub(r"<table\b.*?</table>", table, body, flags=re.S)
-
-
-def highlight_headings(body):
-    def one(m):
-        text = m.group(2)
-        if "<" in text or " " not in text.strip():
-            return m.group(0)
-        head, _, last = text.rpartition(" ")
-        return f'{m.group(1)}{head} <span class="hl-mark">{last}</span></h2>'
-    return re.sub(r'(<div (?:data-n="\d+" )?class="section-head[^"]*"[^>]*>.*?<h2 [^>]*>)([^<]*?)</h2>', one, body, flags=re.S)
-
-
-def echo_words(inner):
-    idx = 0
-    def ghost(w):
-        return html.escape(html.unescape(strip_tags(w)), quote=True)
-    def wrap(w):
-        nonlocal idx
-        idx += 1
-        return f'<span class="hw sw" style="--w:{idx}" data-g="{ghost(w)}">{w}</span>'
-    out = []
-    for part in re.split(r'(<span class="hl-mark">.*?</span>|<[^>]+>)', inner):
-        if not part:
-            continue
-        if part.startswith('<span class="hl-mark">'):
-            idx += 1
-            word = part[len('<span class="hl-mark">'):-len("</span>")]
-            out.append(f'<span class="hl-mark hw sw" style="--w:{idx}" data-g="{ghost(word)}">{word}</span>')
-        elif part.startswith("<"):
-            out.append(part)
-        else:
-            out.append("".join(wrap(w) if w.strip() else w for w in re.split(r"(\s+)", part)))
-    return "".join(out)
-
-
-def echo_headings(body):
-    def one(m):
-        if "data-g=" in m.group(3) or 'class="hw' in m.group(3):
-            return m.group(0)
-        return f'{m.group(1)}<h2{m.group(2)}>{echo_words(m.group(3))}</h2>'
-    return re.sub(r'(<div (?:data-n="\d+" )?class="section-head[^"]*"[^>]*>(?:(?!</div>).)*?)<h2([^>]*)>(.*?)</h2>', one, body, flags=re.S)
 
 
 def draw_icons(body):
@@ -2328,8 +2266,6 @@ def render(lang, pid, critical, css_v, js_v):
     body = split_headline(body)
     body = mark_wins(body)
     body = data_tables(body, lang)
-    body = highlight_headings(body)
-    body = echo_headings(body)
     body = draw_icons(body)
     row_label = {"en": "Sample assets, drag or use the arrow keys", "fr": "Exemples de contenus, faites glisser ou utilisez les flèches"}[lang]
     body = re.sub(r'<div class="sd-row"( data-fan)?>', lambda m: f'<div class="sd-row"{m.group(1) or ""} data-module="rowdrag" data-verb="drag" tabindex="0" role="region" aria-label="{row_label}">', body)
@@ -2366,6 +2302,7 @@ def render(lang, pid, critical, css_v, js_v):
 </html>
 '''
     page = tag_ctas(page, pid)
+    page = re.sub(r'<(span|div|i) class="(?:card-icon|blog-i|gl-en-ic|fact-ic|finder-ic)[^"]*"(?: [a-z-]+="[^"]*")*>\s*</\1>', "", page)
     page = hoist_styles(page)
     if lang == "fr":
         parts = re.split(r"(<script[\s\S]*?</script>|<style[\s\S]*?</style>)", page)
@@ -2584,6 +2521,8 @@ def robots_txt():
 
 
 def main():
+    if subprocess.run(["python3", str(OUT / "scripts" / "contrast.py")]).returncode:
+        raise SystemExit("contrast check failed, see docs/audit/CONTRAST.md")
     critical = minify_css((SRC / "styles" / "tokens.css").read_text(encoding="utf-8") + (SRC / "styles" / "critical.css").read_text(encoding="utf-8") + (SRC / "styles" / "v2.css").read_text(encoding="utf-8") + (SRC / "styles" / "echolith.css").read_text(encoding="utf-8"))
     site_css = minify_css((SRC / "styles" / "site.css").read_text(encoding="utf-8") + (SRC / "styles" / "v2.css").read_text(encoding="utf-8") + (SRC / "styles" / "echolith.css").read_text(encoding="utf-8"))
     for f in sorted((SRC / "styles" / "v").glob("*.css")):
