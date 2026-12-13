@@ -1,0 +1,47 @@
+{
+  "home": {
+    "url": "http://localhost:8765/",
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcp_ms": 1951,
+    "cls": 0,
+    "tbt_ms": 0,
+    "fcp_ms": 1576
+  },
+  "pricing": {
+    "url": "http://localhost:8765/pricing/",
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcp_ms": 1651,
+    "cls": 0.002,
+    "tbt_ms": 156,
+    "fcp_ms": 1351
+  },
+  "article": {
+    "url": "http://localhost:8765/blog/perplexity-citation-teardown/",
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcp_ms": 1802,
+    "cls": 0.001,
+    "tbt_ms": 2,
+    "fcp_ms": 1502
+  },
+  "contact": {
+    "url": "http://localhost:8765/contact/",
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "lcp_ms": 1728,
+    "cls": 0.0,
+    "tbt_ms": 0,
+    "fcp_ms": 1503
+  },
+  "_note": "Lighthouse 12.6.1, mobile preset, simulated throttling, local server with gzip (scripts/serve.py --gzip), 2026-12-13. Pricing re-runs: 100/100 with TBT 9 and 11 ms."
+}

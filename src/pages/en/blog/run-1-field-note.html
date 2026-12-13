@@ -1,0 +1,83 @@
+title: Field note: getting our own site ready for Run 1 | Echolith
+description: A dated note on preparing echolith.studio for Run 1 of our 40-question citation test: what we changed, what the log records and why we publish first.
+h1: Field note: getting our own site ready for Run 1
+summary: Before the first run of our own 40-question citation test, a dated record of what we changed on echolith.studio, what the log will capture and the rules we set for reading it.
+kind: article
+kicker: Field note
+date: 2026-12-13
+modified: 2026-12-13
+verified: 2026-12-13
+in_short: Run 1 is the first monthly run of our 40-question citation test on echolith.studio, across {{engines-n}} engines. It has not happened yet, so this note has no results. It records what we changed on the site before the baseline, with dates, what each row of the log will hold, and the reading rules we fixed in advance so the results cannot be spun after the fact.
+---
+<div id="takeaways">
+<span>Key takeaways</span>
+<ul>
+<li>Run 1 has not run yet. This note contains no citation results, and says so on purpose.</li>
+<li>Every change made to the site before the baseline is dated, so later shifts can be traced to a cause.</li>
+<li>The run covers 40 frozen questions, ten per buying stage, across {{engines-n}} engines: up to 200 answers.</li>
+<li>Each answer gets one row: date, engine and surface, question, named, cited, others cited.</li>
+<li>The reading rules are set before the data exists: no blended score, no verdict on one run, "no AI answer" logged as a result.</li>
+</ul>
+</div>
+<h2>Why write a field note before the results</h2>
+<p>We sell a way of getting cited in AI answers. The least we owe a buyer is our own numbers, run with the same method we sell, including the weak ones. That is what our <a href="@proof">citation log</a> is for.</p>
+<p>There is a second reason to write before the first run, and it is the more important one. Rules written after you have seen the data tend to flatter the data. If we decide now how we will read Run 1, which questions count, what a "result" is, what we will not claim, then the result cannot be reframed to look better. This note is that commitment, with a date on it.</p>
+<h2>The log so far, by date</h2>
+<p>These are the changes we made to echolith.studio that could affect whether an engine finds and cites it. Each entry also appears in the changelog on the citation log page.</p>
+<div class="table-wrap"><table>
+<caption>Changes made before Run 1</caption>
+<thead><tr><th scope="col">Date</th><th scope="col">What changed</th><th scope="col">Why it could matter for citations</th></tr></thead>
+<tbody>
+<tr><td>8 November 2026</td><td>Fixed addresses without a trailing slash, such as /blog and /contact, that returned redirect pages marked noindex. They now return a real 301 to the full page.</td><td>A crawler that hit the short address was told not to index anything there</td></tr>
+<tr><td>8 November 2026</td><td>Published six sourced articles on AI search, three glossary terms and a resources hub, each article listing the sources we opened.</td><td>Pages that answer specific questions, with checkable sources</td></tr>
+<tr><td>13 November 2026</td><td>Added the AI Citation Audit, the GEO Audit Checklist and the citation log, with the 40 questions published.</td><td>The question set is public and frozen from this date</td></tr>
+<tr><td>14 November 2026</td><td>Added the first teardown, of our own pricing page, the pipeline demo on the home page and the cost calculator on the pricing page.</td><td>A page that answers the decision-stage question "how much does it cost"</td></tr>
+<tr><td>13 December 2026</td><td>Moved the method page to /method/ with a redirect from the old address, merged 25 glossary terms into 15, added six articles including this one, and recorded walkthroughs of the echo test and the calculator.</td><td>Fewer thin pages, one address per answer, and video with text descriptions on the page</td></tr>
+</tbody>
+</table></div>
+<h2>What Run 1 will do</h2>
+<p>The test is the one we sell as the <a href="@audit">AI Citation Audit</a>, run on ourselves. Forty buyer questions, written in full, ten per buying stage: the problem, the solution, the vendors, the decision. The wording has been frozen since the list was published. How we chose them is in our <a href="@blog/how-we-choose-audit-questions">method note on audit questions</a>.</p>
+<p>Each question is asked in each of {{engines-n}} engines: {{engines}}. That is up to 200 answers. "Up to", because Google says its AI Overviews only appear when its systems judge them useful, so some questions will return no AI answer at all. Those are logged too.</p>
+<h2>What every row of the log will hold</h2>
+<div class="table-wrap"><table>
+<caption>The columns of the Run 1 log</caption>
+<thead><tr><th scope="col">Column</th><th scope="col">What goes in it</th><th scope="col">Why we keep it</th></tr></thead>
+<tbody>
+<tr><td>Date</td><td>The day the answer was collected</td><td>Answers change from day to day; a result without a date cannot be compared</td></tr>
+<tr><td>Engine and surface</td><td>Which engine, and where we asked: app, web, search page</td><td>The same engine can answer differently on different surfaces</td></tr>
+<tr><td>Question</td><td>The frozen wording, by its number in the list</td><td>So that the row can be matched across runs</td></tr>
+<tr><td>Named</td><td>Yes or no: does the answer text mention Echolith</td><td>Being mentioned and being linked are different outcomes</td></tr>
+<tr><td>Cited</td><td>Yes or no: is an echolith.studio page a linked source</td><td>A citation is the outcome that sends a reader to us</td></tr>
+<tr><td>Others cited</td><td>The other sources the answer linked</td><td>This column shows who owns each answer and what their page does</td></tr>
+</tbody>
+</table></div>
+<h2>The reading rules, fixed in advance</h2>
+<ol>
+<li><strong>No blended score.</strong> We will not publish one number for "AI visibility". We publish the rows. A reader can count them.</li>
+<li><strong>No verdict on one run.</strong> Run 1 is a baseline. We read trends over at least three runs, with the changelog alongside, before we say anything changed.</li>
+<li><strong>"No AI answer" is a result, not a miss.</strong> If an engine shows no AI answer for a question, the row says so and it does not count against us.</li>
+<li><strong>Named and cited stay separate.</strong> A mention without a link and a link without a mention are logged as what they are.</li>
+<li><strong>The branded question is read apart.</strong> "What is Echolith?" is an entity check. Being cited for our own name says little about whether a buyer would find us, so it is never used to pad a total.</li>
+<li><strong>Weak results are published.</strong> If Run 1 shows zero citations outside the branded question, that is what the log will show.</li>
+</ol>
+<h2>What we expect, and why it is probably modest</h2>
+<p>This is a judgement, not a measurement, and we label it as one. echolith.studio is a young domain under a new name. The pages are recent. Engines that build their answers from a search index, which Google describes as the basis of its AI features, have had little time to see them. We expect Run 1 to show few citations outside the branded question, and we expect the "others cited" column to be the most useful part: it will show which pages own the questions we want, and what they do that ours do not yet.</p>
+<p>If the baseline is low, the plan does not change. We keep publishing from real sources, keep one address per answer, and check again next month. If something we try does not move the log over three runs, we will say that too.</p>
+<h2>What would make us change the site between runs</h2>
+<p>Only two things: a problem that stops an engine reading a page, such as a crawl or indexing error, or a finding in the "others cited" column that shows a question we do not answer at all. Both kinds of change get a dated entry in the changelog, so the next run can be read against them. We will not rewrite pages between runs to chase a single result, because that would make the log impossible to read.</p>
+<h2>How this connects to client work</h2>
+<p>The client version of this note is the first page of every audit: the frozen question list, the date, the engines and surfaces, and the rules for reading the result. Our <a href="@how-it-works">method page</a> shows where the log sits in the monthly cycle, and <a href="@blog/ai-citation-tracking-compared">four ways to track AI citations</a> compares this kind of manual log with the alternatives.</p>
+<p>When Run 1 is done, its rows will appear on the citation log, and this note will get a dated update linking to them.</p>
+<h2>Sources</h2>
+<ul>
+<li>Our own changelog and question set, published on the <a href="@proof">citation log</a>.</li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Optimizing your website for generative AI features on Google Search, Google Search Central</a>: AI features are rooted in core Search ranking and retrieve pages from the Search index. Read on 13 December 2026.</li>
+<li><a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">AI features and your website, Google Search Central</a>. Read on 13 December 2026.</li>
+</ul>
+<h2 id="faq">Questions about Run 1</h2><div><details><summary>When will Run 1 results be published?</summary><div><p>When the run is complete. The rows go on the citation log, with the date of each answer, and this note gets a dated update.</p></div></details><details><summary>Why not publish a visibility score?</summary><div><p>A blended score hides which questions moved and why. The rows can be counted by anyone, and they show the competing sources too.</p></div></details><details><summary>Which engines are in Run 1?</summary><div><p>{{engines}}. Each question is asked in each engine, and the surface we used is logged.</p></div></details><details><summary>What if Run 1 shows no citations?</summary><div><p>Then the log shows no citations. The reading rules say so in advance: Run 1 is a baseline, and trends are read over at least three runs.</p></div></details><details><summary>Is this the same test as the paid audit?</summary><div><p>Yes. Forty questions, the same engines and the same columns. The audit adds a written report and a 90-day plan for your site.</p></div></details></div>
+<div id="cta">
+<p>Proof</p>
+<h2>Follow the log as it fills</h2>
+<p>The method, the 40 questions, the changelog and, once Run 1 is done, every row.</p>
+<a href="@proof">See the citation log</a>
+</div>

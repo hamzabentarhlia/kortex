@@ -1,4 +1,4 @@
-title: The anatomy of a cited page: what AI engines quote has in common | Echolith
+title: The anatomy of a cited page: what AI engines quote
 description: Pages that AI answers quote share a structure: question-shaped headings, the answer first, specific claims with sources. An annotated example to copy.
 h1: The anatomy of a cited page: what the pages AI engines quote have in common
 summary: Pages that AI answers quote tend to share a structure: a question-shaped heading, the answer first, specific claims with sources, a comparison and a short FAQ. An annotated example page, part by part.
@@ -6,6 +6,7 @@ kind: article
 kicker: Article
 date: 2026-12-01
 modified: 2026-12-01
+verified: 2026-12-13
 in_short: There is no published recipe for being cited, and Google says no special markup or file is needed. What the pages that get quoted tend to share is plain: the heading matches the buyer's question, the answer comes in the first two sentences, each key claim is specific and attributed, options are compared in a table, follow-up questions are answered, and an author and a date say who stands behind it. Below is an example page built that way, annotated part by part.
 ---
 <div id="takeaways">
@@ -30,7 +31,7 @@ in_short: There is no published recipe for being cited, and Google says no speci
 <p><span class="spec-n">3</span>In our 2025 review of 300 supplier files, 41 percent of failures showed late payments at least 90 days before the missed delivery (Acme supplier review, 2025, method on our data page).</p>
 <table><caption>Annual audit or continuous monitoring</caption><thead><tr><th scope="col">Question</th><th scope="col">Annual audit</th><th scope="col">Continuous monitoring</th></tr></thead><tbody><tr><td><span class="spec-n">4</span>Catches early signs</td><td>Rarely</td><td class="win">Yes, monthly</td></tr><tr><td>Cost for 30 suppliers</td><td class="win">Lower</td><td>Higher</td></tr></tbody></table>
 <p><span class="spec-n">5</span><strong>Should small suppliers be reviewed too?</strong> Yes, if they are single-source for a part you cannot replace within a month.</p>
-<p class="spec-meta"><span class="spec-n">6</span>By Jane Doe, supply chain lead, 12 years in procurement · Updated 12 March 2026 · Sources: Acme supplier review 2025</p>
+<p class="spec-meta"><span class="spec-n">6</span>By Julie Moreau, supply chain lead, 12 years in procurement · Updated 12 March 2026 · Sources: Acme supplier review 2025</p>
 </div>
 <ol class="spec-notes"><li>The heading is the buyer's full question, in their words.</li><li>The answer, in two sentences that stand alone. This is the passage most likely to be lifted.</li><li>One specific claim: a number, its unit, its period and where it comes from.</li><li>A comparison table with the better option marked per row, including the row the other option wins.</li><li>A follow-up question answered directly.</li><li>A named author with relevant experience, a real update date and the sources.</li></ol>
 <figcaption>Example page built for this article. Company, author and numbers are fictional.</figcaption></figure>
@@ -44,17 +45,17 @@ in_short: There is no published recipe for being cited, and Google says no speci
 <h2>Structured data: describe, do not decorate</h2>
 <p>Markup such as FAQPage or Organization helps machines read what a page already shows. It should match the visible content. Example: the FAQ on the example page would carry FAQPage markup with the same question and answer, word for word. More in <a href="@blog/schema-markup-ai-engines-read">the schema markup worth adding</a>.</p>
 <h2>What this anatomy does not do</h2>
-<p>It does not guarantee a citation. Engines choose among many pages, and the same question can show different sources on different days. What the structure does is remove the reasons not to quote you. Check a paragraph against the same rules with <a href="@stone">the echo test</a>, and measure the result monthly with <a href="@blog/measure-ai-citations">a fixed question list</a>.</p>
+<p>It does not guarantee a citation. Engines choose among many pages, and the same question can show different sources on different days. What the structure does is remove the reasons not to quote you. Check a paragraph against the same rules with <a href="@echo-test">the echo test</a>, and measure the result monthly with <a href="@blog/measure-ai-citations">a fixed question list</a>.</p>
 <h2>Sources</h2>
 <ul>
 <li><a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">AI features and your website, Google Search Central</a>: no extra technical requirements; indexed and snippet-eligible.</li>
 <li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Optimizing your website for generative AI features on Google Search, Google Search Central</a>: no new machine-readable files needed.</li>
 <li><a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content" rel="noopener">Creating helpful, reliable, people-first content, Google Search Central</a>: bylines encouraged; changing dates without substantial change is a warning sign.</li>
 </ul>
-<h2 id="faq">Common questions about cited pages</h2><div><details><summary>How long should a page be to get cited?</summary><div><p>As long as the answer needs. The passage that gets quoted is usually two or three sentences; the rest of the page is there to support and prove it.</p></div></details><details><summary>Do I need FAQ markup?</summary><div><p>Not to be eligible. Markup helps machines read what the page already shows, and it must match the visible text.</p></div></details><details><summary>Should every page follow this structure?</summary><div><p>Pages that answer a buyer question, yes. A brand story or a case study has a different job.</p></div></details><details><summary>Can I use invented numbers as examples?</summary><div><p>Only if the page says so clearly, as this article does. Unlabelled invented numbers are a fast way to lose trust.</p></div></details></div>
+<h2 id="faq">Questions about cited pages</h2><div><details><summary>How long should a page be to get cited?</summary><div><p>As long as the answer needs. The passage that gets quoted is usually two or three sentences; the rest of the page is there to support and prove it.</p></div></details><details><summary>Do I need FAQ markup?</summary><div><p>Not to be eligible. Markup helps machines read what the page already shows, and it must match the visible text.</p></div></details><details><summary>Should every page follow this structure?</summary><div><p>Pages that answer a buyer question, yes. A brand story or a case study has a different job.</p></div></details><details><summary>Can I use invented numbers as examples?</summary><div><p>Only if the page says so clearly, as this article does. Unlabelled invented numbers are a fast way to lose trust.</p></div></details></div>
 <div id="cta">
 <p>Method</p>
-<h2>Want your key pages checked against this anatomy?</h2>
-<p>The AI Citation Audit tests your brand on 40 buyer questions across four engines and tells you which pages to fix first.</p>
+<h2>Your key pages, checked against this anatomy</h2>
+<p>The AI Citation Audit tests your brand on 40 buyer questions across {{engines-n}} engines and tells you which pages to fix first.</p>
 <a href="@audit">See the audit</a>
 </div>

@@ -118,7 +118,10 @@
      "en": "Transcribe the source and pull out claims, numbers, examples and questions.",
      "fr": "Transcrire la source et en tirer affirmations, chiffres, exemples et questions."
     },
-    "tools": "Whisper, n8n"
+    "tools": {
+     "en": "Transcript, claim log",
+     "fr": "Transcription, relevé des affirmations"
+    }
    },
    {
     "label": {
@@ -129,7 +132,10 @@
      "en": "Sort the pieces into one brief per buyer question.",
      "fr": "Ranger les éléments dans un brief par question d'acheteur."
     },
-    "tools": "Gemini"
+    "tools": {
+     "en": "One brief per question",
+     "fr": "Un brief par question"
+    }
    },
    {
     "label": {
@@ -140,7 +146,10 @@
      "en": "Draft each asset in the format that answers best.",
      "fr": "Rédiger chaque contenu dans le format qui répond le mieux."
     },
-    "tools": "Gemini, n8n"
+    "tools": {
+     "en": "Drafts in each format",
+     "fr": "Brouillons par format"
+    }
    },
    {
     "label": {
@@ -180,8 +189,8 @@
  "pricing-ladder": {
   "kind": "ladder",
   "title": {
-   "en": "From a first call to TITAN: what changes at each step",
-   "fr": "Du premier appel à TITAN : ce qui change à chaque marche"
+   "en": "From a first call to Monolith: what changes at each step",
+   "fr": "Du premier appel à Monolithe : ce qui change à chaque marche"
   },
   "steps": [
    {
@@ -213,8 +222,8 @@
     },
     "price": "€490",
     "change": {
-     "en": "40 buyer questions, four engines, a 90-day plan. Credited against your first month.",
-     "fr": "40 questions d'acheteurs, quatre moteurs, un plan à 90 jours. Déduit du premier mois."
+     "en": "40 buyer questions, {{engines-n}} engines, a 90-day plan. Credited against your first month.",
+     "fr": "40 questions d'acheteurs, {{engines-n}} moteurs, un plan à 90 jours. Déduit du premier mois."
     }
    },
    {
@@ -222,7 +231,10 @@
      "en": "Plan",
      "fr": "Offre"
     },
-    "label": "GHOST",
+    "label": {
+     "en": "Etch",
+     "fr": "Gravure"
+    },
     "price": {
      "en": "€2,500 / month",
      "fr": "2 500 € / mois"
@@ -237,7 +249,10 @@
      "en": "Recommended",
      "fr": "Recommandé"
     },
-    "label": "SWARM",
+    "label": {
+     "en": "Carve",
+     "fr": "Taille"
+    },
     "price": {
      "en": "€5,500 / month",
      "fr": "5 500 € / mois"
@@ -252,7 +267,10 @@
      "en": "Scale",
      "fr": "Échelle"
     },
-    "label": "TITAN",
+    "label": {
+     "en": "Monolith",
+     "fr": "Monolithe"
+    },
     "price": {
      "en": "from €12,000 / month",
      "fr": "dès 12 000 € / mois"
@@ -272,21 +290,10 @@
  "about-timeline": {
   "kind": "timeline",
   "title": {
-   "en": "From Fès to clients worldwide",
-   "fr": "De Fès aux clients du monde entier"
+   "en": "The founder's path to Echolith",
+   "fr": "Le parcours du fondateur jusqu'à Echolith"
   },
   "events": [
-   {
-    "when": "859",
-    "label": {
-     "en": "al-Qarawiyyin opens",
-     "fr": "Ouverture d'al-Qarawiyyin"
-    },
-    "text": {
-     "en": "Fès starts copying, teaching and citing texts by name.",
-     "fr": "Fès commence à copier, enseigner et citer les textes par leur nom."
-    }
-   },
    {
     "when": {
      "en": "Step 1",
@@ -307,8 +314,8 @@
      "fr": "Étape 2"
     },
     "label": {
-     "en": "Sales and BI",
-     "fr": "Ventes et BI"
+     "en": "Outbound sales",
+     "fr": "Prospection commerciale"
     },
     "text": {
      "en": "A useful answer earns attention a cold message never gets.",
@@ -325,14 +332,14 @@
      "fr": "Automatisation"
     },
     "text": {
-     "en": "An n8n and Odoo pipeline does in hours what took weeks.",
-     "fr": "Un pipeline n8n et Odoo fait en heures ce qui prenait des semaines."
+     "en": "A production pipeline does in hours what took weeks.",
+     "fr": "Une chaîne de production fait en heures ce qui prenait des semaines."
     }
    },
    {
     "when": {
-     "en": "Today",
-     "fr": "Aujourd'hui"
+     "en": "Step 4",
+     "fr": "Étape 4"
     },
     "label": "Echolith",
     "text": {
@@ -341,10 +348,10 @@
     }
    }
   ],
-  "accent": 4,
+  "accent": 3,
   "caption": {
-   "en": "The founder's path, set against the city the studio is named for.",
-   "fr": "Le parcours du fondateur, face à la ville qui inspire le nom du studio."
+   "en": "Each step taught one part of the method: answer at the right moment, earn attention, then make it repeatable.",
+   "fr": "Chaque étape a apporté une part de la méthode : répondre au bon moment, mériter l'attention, puis rendre le tout reproductible."
   }
  },
  "thanks-next": {
@@ -414,8 +421,8 @@
      "fr": "Le test"
     },
     "sub": {
-     "en": "40 buyer questions across four engines, logged.",
-     "fr": "40 questions d'acheteurs sur quatre moteurs, consignées."
+     "en": "40 buyer questions across {{engines-n}} engines, logged.",
+     "fr": "40 questions d'acheteurs sur {{engines-n}} moteurs, consignées."
     }
    },
    {

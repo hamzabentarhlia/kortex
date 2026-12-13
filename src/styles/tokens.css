@@ -3,19 +3,21 @@
   --bg:#0D2621;--bg-sunk:#0A1F1B;--surface:#143530;--surface-2:#1C4239;
   --ink:#F3EEE3;--ink-muted:#A9BDB4;
   --line:rgb(243 238 227 / 0.12);--line-strong:rgb(243 238 227/.22);
-  --accent:#F2B035;--accent-hover:#F6C25E;--on-accent:#0D2621;--accent-text:#F2B035;
+  --accent:#F2B035;--accent-hover:#F6C25E;--on-accent:#0D2621;--accent-text:#F2B035;--chart-1:#F2B035;--chart-2:#5FC4B0;--chart-3:#E8836A;--chart-4:#B7CBA0;
   --success:#9FDDB8;
   --glow:rgb(242 176 53 / 0.22);--glow-soft:rgb(242 176 53/.08);
   --grain-opacity:0.05;
   --highlight:rgb(243 238 227/.05);
-  --chip-bg:rgb(242 176 53/.12);--chip-line:rgb(246 194 94/.5);
-  --shadow:0 1px 0 var(--highlight) inset,0 1px 2px rgb(3 12 10/.5),0 18px 44px -18px rgb(3 12 10/.7);
+  --chip-bg:rgb(243 238 227/.06);--chip-line:rgb(243 238 227/.22);
+  --shadow:none;
   --nav-bg:rgb(13 38 33/.6);--nav-bg-scrolled:rgb(13 38 33/.9);
-  --canvas-node:rgb(243 238 227/.42);--canvas-link:rgb(242 176 53/.35);--selection:rgb(242 176 53/.38);
+  --canvas-node:rgb(243 238 227/.42);--canvas-link:rgb(243 238 227/.25);--selection:rgb(242 176 53/.38);
   --accent-edge:transparent;
   --ff-display:"Instrument Serif","Instrument Fallback",serif;
-  --ff-body:"Inter","Inter Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ff-body:"Hanken Grotesk","Hanken Fallback",system-ui,-apple-system,"Segoe UI",sans-serif;
   --ff-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --fs-small:clamp(.875rem,.85rem + .1vw,.9375rem);--fs-body:clamp(1.0625rem,1rem + .25vw,1.1875rem);--fs-h3:clamp(1.5rem,1.2rem + 1vw,2rem);--fs-h2:clamp(2.25rem,1.6rem + 2.6vw,3.5rem);--fs-h1:clamp(3rem,2rem + 4.4vw,5.5rem);--fs-display:clamp(3.5rem,2rem + 7.5vw,9rem);--measure:66ch;
+  --space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:64px;--space-6:104px;
   --radius:18px;--radius-sm:10px;--radius-pill:999px;
   --wrap:1200px;--gutter:clamp(16px,4vw,40px);
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -27,15 +29,15 @@
   --bg:#F3EEE3;--bg-sunk:#ECE5D6;--surface:#FAF7F0;--surface-2:#E6DFD0;
   --ink:#0D2621;--ink-muted:#4F5F59;
   --line:rgb(13 38 33 / 0.12);--line-strong:rgb(13 38 33/.22);
-  --accent:#F2B035;--accent-hover:#F6C25E;--on-accent:#0D2621;--accent-text:#8A5A00;
+  --accent:#F2B035;--accent-hover:#F6C25E;--on-accent:#0D2621;--accent-text:#8A5A00;--chart-1:#8A5A00;--chart-2:#1F7A6B;--chart-3:#B4452B;--chart-4:#5E7A45;
   --success:#1F6B45;
   --glow:rgb(242 176 53 / 0.18);--glow-soft:rgb(242 176 53/.06);
   --grain-opacity:0.035;
   --highlight:rgb(255 255 255/.55);
-  --chip-bg:rgb(242 176 53/.14);--chip-line:rgb(138 90 0/.4);
-  --shadow:0 1px 0 var(--highlight) inset,0 1px 2px rgb(13 38 33/.06),0 14px 34px -14px rgb(13 38 33/.2);
+  --chip-bg:rgb(13 38 33/.05);--chip-line:rgb(13 38 33/.22);
+  --shadow:none;
   --nav-bg:rgb(250 247 240/.66);--nav-bg-scrolled:rgb(250 247 240/.92);
-  --canvas-node:rgb(13 38 33/.35);--canvas-link:rgb(138 90 0/.3);--selection:rgb(242 176 53/.35);
+  --canvas-node:rgb(13 38 33/.35);--canvas-link:rgb(13 38 33/.25);--selection:rgb(242 176 53/.35);
   --accent-edge:rgb(13 38 33 / 0.2);
 }
 @media (prefers-color-scheme:light){
@@ -44,15 +46,15 @@
     --bg:#F3EEE3;--bg-sunk:#ECE5D6;--surface:#FAF7F0;--surface-2:#E6DFD0;
     --ink:#0D2621;--ink-muted:#4F5F59;
     --line:rgb(13 38 33 / 0.12);--line-strong:rgb(13 38 33/.22);
-    --accent:#F2B035;--accent-hover:#F6C25E;--on-accent:#0D2621;--accent-text:#8A5A00;
+    --accent:#F2B035;--accent-hover:#F6C25E;--on-accent:#0D2621;--accent-text:#8A5A00;--chart-1:#8A5A00;--chart-2:#1F7A6B;--chart-3:#B4452B;--chart-4:#5E7A45;
     --success:#1F6B45;
     --glow:rgb(242 176 53 / 0.18);--glow-soft:rgb(242 176 53/.06);
     --grain-opacity:0.035;
     --highlight:rgb(255 255 255/.55);
-    --chip-bg:rgb(242 176 53/.14);--chip-line:rgb(138 90 0/.4);
-    --shadow:0 1px 0 var(--highlight) inset,0 1px 2px rgb(13 38 33/.06),0 14px 34px -14px rgb(13 38 33/.2);
+    --chip-bg:rgb(13 38 33/.05);--chip-line:rgb(13 38 33/.22);
+    --shadow:none;
     --nav-bg:rgb(250 247 240/.66);--nav-bg-scrolled:rgb(250 247 240/.92);
-    --canvas-node:rgb(13 38 33/.35);--canvas-link:rgb(138 90 0/.3);--selection:rgb(242 176 53/.35);
+    --canvas-node:rgb(13 38 33/.35);--canvas-link:rgb(13 38 33/.25);--selection:rgb(242 176 53/.35);
     --accent-edge:rgb(13 38 33 / 0.2);
   }
 }

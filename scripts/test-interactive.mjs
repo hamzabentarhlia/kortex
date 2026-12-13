@@ -24,8 +24,8 @@ const cases = [
   const production = c.assets * c.rate;
   const time = Math.round((c.hours * 52 / 12) * c.value);
   const current = production + time;
-  const plan = c.assets <= 10 ? 'GHOST' : c.assets <= 24 ? 'SWARM' : 'TITAN';
-  const price = { GHOST: 2500, SWARM: 5500, TITAN: 12000 }[plan];
+  const plan = c.assets <= 10 ? 'Etch' : c.assets <= 24 ? 'Carve' : 'Monolith';
+  const price = { Etch: 2500, Carve: 5500, Monolith: 12000 }[plan];
   return { ...c, production, time, current, plan, price };
 });
 
@@ -107,12 +107,12 @@ async function open(path, opts = {}) {
     const ok = got.current === eur(c.current) && got.plan === c.plan && got.price === eur(c.price);
     check(`calc case ${i + 1}: ${c.assets} assets, ${eur(c.rate)}, ${c.hours} h, ${eur(c.value)}/h`, ok, `expected ${eur(c.current)} / ${c.plan} ${eur(c.price)}, got ${got.current} / ${got.plan} ${got.price}`);
     const verdict = await page.locator('[data-verdict]').textContent();
-    const expectMore = c.plan !== 'TITAN' && c.price > c.current;
-    const expectLess = c.plan !== 'TITAN' && c.price <= c.current;
-    check(`calc case ${i + 1}: verdict`, c.plan === 'TITAN' ? /starts at/.test(verdict) : expectMore ? /costs more/.test(verdict) : expectLess ? /less/.test(verdict) : false, verdict.slice(0, 70));
+    const expectMore = c.plan !== 'Monolith' && c.price > c.current;
+    const expectLess = c.plan !== 'Monolith' && c.price <= c.current;
+    check(`calc case ${i + 1}: verdict`, c.plan === 'Monolith' ? /starts at/.test(verdict) : expectMore ? /costs more/.test(verdict) : expectLess ? /less/.test(verdict) : false, verdict.slice(0, 70));
   }
   const cta = await page.locator('[data-cta=calc]').getAttribute('href');
-  check('calc: CTA carries the plan', /TITAN/.test(decodeURIComponent(cta)), decodeURIComponent(cta).slice(0, 90));
+  check('calc: CTA carries the plan', /Monolith/.test(decodeURIComponent(cta)), decodeURIComponent(cta).slice(0, 90));
   check('calc: single saffron CTA', (await page.locator('.calc2 .btn-primary').count()) === 1);
   await page.locator('#cx-assets').focus();
   await page.keyboard.press('Home');

@@ -1,0 +1,85 @@
+title: Four ways to check if AI engines cite you, compared | Echolith
+description: A manual log, Search Console, a third-party tracker and a one-off audit compared: what each sees, which engines it covers and where it misleads.
+h1: Four ways to check whether AI engines cite you, compared
+summary: A manual log, Search Console, a paid tracker and a one-off audit each see a different slice of AI search. A side-by-side table, then when each one is the right call.
+kind: article
+kicker: Comparison
+date: 2026-12-13
+modified: 2026-12-13
+verified: 2026-12-13
+in_short: There are four practical ways to check whether AI engines cite you. A manual log is free and covers every engine but costs an afternoon a month. Search Console is first-party data, for Google only. A third-party tracker scales but reports its own sampling, not the engines' internals. A one-off audit gives a baseline and a plan, not a trend. Most teams need two of the four.
+---
+<div id="takeaways">
+<span>Key takeaways</span>
+<ul>
+<li>No single method sees everything. Each one answers a different question.</li>
+<li>Search Console is the only first-party source here, and it covers Google's AI Overviews and AI Mode, nothing else.</li>
+<li>A manual log of fixed questions is the cheapest way to cover ChatGPT, Perplexity, Gemini and Claude.</li>
+<li>A tracker is only as good as its question list and its sampling. Ask what it runs, where and how often.</li>
+<li>An audit is a starting point: it tells you where you stand and what to fix first, then a monthly check takes over.</li>
+</ul>
+</div>
+<h2>The four options, side by side</h2>
+<p>We compared the four methods on the questions a marketing lead actually has to answer before choosing one. The table is the short version; each method gets its own section below.</p>
+<div class="table-wrap"><table class="cmp-table">
+<caption>Four ways to check AI citations</caption>
+<thead><tr><th scope="col"></th><th scope="col">Manual log</th><th scope="col">Search Console</th><th scope="col">Third-party tracker</th><th scope="col">One-off audit</th></tr></thead>
+<tbody>
+<tr><th scope="row">What it sees</th><td>The answers you get when you ask your own fixed questions</td><td>Google's own data on how people find you through AI Overviews and AI Mode</td><td>The answers the vendor gets when it runs its question set</td><td>A large question set run once, read by a person, with fixes</td></tr>
+<tr><th scope="row">Engines</th><td>Any you choose to test</td><td>Google only</td><td>Whatever the vendor supports</td><td>Whatever the audit covers ({{engines-n}} engines in ours)</td></tr>
+<tr><th scope="row">Who runs it</th><td>You, by hand</td><td>Google</td><td>The vendor's automation</td><td>An analyst</td></tr>
+<tr><th scope="row">Cost</th><td>About an afternoon a month for ten questions</td><td>Free</td><td>A subscription</td><td>One fee (ours is €490, credited against month one)</td></tr>
+<tr><th scope="row">Best at</th><td>Seeing exactly what a buyer sees, competitor sources included</td><td>Real clicks and impressions, not samples</td><td>Volume and frequency</td><td>A baseline and a prioritised plan</td></tr>
+<tr><th scope="row">Where it misleads</th><td>One run read as a verdict</td><td>Read as a picture of all AI search</td><td>A single blended score treated as truth</td><td>Treated as a trend when it is one snapshot</td></tr>
+<tr><th scope="row">Pick it when</th><td>You are starting and want to learn the ground</td><td>Google matters to your buyers, which is most of the time</td><td>You track hundreds of questions or many markets</td><td>You need to decide where to spend the next quarter</td></tr>
+</tbody>
+</table></div>
+<h2>Method one: a manual log</h2>
+<p>You write a fixed list of buyer questions, run the same wording in each engine every month, and log what comes back. We describe the full method, with the columns we use, in <a href="@blog/measure-ai-citations">how to measure AI citations without a tool budget</a>.</p>
+<p>The strength is fidelity. You see the answer the way a buyer sees it, on the same surface, and you see who else is cited. That competitor column is often the most useful thing in the whole log: it tells you which page owns the answer you want, and you can go and read it.</p>
+<p>The weakness is that answers move. The same question can return different sources on different days. A manual log read once is an anecdote. Read over three or more months, with the wording frozen, it becomes a trend you can act on. The other weakness is time. Ten questions across five engines is fifty answers to read and log; that is the afternoon.</p>
+<h2>Method two: Search Console</h2>
+<p>Google's guide to its generative AI features says you can use Search Console to see how people are finding your content through AI experiences like AI Overviews and AI Mode. It also says that to be eligible for display in those features, a site has to be included in Search generative AI features in Search Console, on top of the usual technical requirements.</p>
+<p>This is the only first-party source in the comparison. It reports what happened, not what a sample suggests. If Google is where your buyers search, and for most B2B companies it still is, Search Console belongs in your routine.</p>
+<p>The limit is obvious and often forgotten: it covers Google. It says nothing about ChatGPT, Perplexity or Claude. A team that reads its Search Console AI data as "our AI visibility" is reading one engine and generalising.</p>
+<h2>Method three: a third-party tracker</h2>
+<p>Trackers automate the manual log. They run a question set across engines on a schedule and chart the results. At volume, hundreds of questions or several markets and languages, automation is the only sane option.</p>
+<p>What a tracker reports is its own sampling: the answers it got, from where it asked, on the days it asked. That is useful, as long as you know what the sample is. Before paying for one, we would ask four things:</p>
+<ol>
+<li>Which questions does it run, and can we write and freeze our own?</li>
+<li>Does it query the product a buyer uses or an API, and does it say which?</li>
+<li>How often does it run each question, and from which location and language?</li>
+<li>Does it show the raw answers and the cited sources, or only a score?</li>
+</ol>
+<p>Google, in the same guide, points site owners considering third-party AEO or GEO advice or services to its guidance on evaluating third-party SEO advice. That is a fair test for trackers too: if a vendor cannot show you the raw answers behind its chart, you cannot check the chart.</p>
+<h2>Method four: a one-off audit</h2>
+<p>An audit runs a larger question set once, and a person reads the answers. The output is not a dashboard; it is a diagnosis. Which questions you appear in, which you are absent from, who is cited instead, and what to change first.</p>
+<p>We sell one, so read this section with that in mind. Our <a href="@audit">AI Citation Audit</a> runs 40 buyer questions across {{engines-n}} engines and ends with a written report and a 90-day plan. The fee is credited in full if you then start a monthly plan. The same 40-question test is the one we run on ourselves on our <a href="@proof">citation log</a>.</p>
+<p>The limit of any audit is that it is a snapshot. It tells you where you stand this month. It cannot tell you whether a change you make next month worked; only a repeated check can do that.</p>
+<h2>Which two to combine</h2>
+<p>In practice, one method is rarely enough. These are the pairings we recommend, depending on where a team starts.</p>
+<div class="table-wrap"><table>
+<caption>Recommended pairings by situation</caption>
+<thead><tr><th scope="col">Your situation</th><th scope="col">Pair</th><th scope="col">Why</th></tr></thead>
+<tbody>
+<tr><td>Small team, starting from zero</td><td>Manual log and Search Console</td><td>Free, covers every engine plus Google's own data, and teaches you the ground</td></tr>
+<tr><td>About to invest in content</td><td>Audit, then a manual log</td><td>The audit sets the baseline and priorities; the log shows whether the work moved anything</td></tr>
+<tr><td>Many markets or hundreds of questions</td><td>Tracker and Search Console</td><td>The tracker gives volume; Search Console checks it against first-party Google data</td></tr>
+<tr><td>Already working with a studio</td><td>Their monthly check and Search Console</td><td>Ask for the raw answers, not only a summary, and compare with your own Google data</td></tr>
+</tbody>
+</table></div>
+<h2>What none of them can tell you</h2>
+<p>None of these methods sees inside an engine. They show outputs: which answers appeared and what they cited. They cannot tell you why a model chose one source over another. Be careful with anyone who sells a single score as if it measured an engine's internal preference. What you can measure honestly is whether your pages show up for the questions your buyers ask, and whether that changes after you change something.</p>
+<p>That is also why we keep a changelog next to our own results. A shift in the log is only meaningful if you know what changed on the site between two runs. Our <a href="@how-it-works">method page</a> describes how that check fits into a monthly cycle.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Optimizing your website for generative AI features on Google Search, Google Search Central</a>: Search Console reporting for AI Overviews and AI Mode, eligibility setting in Search Console, the note on third-party AEO and GEO services. Read on 13 December 2026.</li>
+<li><a href="https://docs.perplexity.ai/guides/bots" rel="noopener">Perplexity crawlers, Perplexity documentation</a>: how Perplexity fetches pages when a user asks a question. Read on 13 December 2026.</li>
+</ul>
+<h2 id="faq">Questions about tracking AI citations</h2><div><details><summary>Is Search Console enough to track AI visibility?</summary><div><p>For Google's AI Overviews and AI Mode, it is the best source there is, because it is Google's own data. It does not cover ChatGPT, Perplexity, Gemini as a standalone app, or Claude.</p></div></details><details><summary>How many questions should a manual log track?</summary><div><p>Ten is a workable start. Freeze the wording and run them monthly, so a change in the results means something.</p></div></details><details><summary>Are AI visibility trackers accurate?</summary><div><p>They are accurate about what they sampled. Ask which questions they run, from where, how often, and whether you can see the raw answers.</p></div></details><details><summary>Is an audit worth it if I already track citations?</summary><div><p>If your tracking shows a gap but not the cause, yes. An audit reads the competing sources and turns the gap into a list of fixes.</p></div></details><details><summary>How long before results change?</summary><div><p>We judge trends over at least three monthly runs. A single run moves for reasons that have nothing to do with your site.</p></div></details></div>
+<div id="cta">
+<p>Audit</p>
+<h2>Start with a baseline you can trust</h2>
+<p>The AI Citation Audit gives you 40 questions, {{engines-n}} engines, the sources cited instead of you and a 90-day plan.</p>
+<a href="@audit">See the audit</a>
+</div>

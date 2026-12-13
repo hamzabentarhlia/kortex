@@ -1,0 +1,161 @@
+{
+  "grade": "colorbalance=rs=-0.04:gs=0.03:bs=0.01:rm=-0.02:gm=0.02:rh=0.05:gh=0.03:bh=-0.03,eq=saturation=0.72:contrast=1.04",
+  "shots": [
+    {
+      "slot": "film-chisel",
+      "where": "Home hero, ambient layer behind the stone",
+      "seconds": 8,
+      "framing": "Macro, 45 degrees above the surface, shallow depth of field",
+      "motion": "A steel chisel tip taps once into dark green stone; dust lifts and settles",
+      "mood": "Quiet, deliberate",
+      "prompt": "Macro shot at 45 degrees of a steel chisel tip tapping once into dark malachite green stone, fine stone dust lifting and slowly settling, shallow depth of field, single warm saffron key light from the upper right, deep green shadows, parchment-coloured highlights on the dust, static camera, 8 second seamless loop, cinematic, no people, no faces, no text, no logos.",
+      "loop": {
+        "cut": 8,
+        "crossfade": 0.6
+      }
+    },
+    {
+      "slot": "film-zellige",
+      "where": "Home, Fès band",
+      "seconds": 10,
+      "framing": "Flat lay, top down, tiles fill the frame",
+      "motion": "A soft band of warm light sweeps left to right across green zellige",
+      "mood": "Calm, rhythmic",
+      "prompt": "Top-down flat lay of handmade green zellige tiles from Fès filling the frame, a soft band of warm saffron light sweeping slowly from left to right across the glaze, deep malachite shadows in the grout lines, parchment highlights on the tile edges, locked-off camera, 10 second seamless loop, no people, no text, no logos.",
+      "loop": {
+        "cut": 10,
+        "crossfade": 0.6
+      }
+    },
+    {
+      "slot": "film-parchment",
+      "where": "About, story band",
+      "seconds": 8,
+      "framing": "Close, low angle across the page",
+      "motion": "A reed pen draws one curved ink stroke on parchment; no letters",
+      "mood": "Patient, handmade",
+      "prompt": "Low-angle close-up across an aged parchment sheet, a reed pen drawing one slow curved ink stroke with no letters or words, warm saffron side light, malachite green shadows at the frame edges, parchment highlights, static camera, 8 second seamless loop, no faces, no readable text, no logos.",
+      "loop": {
+        "cut": 8,
+        "crossfade": 0.6
+      }
+    },
+    {
+      "slot": "film-lantern",
+      "where": "Blog index, featured cover",
+      "seconds": 6,
+      "framing": "Medium close, lantern off centre, dark background",
+      "motion": "Pierced brass lantern turns slowly; patterned light drifts on a green wall",
+      "mood": "Warm, still",
+      "prompt": "Medium close-up of a pierced brass Moroccan lantern turning very slowly, patterned saffron light drifting across a dark malachite green plaster wall, parchment-toned highlights on the brass, dark background, static camera, 6 second seamless loop, no people, no text, no logos.",
+      "loop": {
+        "cut": 6,
+        "crossfade": 0.6
+      }
+    },
+    {
+      "slot": "film-dusk-keys",
+      "where": "Every solutions page, band under the hero",
+      "seconds": 8,
+      "framing": "Over the shoulder from behind, hands and keyboard only, no screen",
+      "motion": "Hands type in short bursts while dusk light fades across the desk",
+      "mood": "Focused, late hours",
+      "prompt": "Over-the-shoulder view from behind of two hands typing in short bursts on a laptop keyboard, the screen out of frame, dusk light fading across a wooden desk, deep malachite green room shadows, a small saffron desk lamp glow, slow and steady, 8 second seamless loop, no faces, no visible screen, no text, no logos.",
+      "loop": {
+        "cut": 8,
+        "crossfade": 0.6
+      }
+    },
+    {
+      "slot": "film-plaster",
+      "where": "Method, band under the hero",
+      "seconds": 8,
+      "framing": "Macro on carved plaster (gebs), raking light from the left",
+      "motion": "Light angle shifts a few degrees so shadows lengthen in the carving",
+      "mood": "Precise, timeless",
+      "prompt": "Macro shot of hand-carved Moroccan plaster (gebs) under raking light from the left, the light angle shifting by a few degrees so the shadows lengthen inside the carving, parchment highlights, deep malachite shadows, a faint saffron warmth in the light, locked-off camera, 8 second seamless loop, no people, no text, no logos.",
+      "loop": {
+        "cut": 8,
+        "crossfade": 0.6
+      }
+    },
+    {
+      "slot": "film-fountain",
+      "where": "Audit, band under the hero",
+      "seconds": 8,
+      "framing": "Top down on a small courtyard fountain basin with green tiles",
+      "motion": "Water surface ripples outward from one drop",
+      "mood": "Clear, listening",
+      "prompt": "Top-down view of a small riad courtyard fountain basin lined with green tiles, a single water drop sending slow concentric ripples outward, saffron sunlight glinting on the ripple crests, deep malachite shadows, parchment-toned stone rim, static camera, 8 second seamless loop, no people, no text, no logos.",
+      "loop": {
+        "cut": 8,
+        "crossfade": 0.6
+      }
+    },
+    {
+      "slot": "film-saffron",
+      "where": "Pricing, band under the hero",
+      "seconds": 6,
+      "framing": "Macro, dark slate surface",
+      "motion": "Saffron threads fall a few at a time into a small brass dish",
+      "mood": "Rich, exact",
+      "prompt": "Macro shot of saffron threads falling a few at a time into a small brass dish on a dark slate surface, warm saffron key light, deep malachite green shadows, parchment highlights on the brass rim, slow motion, static camera, 6 second seamless loop, no people, no hands, no text, no logos.",
+      "loop": {
+        "cut": 6,
+        "crossfade": 0.6
+      }
+    },
+    {
+      "slot": "film-cedar-door",
+      "where": "Contact, band under the hero",
+      "seconds": 8,
+      "framing": "Straight on, carved cedar door detail, no handles with branding",
+      "motion": "Sunlight slides across the carving from top to bottom",
+      "mood": "Welcoming, unhurried",
+      "prompt": "Straight-on detail of a hand-carved cedar wood door in the Fès medina, a band of sunlight sliding slowly from top to bottom across the carving, deep malachite green shadows, parchment highlights, a saffron warmth in the light, static camera, 8 second seamless loop, no people, no signs, no text, no logos.",
+      "loop": {
+        "cut": 8,
+        "crossfade": 0.6
+      }
+    },
+    {
+      "slot": "film-loom",
+      "where": "Resources, band under the hero",
+      "seconds": 10,
+      "framing": "Side view, threads in the foreground, hands soft focus without faces",
+      "motion": "A shuttle passes once; threads tighten into a green and parchment band",
+      "mood": "Methodical, building",
+      "prompt": "Side view of a traditional wooden loom, threads sharp in the foreground and hands in soft focus with no faces, a shuttle passing once and the threads tightening into a band of malachite green and parchment, a thin saffron thread running through, warm side light, static camera, 10 second seamless loop, no faces, no text, no logos.",
+      "loop": {
+        "cut": 10,
+        "crossfade": 0.6
+      }
+    },
+    {
+      "slot": "film-dust",
+      "where": "Proof, band under the hero",
+      "seconds": 8,
+      "framing": "Wide, a dark interior, one shaft of light from a high window crossing the frame diagonally",
+      "motion": "Fine dust drifts slowly through the shaft and catches the light",
+      "mood": "Still, exact",
+      "prompt": "Wide shot of a dark plastered interior in a Fès riad, a single shaft of warm saffron light falling diagonally from a high window, fine dust drifting slowly through the beam, deep malachite green shadows on the walls, parchment-toned highlights where the light lands on the floor, locked-off camera, 8 second seamless loop, no people, no text, no logos.",
+      "loop": {
+        "cut": 8,
+        "crossfade": 0.6
+      }
+    },
+    {
+      "slot": "film-relief",
+      "where": "Case studies, band under the hero",
+      "seconds": 8,
+      "framing": "Macro at a low angle, the chisel held at 30 degrees to the stone, hand out of frame",
+      "motion": "The chisel edge shaves one thin curl from a geometric relief; chips fall out of frame",
+      "mood": "Careful, earned",
+      "prompt": "Macro shot at a low angle of a flat steel chisel held at 30 degrees against pale stone, shaving one thin curl from a carved geometric star relief, small chips falling out of frame, raking saffron light from the left, deep malachite green shadows in the carving, parchment highlights on the stone, hand out of frame, locked-off camera, 8 second seamless loop, no faces, no text, no logos.",
+      "loop": {
+        "cut": 8,
+        "crossfade": 0.6
+      }
+    }
+  ]
+}

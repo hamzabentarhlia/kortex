@@ -2,14 +2,14 @@
 .mix-chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0;margin:0 0 22px;padding:0;border:0}
 .mix-chips .demo-chip{position:relative;cursor:pointer}
 .mix-chips .demo-chip input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.mix-chips .demo-chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink-muted);font-weight:600;font-size:14.5px;transition:background var(--dur-fast) var(--ease-out),border-color var(--dur-fast),color var(--dur-fast)}
+.mix-chips .demo-chip span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink-muted);font-weight:600;font-size:14.5px}
 .mix-chips .demo-chip input:checked+span{background:var(--surface-2);color:var(--ink);border-color:var(--ink-muted)}
 .mix-chips .demo-chip input:focus-visible+span{outline:2px solid var(--accent-text);outline-offset:3px}
 .mix-chips{display:none}
 .mix-js .mix-chips{display:flex}
 .mix-panel{padding:20px 0;border-top:1px solid var(--line)}
 .mix-panel:first-child{border-top:0}
-.mix-js .mix-panel{border-top:0;padding-top:0;animation:mixin var(--dur-base) var(--ease-out)}
+.mix-js .mix-panel{border-top:0;padding-top:0;animation:mixin 1ms both}
 .mix-js .mix-h{display:none}
 .mix-h{margin:0 0 14px;font-size:18px}
 .mix-cols{display:grid;gap:26px}

@@ -98,6 +98,16 @@ export function init(form) {
     const order = r.results.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]);
     form.querySelector('[data-et-checks]').innerHTML = order.map(([v, i]) => `<li class="et-c et-c-${v}"><span class="et-st">${t.st[v]}</span><b>${t.names[i]}</b><span>${t.fix[i][2 - v]}</span></li>`).join('');
     form.querySelector('[data-et-mark]').innerHTML = mark(text, r, t);
+    const first = (text.trim().split(/(?<=[.!?])\s/)[0] || '').slice(0, 160);
+    const box = form.querySelector('[data-et-mark]');
+    if (first && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const g = document.createElement('p');
+      g.className = 'et-echo';
+      g.setAttribute('aria-hidden', 'true');
+      g.dataset.g = first;
+      g.textContent = first;
+      box.prepend(g);
+    }
     out.hidden = false;
     if (next) next.hidden = false;
     if (window.kxTrack) window.kxTrack('echo_test', { score: total });

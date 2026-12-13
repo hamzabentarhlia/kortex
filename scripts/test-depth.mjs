@@ -166,7 +166,7 @@ async function open(path, opts = {}) {
   await m.page.locator('#finder').scrollIntoViewIfNeeded();
   await m.page.locator('input[name=fcomp][value=own]').check({ force: true });
   await m.page.waitForTimeout(500);
-  check('pricing mobile: sticky bar shows the selected plan', /TITAN/.test(await m.page.locator('[data-bookbar] span').textContent()), await m.page.locator('[data-bookbar] span').textContent());
+  check('pricing mobile: sticky bar shows the selected plan', /Monolith/.test(await m.page.locator('[data-bookbar] span').textContent()), await m.page.locator('[data-bookbar] span').textContent());
   await m.ctx.close();
 }
 {

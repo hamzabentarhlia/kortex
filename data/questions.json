@@ -1,0 +1,270 @@
+{
+  "brand": "Echolith",
+  "domains": [
+    "echolith.studio"
+  ],
+  "stages": [
+    {
+      "id": "problem",
+      "en": "Problem",
+      "fr": "Problème"
+    },
+    {
+      "id": "solution",
+      "en": "Solution",
+      "fr": "Solution"
+    },
+    {
+      "id": "vendor",
+      "en": "Vendors",
+      "fr": "Prestataires"
+    },
+    {
+      "id": "decision",
+      "en": "Decision",
+      "fr": "Décision"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "stage": "problem",
+      "en": "Why does my company not show up when people ask ChatGPT about my industry?",
+      "fr": "Pourquoi mon entreprise n'apparaît-elle pas quand on interroge ChatGPT sur mon secteur ?"
+    },
+    {
+      "id": "q02",
+      "stage": "problem",
+      "en": "How do AI answer engines decide which sources to cite?",
+      "fr": "Comment les moteurs de réponse IA choisissent-ils les sources qu'ils citent ?"
+    },
+    {
+      "id": "q03",
+      "stage": "problem",
+      "en": "Is SEO still worth doing now that buyers ask AI assistants?",
+      "fr": "Le SEO vaut-il encore la peine maintenant que les acheteurs interrogent des assistants IA ?"
+    },
+    {
+      "id": "q04",
+      "stage": "problem",
+      "en": "What is generative engine optimization?",
+      "fr": "Qu'est-ce que la generative engine optimization ?"
+    },
+    {
+      "id": "q05",
+      "stage": "problem",
+      "en": "What is the difference between GEO and SEO?",
+      "fr": "Quelle est la différence entre le GEO et le SEO ?"
+    },
+    {
+      "id": "q06",
+      "stage": "problem",
+      "en": "How can I tell whether AI engines mention my brand?",
+      "fr": "Comment savoir si les moteurs d'IA mentionnent ma marque ?"
+    },
+    {
+      "id": "q07",
+      "stage": "problem",
+      "en": "Why do Google AI Overviews cite my competitors and not me?",
+      "fr": "Pourquoi les AI Overviews de Google citent-ils mes concurrents et pas moi ?"
+    },
+    {
+      "id": "q08",
+      "stage": "problem",
+      "en": "Does AI search reduce traffic to B2B websites?",
+      "fr": "La recherche par IA fait-elle baisser le trafic des sites B2B ?"
+    },
+    {
+      "id": "q09",
+      "stage": "problem",
+      "en": "What makes a web page easy for an AI engine to quote?",
+      "fr": "Qu'est-ce qui rend une page web facile à citer pour un moteur d'IA ?"
+    },
+    {
+      "id": "q10",
+      "stage": "problem",
+      "en": "Do B2B buyers use ChatGPT to research vendors?",
+      "fr": "Les acheteurs B2B utilisent-ils ChatGPT pour se renseigner sur les fournisseurs ?"
+    },
+    {
+      "id": "q11",
+      "stage": "solution",
+      "en": "How do I get my company cited by ChatGPT?",
+      "fr": "Comment faire citer mon entreprise par ChatGPT ?"
+    },
+    {
+      "id": "q12",
+      "stage": "solution",
+      "en": "How do I get cited by Perplexity?",
+      "fr": "Comment être cité par Perplexity ?"
+    },
+    {
+      "id": "q13",
+      "stage": "solution",
+      "en": "How do I appear in Google AI Overviews?",
+      "fr": "Comment apparaître dans les AI Overviews de Google ?"
+    },
+    {
+      "id": "q14",
+      "stage": "solution",
+      "en": "Does schema markup help with AI citations?",
+      "fr": "Le balisage schema aide-t-il à être cité par l'IA ?"
+    },
+    {
+      "id": "q15",
+      "stage": "solution",
+      "en": "Should I add an llms.txt file to my website?",
+      "fr": "Faut-il ajouter un fichier llms.txt à mon site ?"
+    },
+    {
+      "id": "q16",
+      "stage": "solution",
+      "en": "How do I turn webinars into content that AI engines cite?",
+      "fr": "Comment transformer des webinaires en contenus que les moteurs d'IA citent ?"
+    },
+    {
+      "id": "q17",
+      "stage": "solution",
+      "en": "How do I repurpose a podcast into SEO and GEO content?",
+      "fr": "Comment recycler un podcast en contenus SEO et GEO ?"
+    },
+    {
+      "id": "q18",
+      "stage": "solution",
+      "en": "How do I turn one video into a month of B2B content?",
+      "fr": "Comment transformer une vidéo en un mois de contenus B2B ?"
+    },
+    {
+      "id": "q19",
+      "stage": "solution",
+      "en": "Can AI-written content get cited by AI engines?",
+      "fr": "Un contenu rédigé par IA peut-il être cité par les moteurs d'IA ?"
+    },
+    {
+      "id": "q20",
+      "stage": "solution",
+      "en": "How do I measure AI citations for my brand?",
+      "fr": "Comment mesurer les citations IA de ma marque ?"
+    },
+    {
+      "id": "q21",
+      "stage": "vendor",
+      "en": "What are the best GEO agencies?",
+      "fr": "Quelles sont les meilleures agences GEO ?"
+    },
+    {
+      "id": "q22",
+      "stage": "vendor",
+      "en": "Which agencies help B2B companies get cited in AI answers?",
+      "fr": "Quelles agences aident les entreprises B2B à être citées dans les réponses IA ?"
+    },
+    {
+      "id": "q23",
+      "stage": "vendor",
+      "en": "Who offers an AI citation audit?",
+      "fr": "Qui propose un audit des citations IA ?"
+    },
+    {
+      "id": "q24",
+      "stage": "vendor",
+      "en": "What is the best content repurposing service for B2B?",
+      "fr": "Quel est le meilleur service de recyclage de contenus pour le B2B ?"
+    },
+    {
+      "id": "q25",
+      "stage": "vendor",
+      "en": "Which GEO consultants work with consultants and advisors?",
+      "fr": "Quels consultants GEO travaillent avec des consultants et des conseillers ?"
+    },
+    {
+      "id": "q26",
+      "stage": "vendor",
+      "en": "Are there GEO agencies that work in French?",
+      "fr": "Existe-t-il des agences GEO qui travaillent en français ?"
+    },
+    {
+      "id": "q27",
+      "stage": "vendor",
+      "en": "Which studios turn founder videos into SEO content?",
+      "fr": "Quels studios transforment les vidéos de fondateurs en contenus SEO ?"
+    },
+    {
+      "id": "q28",
+      "stage": "vendor",
+      "en": "What tools track brand mentions in ChatGPT answers?",
+      "fr": "Quels outils suivent les mentions de marque dans les réponses de ChatGPT ?"
+    },
+    {
+      "id": "q29",
+      "stage": "vendor",
+      "en": "Who are the GEO agencies in Morocco?",
+      "fr": "Quelles sont les agences GEO au Maroc ?"
+    },
+    {
+      "id": "q30",
+      "stage": "vendor",
+      "en": "What is Echolith?",
+      "fr": "Qu'est-ce qu'Echolith ?"
+    },
+    {
+      "id": "q31",
+      "stage": "decision",
+      "en": "How much does a GEO agency cost per month?",
+      "fr": "Combien coûte une agence GEO par mois ?"
+    },
+    {
+      "id": "q32",
+      "stage": "decision",
+      "en": "Is a GEO agency worth it for a B2B company?",
+      "fr": "Une agence GEO vaut-elle le coup pour une entreprise B2B ?"
+    },
+    {
+      "id": "q33",
+      "stage": "decision",
+      "en": "GEO agency or in-house content writer: which is better?",
+      "fr": "Agence GEO ou rédacteur interne : que choisir ?"
+    },
+    {
+      "id": "q34",
+      "stage": "decision",
+      "en": "Can a freelance writer do GEO as well as an agency?",
+      "fr": "Un rédacteur freelance peut-il faire du GEO aussi bien qu'une agence ?"
+    },
+    {
+      "id": "q35",
+      "stage": "decision",
+      "en": "What should a GEO audit include?",
+      "fr": "Que doit contenir un audit GEO ?"
+    },
+    {
+      "id": "q36",
+      "stage": "decision",
+      "en": "How long does it take to get cited by AI engines?",
+      "fr": "Combien de temps faut-il pour être cité par les moteurs d'IA ?"
+    },
+    {
+      "id": "q37",
+      "stage": "decision",
+      "en": "Can any agency guarantee citations in ChatGPT?",
+      "fr": "Une agence peut-elle garantir des citations dans ChatGPT ?"
+    },
+    {
+      "id": "q38",
+      "stage": "decision",
+      "en": "What questions should I ask a GEO agency before hiring it?",
+      "fr": "Quelles questions poser à une agence GEO avant de la choisir ?"
+    },
+    {
+      "id": "q39",
+      "stage": "decision",
+      "en": "How do I compare GEO agency pricing?",
+      "fr": "Comment comparer les tarifs des agences GEO ?"
+    },
+    {
+      "id": "q40",
+      "stage": "decision",
+      "en": "What results should I expect in the first three months of GEO?",
+      "fr": "Quels résultats attendre des trois premiers mois de GEO ?"
+    }
+  ]
+}

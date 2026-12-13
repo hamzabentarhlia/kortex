@@ -20,9 +20,15 @@ for _m in pkgutil.iter_modules(__path__):
         MODULE_OF[_k] = _m.name
 
 
+SAMPLE_BADGE = {"en": "Sample data, fictional company", "fr": "Données d'exemple, entreprise fictive", "ar": "Sample data, fictional company"}
+
+
 def render(name, lang):
     kit.reset(name)
-    return f'<div class="vx" data-v="{name}">{REGISTRY[name](lang)}</div>'
+    out = REGISTRY[name](lang)
+    if re.search(r"\bacme\b", out, re.I):
+        out = f'<p class="sample-badge">{SAMPLE_BADGE.get(lang, SAMPLE_BADGE["en"])}</p>' + out
+    return f'<div class="vx" data-v="{name}"><!--vx:start-->{out}<!--vx:end--></div>'
 
 
 def modules_in(body):

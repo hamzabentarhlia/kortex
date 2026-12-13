@@ -53,11 +53,11 @@ html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg);color:v
 .btn.p{background:var(--acc);color:#0D2621;border-color:transparent}.light .btn.p{box-shadow:0 0 0 1px rgb(13 38 33/.2) inset}
 .toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:600;font-size:13px;animation:toast 12s linear both}
 @keyframes toast{0%,54%{opacity:0;transform:translate(-50%,20px)}56%,66%{opacity:1;transform:translate(-50%,0)}68%,100%{opacity:0;transform:translate(-50%,20px)}}
-.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+.grid{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th{font:500 10px Mono;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);text-align:left;padding:0 0 8px}
 td{border-top:1px solid var(--line);height:34px}
-td.c{text-align:center;width:84px}th+th{text-align:center}
+td.c{text-align:center;width:46px}th+th{width:46px;font-size:8.5px;letter-spacing:.02em;line-height:1.2;vertical-align:bottom}th+th{text-align:center}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid var(--mut);opacity:0;animation:dot 12s linear both;animation-delay:var(--d)}
 .dot.y{background:var(--acc);border-color:var(--acc)}
 @keyframes dot{0%,73%{opacity:0;transform:scale(.4)}76%,100%{opacity:1;transform:none}}
@@ -81,11 +81,11 @@ td.c{text-align:center;width:84px}th+th{text-align:center}
 <section class="main">
 <div class="top"><div><small>Acme Supply</small><b data-i>Workspace</b></div><span class="tag" data-i>Example · demo data</span></div>
 <div class="view v1">
-<div class="kpis"><div class="kpi"><span data-i>Source this month</span><b data-i>Webinar, 52 min</b></div><div class="kpi"><span data-i>Assets</span><b>20</b></div><div class="kpi"><span data-i>Waiting for you</span><b>3</b></div><div class="kpi"><span data-i>Citation check</span><b data-i>10 questions</b></div></div>
+<div class="kpis"><div class="kpi"><span data-i>Source this month</span><b data-i>Webinar, 52 min</b></div><div class="kpi"><span data-i>Assets</span><b>20</b></div><div class="kpi"><span data-i>Waiting for you</span><b>3</b></div><div class="kpi"><span data-i>Citation check</span><b data-i>5 engines</b></div></div>
 <div class="card"><h4 data-i>Latest deliverables</h4><ul class="rows" id="r1"></ul></div>
 </div>
 <div class="view v2">
-<div class="card"><h4 data-i>Deliverables, SWARM month 3</h4><ul class="rows" id="r2"></ul></div>
+<div class="card"><h4 data-i>Deliverables, Carve month 3</h4><ul class="rows" id="r2"></ul></div>
 <div class="panel"><span class="st rv swap"><span class="a" data-i>In review</span><span class="b" data-i>Approved</span></span><h3 data-i>FAQ: reviewing suppliers</h3>
 <div class="qa"><b data-i>How often should a mid-size manufacturer review suppliers?</b><span data-i>Quarterly for critical suppliers, yearly for the rest, with payment delays watched every month.</span></div>
 <div class="qa"><b data-i>What signals a supplier at risk before a missed delivery?</b><span data-i>Late payments to their own suppliers, staff turnover in quality roles, and slower quote responses.</span></div>
@@ -94,7 +94,7 @@ td.c{text-align:center;width:84px}th+th{text-align:center}
 <div class="toast" data-i>Approved. Publishing Tuesday.</div>
 </div>
 <div class="view v3"><div class="grid">
-<div class="card"><h4 data-i>Citation check, buyer questions</h4><table><thead><tr><th data-i>Question</th><th>ChatGPT</th><th>Perplexity</th><th>Gemini</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="card"><h4 data-i>Citation check, buyer questions</h4><table><thead><tr><th data-i>Question</th><th>ChatGPT</th><th>Perplexity</th><th>Gemini</th><th>Claude</th><th>AI Overviews</th></tr></thead><tbody id="tb"></tbody></table></div>
 <div class="card chart"><h4 data-i>Questions where Acme is cited, by run</h4>
 <svg viewBox="0 0 400 300" width="100%"><line x1="30" y1="270" x2="390" y2="270"/><line x1="30" y1="150" x2="390" y2="150"/><line x1="30" y1="30" x2="390" y2="30"/>
 <text x="0" y="274">0</text><text x="0" y="154">5</text><text x="0" y="34">10</text>
@@ -108,14 +108,14 @@ td.c{text-align:center;width:84px}th+th{text-align:center}
 const q = new URLSearchParams(location.search);
 if (q.get('theme') === 'light') document.documentElement.classList.add('light');
 const fr = q.get('lang') === 'fr';
-const T = {'Dashboard':'Tableau de bord','Profile':'Profil','Content engine':'Moteur de contenu','Deliverables':'Livrables','Intelligence':'Veille','Workspace':'Espace client','Example · demo data':'Exemple · données de démo','Source this month':'Source du mois','Webinar, 52 min':'Webinaire, 52 min','Assets':'Contenus','Waiting for you':'En attente de vous','Citation check':'Vérification des citations','10 questions':'10 questions','Latest deliverables':'Derniers livrables','Deliverables, SWARM month 3':'Livrables, SWARM mois 3','In review':'En relecture','Approved':'Validé','FAQ: reviewing suppliers':'FAQ : revoir ses fournisseurs','How often should a mid-size manufacturer review suppliers?':'À quelle fréquence une PME industrielle doit-elle revoir ses fournisseurs ?','Quarterly for critical suppliers, yearly for the rest, with payment delays watched every month.':'Chaque trimestre pour les fournisseurs critiques, chaque année pour les autres, avec un suivi mensuel des retards de paiement.','What signals a supplier at risk before a missed delivery?':'Quels signaux annoncent un fournisseur à risque avant une livraison manquée ?','Late payments to their own suppliers, staff turnover in quality roles, and slower quote responses.':'Des retards de paiement chez ses propres fournisseurs, du turnover en qualité et des devis plus lents.','8 questions':'8 questions','3 sources cited':'3 sources citées','Reviewed by Hamza':'Relu par Hamza','Approve':'Valider','Comment':'Commenter','Approved. Publishing Tuesday.':'Validé. Publication mardi.','Citation check, buyer questions':"Vérification, questions d'acheteurs",'Question':'Question','Questions where Acme is cited, by run':'Questions où Acme est cité, par passage','Run 1':'Passage 1'};
+const T = {'Dashboard':'Tableau de bord','Profile':'Profil','Content engine':'Moteur de contenu','Deliverables':'Livrables','Intelligence':'Veille','Workspace':'Espace client','Example · demo data':'Exemple · données de démo','Source this month':'Source du mois','Webinar, 52 min':'Webinaire, 52 min','Assets':'Contenus','Waiting for you':'En attente de vous','Citation check':'Vérification des citations','5 engines':'5 moteurs','Latest deliverables':'Derniers livrables','Deliverables, Carve month 3':'Livrables, Carve mois 3','In review':'En relecture','Approved':'Validé','FAQ: reviewing suppliers':'FAQ : revoir ses fournisseurs','How often should a mid-size manufacturer review suppliers?':'À quelle fréquence une PME industrielle doit-elle revoir ses fournisseurs ?','Quarterly for critical suppliers, yearly for the rest, with payment delays watched every month.':'Chaque trimestre pour les fournisseurs critiques, chaque année pour les autres, avec un suivi mensuel des retards de paiement.','What signals a supplier at risk before a missed delivery?':'Quels signaux annoncent un fournisseur à risque avant une livraison manquée ?','Late payments to their own suppliers, staff turnover in quality roles, and slower quote responses.':'Des retards de paiement chez ses propres fournisseurs, du turnover en qualité et des devis plus lents.','8 questions':'8 questions','3 sources cited':'3 sources citées','Reviewed by Hamza':'Relu par Hamza','Approve':'Valider','Comment':'Commenter','Approved. Publishing Tuesday.':'Validé. Publication mardi.','Citation check, buyer questions':"Vérification, questions d'acheteurs",'Question':'Question','Questions where Acme is cited, by run':'Questions où Acme est cité, par passage','Run 1':'Passage 1'};
 const t = (s) => fr ? (T[s] || s) : s;
 const rows = [['Pillar: the supplier audit gap','Pilier : les angles morts de l’audit','live','Published','Publié'],['Comparison: spreadsheet vs monitoring','Comparatif : tableur ou suivi continu','ok','Approved','Validé'],['FAQ: reviewing suppliers','FAQ : revoir ses fournisseurs','rv','In review','En relecture'],['Newsletter, week 2','Newsletter, semaine 2','rv','In review','En relecture'],['LinkedIn posts, week 2','Posts LinkedIn, semaine 2','','Drafting','Rédaction']];
 const li = (r, i, swap) => `<li class="${swap && i === 2 ? 'row-hot' : ''}" style="padding:0 8px"><span>${fr ? r[1] : r[0]}</span>${swap && i === 2 ? `<span class="st rv swap"><span class="a">${fr ? r[4] : r[3]}</span><span class="b">${t('Approved')}</span></span>` : `<span class="st ${r[2]}">${fr ? r[4] : r[3]}</span>`}</li>`;
 document.getElementById('r1').innerHTML = rows.slice(0, 4).map((r, i) => li(r, i, false)).join('');
 document.getElementById('r2').innerHTML = rows.map((r, i) => li(r, i, true)).join('');
 const qs = fr ? ['Meilleur logiciel d’audit fournisseur','Tableur ou suivi continu ?','Signaux de risque fournisseur','Fréquence de revue fournisseur','Coût d’une défaillance fournisseur'] : ['Best supplier audit software','Spreadsheet or continuous monitoring?','Supplier risk warning signs','How often to review suppliers','Cost of a supplier failure'];
-const hit = [[1,1,0],[1,0,1],[0,1,0],[1,1,1],[0,0,0]];
-document.getElementById('tb').innerHTML = qs.map((q, i) => `<tr><td>${q}</td>${hit[i].map((h, j) => `<td class="c"><span class="dot ${h ? 'y' : ''}" style="--d:${(i * 3 + j) * 40}ms"></span></td>`).join('')}</tr>`).join('');
+const hit = [[1,1,0,0,1],[1,0,1,0,0],[0,1,0,1,0],[1,1,1,0,1],[0,0,0,0,0]];
+document.getElementById('tb').innerHTML = qs.map((q, i) => `<tr><td>${q}</td>${hit[i].map((h, j) => `<td class="c"><span class="dot ${h ? 'y' : ''}" style="--d:${(i * 5 + j) * 30}ms"></span></td>`).join('')}</tr>`).join('');
 document.querySelectorAll('[data-i]').forEach((el) => { el.textContent = t(el.textContent); });
 </script></body></html>

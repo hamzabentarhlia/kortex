@@ -110,6 +110,21 @@
     {
       "name": "dashboard-en",
       "light": "dashboard-en-light",
+      "title": "The client workspace, with demo data",
+      "chapters": [
+        [
+          0,
+          "Dashboard"
+        ],
+        [
+          3,
+          "Approve a deliverable"
+        ],
+        [
+          11,
+          "Citation check"
+        ]
+      ],
       "width": 1920,
       "height": 1080,
       "heights": [
@@ -117,22 +132,37 @@
         720
       ],
       "decorative": false,
-      "alt_en": "Example walkthrough of the client workspace with demo data: the dashboard, a FAQ deliverable opened and approved, then the citation check by engine and a line of questions cited per run.",
+      "alt_en": "Example walkthrough of the client workspace with demo data: the dashboard, a FAQ deliverable opened and approved, then the citation check across ChatGPT, Perplexity, Gemini, Claude and Google AI Overviews.",
       "alt_fr": "",
       "caption_en": "Example, demo data. The client workspace: open a deliverable, approve it, then read the citation check.",
       "caption_fr": "",
       "credit": "Echolith",
       "license": "Owned by Echolith (rendered in-house)",
-      "source": "scripts/media/dashboard.html (demo data from data/demo.json and src/visuals/portal.py), recorded with scripts/media/record.mjs",
+      "source": "scripts/media/dashboard.html, recorded with scripts/render-videos.mjs, EN",
       "usage": [
-        "/ (workspace section)",
-        "/pricing/ (header)"
+        "/method/ (first month section)"
       ],
+      "seconds": 15,
       "speech": false
     },
     {
       "name": "dashboard-fr",
       "light": "dashboard-fr-light",
+      "title": "L’espace client, avec des données de démo",
+      "chapters": [
+        [
+          0,
+          "Tableau de bord"
+        ],
+        [
+          3,
+          "Valider un livrable"
+        ],
+        [
+          11,
+          "Vérification des citations"
+        ]
+      ],
       "width": 1920,
       "height": 1080,
       "heights": [
@@ -141,16 +171,16 @@
       ],
       "decorative": false,
       "alt_en": "",
-      "alt_fr": "Exemple de parcours dans l'espace client avec des données de démo : le tableau de bord, une FAQ ouverte puis validée, enfin la vérification des citations par moteur et la courbe des questions citées par passage.",
+      "alt_fr": "Exemple de l'espace client avec des données de démo : le tableau de bord, un livrable FAQ ouvert puis validé, puis la vérification des citations sur ChatGPT, Perplexity, Gemini, Claude et Google AI Overviews.",
       "caption_en": "",
       "caption_fr": "Exemple, données de démo. L'espace client : ouvrir un livrable, le valider, puis lire la vérification des citations.",
       "credit": "Echolith",
       "license": "Owned by Echolith (rendered in-house)",
-      "source": "scripts/media/dashboard.html?lang=fr, recorded with scripts/media/record.mjs",
+      "source": "scripts/media/dashboard.html, recorded with scripts/render-videos.mjs, FR",
       "usage": [
-        "/fr/ (espace client)",
-        "/fr/pricing/ (en-tête)"
+        "/method/ (first month section)"
       ],
+      "seconds": 15,
       "speech": false
     },
     {
@@ -174,7 +204,9 @@
         "/ (what you receive)",
         "/blog/ and /fr/blog/ featured cover (film-lantern stand-in)"
       ],
-      "speech": false
+      "speech": false,
+      "title_en": "An article page being assembled",
+      "title_fr": "Une page article en construction"
     },
     {
       "name": "asset-faq",
@@ -196,7 +228,9 @@
       "usage": [
         "/ (what you receive)"
       ],
-      "speech": false
+      "speech": false,
+      "title_en": "A FAQ page being assembled",
+      "title_fr": "Une page FAQ en construction"
     },
     {
       "name": "asset-comparison",
@@ -218,7 +252,9 @@
       "usage": [
         "/ (what you receive)"
       ],
-      "speech": false
+      "speech": false,
+      "title_en": "A comparison page being assembled",
+      "title_fr": "Un comparatif en construction"
     },
     {
       "name": "asset-post",
@@ -240,7 +276,9 @@
       "usage": [
         "/ (what you receive)"
       ],
-      "speech": false
+      "speech": false,
+      "title_en": "A LinkedIn post being assembled",
+      "title_fr": "Un post LinkedIn en construction"
     },
     {
       "name": "pipeline-en",
@@ -264,7 +302,8 @@
         "/how-it-works/ (step by step, scroll-scrubbed)",
         "/solutions/ and every English solutions page (loop under the hero)"
       ],
-      "speech": false
+      "speech": false,
+      "title": "The method drawn stage by stage"
     },
     {
       "name": "pipeline-fr",
@@ -288,7 +327,8 @@
         "/fr/how-it-works/ (étape par étape, piloté par le défilement)",
         "/fr/solutions/ et chaque page solutions en français (boucle sous l'en-tête)"
       ],
-      "speech": false
+      "speech": false,
+      "title": "La méthode dessinée étape par étape"
     },
     {
       "name": "deal-en",
@@ -310,7 +350,8 @@
       "usage": [
         "/ (what you receive)"
       ],
-      "speech": false
+      "speech": false,
+      "title": "Six example assets from one source"
     },
     {
       "name": "deal-fr",
@@ -332,11 +373,27 @@
       "usage": [
         "/fr/ (ce que vous recevez)"
       ],
-      "speech": false
+      "speech": false,
+      "title": "Six contenus d'exemple tirés d'une source"
     },
     {
       "name": "echo-en",
       "light": "echo-en-light",
+      "title": "The echo test, run on its sample",
+      "chapters": [
+        [
+          0,
+          "Load the sample"
+        ],
+        [
+          3,
+          "Run the test"
+        ],
+        [
+          6,
+          "Read the checks"
+        ]
+      ],
       "width": 1920,
       "height": 1080,
       "heights": [
@@ -344,21 +401,38 @@
         720
       ],
       "decorative": false,
-      "alt_en": "The echo test on this site scoring its own sample paragraph, then listing each rule it checked.",
+      "alt_en": "The echo test on this site scoring its built-in sample paragraph, then listing each rule it checked and marking the text.",
       "alt_fr": "",
       "caption_en": "Recorded from the echo test on this page, with its built-in sample.",
       "caption_fr": "",
       "credit": "Echolith",
       "license": "Owned by Echolith (rendered in-house)",
-      "source": "the /stone/ echo test on this site running its own sample, recorded with scripts/media/capture.mjs, EN page",
+      "source": "the /echo-test/ page on this site, recorded with scripts/render-videos.mjs, EN",
       "usage": [
-        "/stone/ (under the hero)"
+        "/echo-test/ (under the hero)",
+        "/resources/ (tools)"
       ],
+      "seconds": 14,
       "speech": false
     },
     {
       "name": "echo-fr",
       "light": "echo-fr-light",
+      "title": "Le test d’écho, lancé sur son exemple",
+      "chapters": [
+        [
+          0,
+          "Charger l’exemple"
+        ],
+        [
+          3,
+          "Lancer le test"
+        ],
+        [
+          6,
+          "Lire les vérifications"
+        ]
+      ],
       "width": 1920,
       "height": 1080,
       "heights": [
@@ -367,15 +441,17 @@
       ],
       "decorative": false,
       "alt_en": "",
-      "alt_fr": "Le test d'écho de ce site qui note son propre paragraphe d'exemple, puis liste chaque règle vérifiée.",
+      "alt_fr": "Le test d'écho de ce site qui note son paragraphe d'exemple, puis liste chaque règle vérifiée et annote le texte.",
       "caption_en": "",
       "caption_fr": "Enregistré depuis le test d'écho de cette page, avec son exemple intégré.",
       "credit": "Echolith",
       "license": "Owned by Echolith (rendered in-house)",
-      "source": "the /stone/ echo test on this site running its own sample, recorded with scripts/media/capture.mjs, FR page",
+      "source": "the /echo-test/ page on this site, recorded with scripts/render-videos.mjs, FR",
       "usage": [
-        "/fr/stone/ (sous l'en-tête)"
+        "/echo-test/ (under the hero)",
+        "/resources/ (tools)"
       ],
+      "seconds": 14,
       "speech": false
     },
     {
@@ -398,7 +474,8 @@
       "usage": [
         "/glossary/ (under the hero)"
       ],
-      "speech": false
+      "speech": false,
+      "title": "Glossary cards from this site"
     },
     {
       "name": "glossary-fr",
@@ -420,7 +497,8 @@
       "usage": [
         "/fr/glossary/ (sous l'en-tête)"
       ],
-      "speech": false
+      "speech": false,
+      "title": "Les fiches du glossaire de ce site"
     },
     {
       "name": "report-en",
@@ -442,7 +520,8 @@
       "usage": [
         "/audit/ (under the hero)"
       ],
-      "speech": false
+      "speech": false,
+      "title": "Illustrative sample audit report"
     },
     {
       "name": "report-fr",
@@ -464,6 +543,133 @@
       "usage": [
         "/fr/audit/ (sous l'en-tête)"
       ],
+      "speech": false,
+      "title": "Exemple illustratif de rapport d'audit"
+    },
+    {
+      "name": "calc-en",
+      "light": "calc-en-light",
+      "title": "The cost calculator, three inputs",
+      "chapters": [
+        [
+          0,
+          "Sources per month"
+        ],
+        [
+          4.5,
+          "Hours per piece"
+        ],
+        [
+          9,
+          "Hourly rate"
+        ]
+      ],
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "The cost calculator on the pricing page: three sliders for sources per month, hours per piece and hourly rate, with the in-house cost and the matching Echolith plan updating as they move.",
+      "alt_fr": "",
+      "caption_en": "Recorded from the calculator on the pricing page.",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "the /pricing/ page on this site, recorded with scripts/render-videos.mjs, EN",
+      "usage": [
+        "/resources/ (tools)"
+      ],
+      "seconds": 15,
+      "speech": false
+    },
+    {
+      "name": "walk-pipeline-en",
+      "light": "walk-pipeline-en-light",
+      "title": "The pipeline, one source to published pages",
+      "chapters": [],
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "One source moving through the five stages of the method: transcript, ideas, drafts, human review and published pages, recorded from the pipeline diagram on this site.",
+      "alt_fr": "",
+      "caption_en": "The pipeline diagram from this site, played at half speed.",
+      "caption_fr": "",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/media/pipeline.html, recorded with scripts/render-videos.mjs, EN",
+      "usage": [
+        "/b2b/, /creators/, /ecommerce/ and the from-* pages (under the hero)"
+      ],
+      "seconds": 16,
+      "speech": false
+    },
+    {
+      "name": "walk-pipeline-fr",
+      "light": "walk-pipeline-fr-light",
+      "title": "Le pipeline, d’une source aux pages publiées",
+      "chapters": [],
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "",
+      "alt_fr": "Une source qui traverse les cinq étapes de la méthode : transcription, idées, brouillons, relecture humaine et pages publiées, enregistrée depuis le schéma du pipeline de ce site.",
+      "caption_en": "",
+      "caption_fr": "Le schéma du pipeline de ce site, joué à mi-vitesse.",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "scripts/media/pipeline.html, recorded with scripts/render-videos.mjs, FR",
+      "usage": [
+        "/b2b/, /creators/, /ecommerce/ and the from-* pages (under the hero)"
+      ],
+      "seconds": 16,
+      "speech": false
+    },
+    {
+      "name": "calc-fr",
+      "light": "calc-fr-light",
+      "title": "Le calculateur de coût, trois réglages",
+      "chapters": [
+        [
+          0,
+          "Sources par mois"
+        ],
+        [
+          4.5,
+          "Heures par contenu"
+        ],
+        [
+          9,
+          "Taux horaire"
+        ]
+      ],
+      "width": 1920,
+      "height": 1080,
+      "heights": [
+        1080,
+        720
+      ],
+      "decorative": false,
+      "alt_en": "",
+      "alt_fr": "Le calculateur de la page tarifs : trois curseurs pour les sources par mois, les heures par contenu et le taux horaire, avec le coût en interne et la formule Echolith qui se mettent à jour.",
+      "caption_en": "",
+      "caption_fr": "Enregistré depuis le calculateur de la page tarifs.",
+      "credit": "Echolith",
+      "license": "Owned by Echolith (rendered in-house)",
+      "source": "the /pricing/ page on this site, recorded with scripts/render-videos.mjs, FR",
+      "usage": [
+        "/resources/ (tools)"
+      ],
+      "seconds": 15,
       "speech": false
     }
   ],

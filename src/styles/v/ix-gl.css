@@ -1,6 +1,6 @@
-.gl-rail{position:sticky;top:84px;z-index:6;display:flex;gap:2px;margin:0 0 28px;padding:6px;overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);backdrop-filter:blur(8px);scrollbar-width:none}
+.gl-rail{position:sticky;top:84px;z-index:6;display:flex;gap:2px;margin:0 0 28px;padding:6px;overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);scrollbar-width:none}
 .gl-rail::-webkit-scrollbar{display:none}
-.gl-rail a{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--ink-muted);font:700 14px var(--ff-mono);text-decoration:none;transition:background var(--dur-fast),color var(--dur-fast)}
+.gl-rail a{flex:0 0 auto;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--ink-muted);font:700 14px var(--ff-mono);text-decoration:none}
 .gl-rail a:hover{background:var(--surface-2);color:var(--ink)}
 .gl-rail a[aria-current=true]{background:var(--ink);color:var(--bg)}
 .gl-rail a:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}

@@ -271,7 +271,7 @@ def llms(lang):
         ("e", ""),
         ("h", f"{h}{h} <bdi>" + T(lang, "Key pages", "Pages clés", "الصفحات الأساسية") + "</bdi>"),
         ("l", ("pricing", T(lang, "Pricing", "Tarifs", "الأسعار"), T(lang, "plans and prices", "offres et prix", "الباقات والأسعار"))),
-        ("l", ("how-it-works", T(lang, "How it works", "Méthode", "طريقة العمل"), T(lang, "the method, step by step", "la méthode, étape par étape", "المنهج خطوة بخطوة"))),
+        ("l", ("how-it-works", T(lang, "Method", "Méthode", "طريقة العمل"), T(lang, "the method, step by step", "la méthode, étape par étape", "المنهج خطوة بخطوة"))),
         ("l", ("glossary", T(lang, "Glossary", "Glossaire", "المعجم"), T(lang, "short definitions", "définitions courtes", "تعريفات قصيرة"))),
         ("l", ("about", T(lang, "About", "À propos", "من نحن"), T(lang, "who is behind it", "qui est derrière", "من يقف وراءها"))),
     ]

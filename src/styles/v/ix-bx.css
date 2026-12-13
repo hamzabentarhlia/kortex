@@ -1,6 +1,6 @@
 .bx-tools{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:26px}
 .bx-chips{display:flex;flex-wrap:wrap;gap:8px}
-.bx-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink-muted);font:600 14.5px var(--ff-body);text-decoration:none;cursor:pointer;transition:background var(--dur-fast) var(--ease-out),border-color var(--dur-fast),color var(--dur-fast)}
+.bx-chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--surface);color:var(--ink-muted);font:600 14.5px var(--ff-body);text-decoration:none;cursor:pointer}
 .bx-chip span{font:500 12px var(--ff-mono);color:var(--ink-muted)}
 .bx-chip:hover{color:var(--ink);border-color:var(--ink-muted)}
 .bx-chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}

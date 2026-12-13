@@ -17,7 +17,7 @@ def _nav(lang, active):
 
 
 def _head(lang, title):
-    return f'<div class="pt-head"><div><small>Acme</small><b>{title}</b></div><span class="pt-plan">SWARM</span>{label(kit.DEMO[lang], "demo")}</div>'
+    return f'<div class="pt-head"><div><small>Acme</small><b>{title}</b></div><span class="pt-plan">{"Taille" if lang == "fr" else "Carve"}</span>{label(kit.DEMO[lang], "demo")}</div>'
 
 
 def _status(lang, kind):
@@ -120,8 +120,8 @@ def home_workspace(lang):
     ws = T(lang, "Client workspace", "Espace client", "مساحة العميل")
     return (
         '<div class="pw">'
-        f'<div class="pw-browser" data-parallax="0.04">{frame(dashboard(lang), "browser", ws)}</div>'
-        f'<div class="pw-phone" data-parallax="0.1">{frame(deliverables_phone(lang), "phone")}</div>'
+        f'<div class="pw-browser">{frame(dashboard(lang), "browser", ws)}</div>'
+        f'<div class="pw-phone">{frame(deliverables_phone(lang), "phone")}</div>'
         "</div>"
     )
 
@@ -130,8 +130,8 @@ def hiw_workspace(lang):
     ws = T(lang, "Client workspace", "Espace client", "مساحة العميل")
     return (
         '<div class="pw pw-hiw">'
-        f'<div class="pw-browser" data-parallax="0.04">{frame(engine(lang), "browser", ws)}</div>'
-        f'<div class="pw-phone" data-parallax="0.1">{frame(intelligence_phone(lang), "phone")}</div>'
+        f'<div class="pw-browser">{frame(engine(lang), "browser", ws)}</div>'
+        f'<div class="pw-phone">{frame(intelligence_phone(lang), "phone")}</div>'
         "</div>"
     )
 

@@ -4,7 +4,7 @@ Send: day 0, immediately after the form
 
 Hi {{first_name}},
 
-Here is the checklist: https://www.kortexlab.me/assets/downloads/kortex-geo-audit-checklist-en.pdf
+Here is the checklist: https://echolith.studio/assets/downloads/echolith-geo-audit-checklist-en.pdf
 
 It has 27 checks in five groups. For each one you get how to check it and what a pass looks like, plus a score sheet.
 
