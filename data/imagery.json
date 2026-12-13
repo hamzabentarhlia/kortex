@@ -36,7 +36,7 @@
       "full_bleed": true,
       "alt_en": "A travertine pavilion beside a green-tiled pool that runs to the edge of a hillside at dawn.",
       "alt_fr": "Un pavillon en travertin à côté d'un bassin carrelé de vert qui court jusqu'au bord d'une colline à l'aube.",
-      "qa": "pass: clean travertine edges and water line, no seams"
+      "qa": "pass: Real-ESRGAN removes the JPEG blocking; travertine texture slightly smoother, edges and water line clean"
     },
     {
       "name": "spiral-dome",
@@ -63,7 +63,7 @@
       },
       "alt_en": "Rings spread across a square pool edged with basalt and green tile, reflecting the arcade above.",
       "alt_fr": "Des cercles s'étendent sur un bassin carré bordé de basalte et de carreaux verts, où se reflète l'arcade.",
-      "qa": "pass: ripple rings and tile grout sharp"
+      "qa": "pass: Real-ESRGAN removes the JPEG blocking; ripple rings sharper, tile grout holds"
     },
     {
       "name": "arcade-channel",
@@ -76,7 +76,7 @@
       "full_bleed": true,
       "alt_en": "A long stone arcade with a narrow channel of green-tiled water running down its centre.",
       "alt_fr": "Une longue arcade en pierre parcourue en son centre par un étroit canal d'eau carrelé de vert.",
-      "qa": "pass: column edges clean, channel tiles regular"
+      "qa": "pass: Real-ESRGAN removes the JPEG blocking; column edges clean, channel ripples hold"
     },
     {
       "name": "layered-cube",
@@ -228,7 +228,7 @@
       "full_bleed": true,
       "alt_en": "Stepped stone seating curves around still water, with an arcade on the right in morning haze.",
       "alt_fr": "Des gradins de pierre entourent une eau calme, avec une arcade à droite dans la brume du matin.",
-      "qa": "pass with note: distant stairs are stylised at 100%; used at 21:9 and 3:2 where they read as texture"
+      "qa": "pass with note: Real-ESRGAN removes the JPEG blocking; distant stairs stay stylised and read as texture at 21:9 and 3:2"
     },
     {
       "name": "courtyard-line",

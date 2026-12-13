@@ -54,10 +54,10 @@ Imagery addendum, 2026-12-13. 17 of the 20 supplied images are in use, one slot 
 
 | Image | Slot | Variant sizes (light / dark) | Upscale | 100% verdict |
 |---|---|---|---|---|
-| `pavilion-pool` | Home hero, dark mode, desktop and tablet | 21:9 1600 px AVIF 43 / 36 KB | Real-ESRGAN x4plus, then Lanczos 1.71x | pass: clean travertine edges and water line, no seams |
+| `pavilion-pool` | Home hero, dark mode, desktop and tablet | 21:9 1600 px AVIF 43 / 36 KB | Real-ESRGAN x4plus, then Lanczos 1.71x | pass: Real-ESRGAN removes the JPEG blocking; travertine texture slightly smoother, edges and water line clean |
 | `spiral-dome` | Home hero on phones (dark mode), home signature frame, Open Graph cards | 9:16 1024 px AVIF 133 / 112 KB; 16:10 1600 px AVIF 90 / 79 KB | Lanczos + unsharp 2.12x | pass: tread edges hold at 100%, mild noise in the oculus |
-| `ripple-pool` | /echo-test/ hero | 4:5 1600 px AVIF 194 / 167 KB | Lanczos + unsharp 2.12x | pass: ripple rings and tile grout sharp |
-| `arcade-channel` | /method/ full-bleed band under the hero | 21:9 1600 px AVIF 63 / 52 KB | Lanczos + unsharp 1.71x | pass: column edges clean, channel tiles regular |
+| `ripple-pool` | /echo-test/ hero | 4:5 1600 px AVIF 189 / 161 KB | Real-ESRGAN x4plus, then Lanczos 2.12x | pass: Real-ESRGAN removes the JPEG blocking; ripple rings sharper, tile grout holds |
+| `arcade-channel` | /method/ full-bleed band under the hero | 21:9 1600 px AVIF 39 / 33 KB | Real-ESRGAN x4plus, then Lanczos 1.71x | pass: Real-ESRGAN removes the JPEG blocking; column edges clean, channel ripples hold |
 | `layered-cube` | /pricing/ hero | 1:1 1600 px AVIF 124 / 108 KB | Lanczos + unsharp 2.50x | pass: glass layers and chisel marks hold |
 | `skylight-pool` | Home engines and citation section | 4:5 1600 px AVIF 122 / 102 KB | Lanczos + unsharp 2.12x | pass: light shaft and tile grid clean |
 | `fluted-glass` | /proof/ hero | 1:1 1600 px AVIF 104 / 89 KB | Lanczos + unsharp 2.50x | pass: flutes regular, no banding |
@@ -69,13 +69,13 @@ Imagery addendum, 2026-12-13. 17 of the 20 supplied images are in use, one slot 
 | `arch-amphitheatre` | /contact/ hero | 4:5 1600 px AVIF 154 / 126 KB | Lanczos + unsharp 2.29x | pass: steps and arch clean |
 | `corridor-channel` | 404 hero | 4:5 1024 px AVIF 71 / 55 KB | Lanczos + unsharp 1.90x | pass: perspective lines straight, sun flare soft |
 | `sand-pour` | Article cover rotation | 3:2 1600 px AVIF 53 / 46 KB | Lanczos + unsharp 2.22x | pass: grain stream reads as sand, no smearing |
-| `amphitheatre-water` | Article cover rotation; /solutions/ full-bleed band | 3:2 1600 px AVIF 57 / 49 KB; 21:9 1600 px AVIF 50 / 42 KB | Lanczos + unsharp 1.71x | pass with note: distant stairs are stylised at 100%; used at 21:9 and 3:2 where they read as texture |
+| `amphitheatre-water` | Article cover rotation; /solutions/ full-bleed band | 3:2 1600 px AVIF 43 / 37 KB; 21:9 1600 px AVIF 36 / 30 KB | Real-ESRGAN x4plus, then Lanczos 1.71x | pass with note: Real-ESRGAN removes the JPEG blocking; distant stairs stay stylised and read as texture at 21:9 and 3:2 |
 | `courtyard-line` | Article cover rotation | 3:2 1600 px AVIF 98 / 83 KB | Lanczos + unsharp 1.90x | pass: green line and paving clean |
 
 | Check | Result |
 |---|---|
-| Budget | `media/images/` 9.86 MB of 12 MB; largest 1600 px file 194 KB (limit 450) |
-| Upscale | Every master reaches 2560 px on the long edge or the widest export, whichever is larger. Real-ESRGAN x4plus (ncnn on CPU through Mesa lavapipe) ran on 1 image (`pavilion-pool`), at about 20 minutes each. The rest use Lanczos plus unsharp mask. `images.py` picks up any Real-ESRGAN output in `media/incoming/images/esrgan/`, so the owner can rerun the rest with `REALESRGAN=/path/to/realesrgan-ncnn-vulkan node scripts/ingest-images.mjs`. No image displays above 1.0x of its exported width |
+| Budget | `media/images/` 9.26 MB of 12 MB; largest 1600 px file 189 KB (limit 450) |
+| Upscale | Every master reaches 2560 px on the long edge or the widest export, whichever is larger. Real-ESRGAN x4plus (ncnn on CPU through Mesa lavapipe) ran on 4 images (`pavilion-pool`, `ripple-pool`, `arcade-channel`, `amphitheatre-water`), at about 20 minutes each. The rest use Lanczos plus unsharp mask. `images.py` picks up any Real-ESRGAN output in `media/incoming/images/esrgan/`, so the owner can rerun the rest with `REALESRGAN=/path/to/realesrgan-ncnn-vulkan node scripts/ingest-images.mjs`. No image displays above 1.0x of its exported width |
 | Grade | Applied at export, no CSS filters. Pages load only the active theme's variant: each `<source>` carries `media="(prefers-color-scheme: …)"`, and `window.kxPic()` rewrites it when the visitor picks a theme with the toggle |
 | Formats | AVIF q50 at 640, 1024, 1600 and 2560 px (up to each slot's largest size), WebP q75 up to 1024 px, one JPEG at 640 px, a 24 px placeholder as a data URI, explicit width and height, `fetchpriority="high"` only on the page's hero image |
 | Crops | 21:9, 16:9, 16:10, 4:5, 3:2, 1:1 and 9:16, with focal points in `media/images/focal.json` applied through `object-position` |
@@ -141,4 +141,4 @@ Five subjects in the slot map were not in the supplied set. Each slot uses the c
 15. Explainer `planned_week` in `data/explainer.json`
 16. Date of the 13 Dec changelog entry in `data/citations.json`: the changes go live only when the owner merges
 17. Five brand images named in the imagery slot map were not supplied: stone slab over sand ripples, hanging green glass, brass mobile, lantern hammam, kintsugi block. Substitutes are listed under Imagery
-18. Real-ESRGAN on the remaining Lanczos images, if wanted: `REALESRGAN=/path/to/realesrgan-ncnn-vulkan node scripts/ingest-images.mjs`
+18. Real-ESRGAN on the 13 images still upscaled with Lanczos, if wanted: `REALESRGAN=/path/to/realesrgan-ncnn-vulkan node scripts/ingest-images.mjs`
