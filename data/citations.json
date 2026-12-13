@@ -2,6 +2,11 @@
   "runs": [],
   "changelog": [
     {
+      "date": "2026-12-13",
+      "en": "Moved the method page to /method/ with a redirect from the old address, merged 25 glossary terms into 15, added six articles and recorded walkthroughs of the echo test and the calculator.",
+      "fr": "Déplacement de la page méthode vers /fr/method/ avec une redirection depuis l'ancienne adresse, fusion de 25 termes du glossaire en 15, ajout de six articles et enregistrement de démonstrations du test d'écho et du calculateur."
+    },
+    {
       "date": "2026-11-14",
       "en": "Added the first teardown, of our own pricing page, with real screenshots and the counts behind it. Added the pipeline demo on the home page and the cost calculator on the pricing page.",
       "fr": "Ajout de la première analyse, celle de notre propre page de tarifs, avec de vraies captures et les chiffres qui la fondent. Ajout de la démo du pipeline sur la page d'accueil et du calculateur de coût sur la page de tarifs."

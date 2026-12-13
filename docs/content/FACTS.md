@@ -90,4 +90,32 @@ Articles were checked for third-party statistics. None is kept without a fetched
 
 | Statistic | Source URL | Read on | Status |
 |---|---|---|---|
-| (none) | | | |
+| No third-party percentage, market size or traffic figure | n/a | 2026-12-13 | None in any article |
+| Audit question set: EN 3 to 14 words, median 9; FR 2 to 14, median 9.5; 1 branded; 8 name an engine | File: `data/questions.json` | 2026-12-13 | Kept in /blog/how-we-choose-audit-questions/ |
+| Google ended the FAQ rich result on 7 May 2026 | https://developers.google.com/search/updates | 2026-12-13 | Kept |
+
+## Sources checked for "Sources last verified"
+
+Every external URL cited in an article was fetched on 2026-12-13. All returned HTTP 200. Articles carry `verified: 2026-12-13`.
+
+| URL | HTTP | Read on |
+|---|---|---|
+| https://developers.google.com/search/docs/appearance/ai-features | 200 | 2026-12-13 |
+| https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data | 200 | 2026-12-13 |
+| https://developers.google.com/search/docs/appearance/structured-data/organization | 200 | 2026-12-13 |
+| https://developers.google.com/search/docs/appearance/structured-data/sd-policies | 200 | 2026-12-13 |
+| https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls | 200 | 2026-12-13 |
+| https://developers.google.com/search/docs/essentials/spam-policies | 200 | 2026-12-13 |
+| https://developers.google.com/search/docs/fundamentals/ai-optimization-guide | 200 | 2026-12-13 |
+| https://developers.google.com/search/docs/fundamentals/creating-helpful-content | 200 | 2026-12-13 |
+| https://developers.google.com/search/docs/fundamentals/using-gen-ai-content | 200 | 2026-12-13 |
+| https://developers.google.com/search/docs/specialty/international/localized-versions | 200 | 2026-12-13 |
+| https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites | 200 | 2026-12-13 |
+| https://developers.google.com/search/updates | 200 | 2026-12-13 |
+| https://docs.perplexity.ai/guides/bots | 200 | 2026-12-13 |
+| https://llmstxt.org | 200 | 2026-12-13 |
+| https://schema.org/DefinedTerm | 200 | 2026-12-13 |
+| https://schema.org/FAQPage | 200 | 2026-12-13 |
+| https://schema.org/Organization | 200 | 2026-12-13 |
+| https://schema.org/Person | 200 | 2026-12-13 |
+

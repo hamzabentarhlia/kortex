@@ -287,3 +287,34 @@ html.tab-hidden *{animation-play-state:paused!important}
 .ambient-line time{color:var(--ink)}
 .field label{display:inline-block;transition:transform 180ms cubic-bezier(.3,1.4,.5,1)}
 .field:focus-within label{transform:translateY(-2px)}
+.vid-ch{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.vid-ch button{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.vid-ch button:hover{border-color:var(--line-strong)}
+.vid-ch time{color:var(--ink-muted)}
+.vid-month{margin-top:var(--space-4,32px)}
+.tool-grid{align-items:stretch}
+.tool-card{display:flex;flex-direction:column;gap:10px}
+.tool-card .vid{margin:-1px -1px 6px}
+.tool-card .card-link{margin-top:auto;min-height:44px;display:inline-flex;align-items:center}
+.xp{display:grid;gap:24px;align-items:start}
+@media (min-width:900px){.xp{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.xp-player{margin:0;border:1px solid var(--line);border-radius:var(--radius,14px);overflow:hidden;background:var(--surface)}
+.xp-player video{display:block;width:100%;height:auto}
+.xp-frame{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:var(--radius,14px);overflow:hidden;background:var(--surface-2) url(/assets/img/stone/stone-dark-960.webp) center/cover;display:grid;place-items:center}
+:root[data-theme=light] .xp-frame{background-image:url(/assets/img/stone/stone-light-960.webp)}
+.xp-frame::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 62%,transparent)}
+.xp-state{position:relative;display:inline-flex;align-items:center;gap:10px;margin:0;padding:10px 16px;border:1px solid var(--line-strong);border-radius:999px;background:var(--bg);font:500 13px/1.2 var(--ff-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.xp-state svg{width:18px;height:18px}
+.xp-mark{position:absolute;left:16px;bottom:12px;font:500 11px/1 var(--ff-mono);letter-spacing:.12em;color:var(--ink-muted)}
+.xp-side p{margin-top:0;color:var(--ink-muted)}
+.xp-outline{margin:0;padding-left:1.4em;display:grid;gap:10px}
+.xp-outline li::marker{font-family:var(--ff-mono);color:var(--ink-muted)}
+.xp-tr{margin-top:24px;max-width:var(--measure,66ch)}
+.xp-tr summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+.xp-tr h3{font-size:var(--fs-body);margin:18px 0 6px}
+.fig-flow{margin:32px 0}.fig-flow svg{display:block;width:100%;height:auto;color:var(--ink)}.fig-flow figcaption{margin-top:10px;font-size:var(--fs-small,14px);color:var(--ink-muted)}
+.related-links{padding-block:var(--space-4,32px)}.rel-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px}@media (min-width:760px){.rel-list{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}}.rel-list a{display:inline-flex;align-items:center;min-height:44px}
+.tactic{margin:18px 0 10px;gap:12px 20px}
+.tactic dt{font-family:var(--ff-mono);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding-top:.25em}
+.tactic dd{color:var(--ink)}
+@media (max-width:600px){.tactic{grid-template-columns:1fr;gap:4px}.tactic dd{margin-bottom:10px}}

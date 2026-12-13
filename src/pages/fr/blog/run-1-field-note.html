@@ -1,0 +1,83 @@
+title: Note de terrain : préparer notre site pour le Run 1 | Echolith
+description: Une note datée sur la préparation d'echolith.studio au Run 1 de notre test en 40 questions : ce que nous avons changé, ce que le journal enregistre.
+h1: Note de terrain : préparer notre propre site pour le Run 1
+summary: Avant le premier passage de notre test de citations en 40 questions, un relevé daté de ce que nous avons changé sur echolith.studio, de ce que le journal enregistrera et des règles de lecture fixées à l'avance.
+kind: article
+kicker: Note de terrain
+date: 2026-12-13
+modified: 2026-12-13
+verified: 2026-12-13
+in_short: Le Run 1 est le premier passage mensuel de notre test de citations en 40 questions sur echolith.studio, dans {{engines-n}} moteurs. Il n'a pas encore eu lieu : cette note ne contient donc aucun résultat. Elle consigne, avec leurs dates, les changements faits sur le site avant ce point de départ, le contenu de chaque ligne du journal et les règles de lecture fixées à l'avance, pour que les résultats ne puissent pas être réinterprétés après coup.
+---
+<div id="takeaways">
+<span>À retenir</span>
+<ul>
+<li>Le Run 1 n'a pas encore eu lieu. Cette note ne contient aucun résultat de citation, et le dit volontairement.</li>
+<li>Chaque changement fait sur le site avant le point de départ est daté, pour que les écarts ultérieurs puissent être reliés à une cause.</li>
+<li>Le passage couvre 40 questions figées, dix par étape d'achat, dans {{engines-n}} moteurs : jusqu'à 200 réponses.</li>
+<li>Chaque réponse occupe une ligne : date, moteur et interface, question, nommé, cité, autres sources citées.</li>
+<li>Les règles de lecture sont fixées avant que les données existent : pas de score global, pas de verdict sur un seul passage, « pas de réponse IA » noté comme un résultat.</li>
+</ul>
+</div>
+<h2>Pourquoi écrire une note de terrain avant les résultats</h2>
+<p>Nous vendons une méthode pour être cité dans les réponses IA. Le minimum que nous devons à un acheteur, ce sont nos propres chiffres, obtenus avec la méthode que nous vendons, y compris quand ils sont faibles. C'est le rôle de notre <a href="@proof">journal de citations</a>.</p>
+<p>Il y a une seconde raison d'écrire avant le premier passage, et c'est la plus importante. Des règles écrites après avoir vu les données ont tendance à flatter les données. Si nous décidons maintenant comment lire le Run 1, quelles questions comptent, ce qu'est un « résultat », ce que nous ne revendiquerons pas, alors le résultat ne pourra pas être présenté sous un meilleur jour. Cette note est cet engagement, daté.</p>
+<h2>Le journal jusqu'ici, date par date</h2>
+<p>Voici les changements faits sur echolith.studio qui peuvent influer sur la capacité d'un moteur à le trouver et à le citer. Chaque entrée figure aussi dans l'historique de la page du journal de citations.</p>
+<div class="table-wrap"><table>
+<caption>Les changements faits avant le Run 1</caption>
+<thead><tr><th scope="col">Date</th><th scope="col">Ce qui a changé</th><th scope="col">Pourquoi cela peut compter pour les citations</th></tr></thead>
+<tbody>
+<tr><td>8 novembre 2026</td><td>Correction des adresses sans barre finale, comme /blog et /contact, qui renvoyaient des pages de redirection marquées noindex. Elles renvoient désormais une vraie redirection 301 vers la page complète.</td><td>Un robot qui tombait sur l'adresse courte recevait l'ordre de ne rien indexer</td></tr>
+<tr><td>8 novembre 2026</td><td>Publication de six articles sourcés sur la recherche IA, de trois termes de glossaire et d'un centre de ressources, chaque article listant les sources consultées.</td><td>Des pages qui répondent à des questions précises, avec des sources vérifiables</td></tr>
+<tr><td>13 novembre 2026</td><td>Ajout de l'audit de citations IA, de la checklist d'audit GEO et du journal de citations, avec la publication des 40 questions.</td><td>La liste de questions est publique et figée à partir de cette date</td></tr>
+<tr><td>14 novembre 2026</td><td>Ajout de la première analyse, celle de notre page de tarifs, de la démo du pipeline sur l'accueil et du calculateur de coût sur la page de tarifs.</td><td>Une page qui répond à la question de décision « combien ça coûte »</td></tr>
+<tr><td>13 décembre 2026</td><td>Déplacement de la page méthode vers /fr/method/ avec redirection depuis l'ancienne adresse, fusion de 25 termes du glossaire en 15, ajout de six articles dont celui-ci, et enregistrement de démonstrations du test d'écho et du calculateur.</td><td>Moins de pages minces, une adresse par réponse, et des vidéos accompagnées de texte sur la page</td></tr>
+</tbody>
+</table></div>
+<h2>Ce que fera le Run 1</h2>
+<p>Le test est celui que nous vendons sous le nom d'<a href="@audit">audit de citations IA</a>, appliqué à nous-mêmes. Quarante questions d'acheteurs, écrites en entier, dix par étape d'achat : le problème, la solution, les prestataires, la décision. La formulation est figée depuis la publication de la liste. Notre <a href="@blog/how-we-choose-audit-questions">note de méthode sur les questions d'audit</a> explique comment nous les avons choisies.</p>
+<p>Chaque question est posée dans chacun des {{engines-n}} moteurs : {{engines}}. Cela fait jusqu'à 200 réponses. « Jusqu'à », parce que Google indique que ses AI Overviews n'apparaissent que lorsque ses systèmes les jugent utiles : certaines questions ne renverront aucune réponse IA. Ces cas sont notés aussi.</p>
+<h2>Ce que contiendra chaque ligne du journal</h2>
+<div class="table-wrap"><table>
+<caption>Les colonnes du journal du Run 1</caption>
+<thead><tr><th scope="col">Colonne</th><th scope="col">Ce qu'elle contient</th><th scope="col">Pourquoi nous la gardons</th></tr></thead>
+<tbody>
+<tr><td>Date</td><td>Le jour où la réponse a été relevée</td><td>Les réponses changent d'un jour à l'autre ; un résultat sans date ne se compare pas</td></tr>
+<tr><td>Moteur et interface</td><td>Quel moteur, et où nous l'avons interrogé : application, web, page de résultats</td><td>Un même moteur peut répondre différemment selon l'interface</td></tr>
+<tr><td>Question</td><td>La formulation figée, par son numéro dans la liste</td><td>Pour relier la ligne d'un passage à l'autre</td></tr>
+<tr><td>Nommé</td><td>Oui ou non : la réponse mentionne-t-elle Echolith</td><td>Être mentionné et être lié sont deux résultats différents</td></tr>
+<tr><td>Cité</td><td>Oui ou non : une page d'echolith.studio est-elle une source liée</td><td>La citation est le résultat qui envoie un lecteur chez nous</td></tr>
+<tr><td>Autres sources citées</td><td>Les autres sources liées par la réponse</td><td>Cette colonne montre qui possède chaque réponse et ce que fait sa page</td></tr>
+</tbody>
+</table></div>
+<h2>Les règles de lecture, fixées à l'avance</h2>
+<ol>
+<li><strong>Pas de score global.</strong> Nous ne publierons pas un chiffre unique de « visibilité IA ». Nous publions les lignes. Chacun peut les compter.</li>
+<li><strong>Pas de verdict sur un seul passage.</strong> Le Run 1 est un point de départ. Nous lisons les tendances sur au moins trois passages, avec l'historique des changements à côté, avant de dire que quelque chose a bougé.</li>
+<li><strong>« Pas de réponse IA » est un résultat, pas un échec.</strong> Si un moteur n'affiche pas de réponse IA pour une question, la ligne le dit et ne compte pas contre nous.</li>
+<li><strong>Nommé et cité restent séparés.</strong> Une mention sans lien et un lien sans mention sont notés pour ce qu'ils sont.</li>
+<li><strong>La question de marque se lit à part.</strong> « Qu'est-ce qu'Echolith ? » est un contrôle d'entité. Être cité pour notre propre nom dit peu de chose sur la capacité d'un acheteur à nous trouver ; elle ne sert donc jamais à gonfler un total.</li>
+<li><strong>Les résultats faibles sont publiés.</strong> Si le Run 1 montre zéro citation en dehors de la question de marque, c'est ce que montrera le journal.</li>
+</ol>
+<h2>Ce que nous attendons, et pourquoi c'est sans doute modeste</h2>
+<p>C'est un jugement, pas une mesure, et nous l'étiquetons comme tel. echolith.studio est un domaine jeune, sous un nom nouveau. Les pages sont récentes. Les moteurs qui construisent leurs réponses à partir d'un index de recherche, ce que Google décrit comme la base de ses fonctionnalités d'IA, ont eu peu de temps pour les voir. Nous nous attendons à peu de citations en dehors de la question de marque, et à ce que la colonne « autres sources citées » soit la plus utile : elle montrera quelles pages possèdent les questions que nous visons, et ce qu'elles font que les nôtres ne font pas encore.</p>
+<p>Si le point de départ est bas, le plan ne change pas. Nous continuons à publier à partir de vraies sources, à garder une adresse par réponse, et nous vérifions de nouveau le mois suivant. Si quelque chose que nous essayons ne fait pas bouger le journal en trois passages, nous le dirons aussi.</p>
+<h2>Ce qui nous ferait modifier le site entre deux passages</h2>
+<p>Deux choses seulement : un problème qui empêche un moteur de lire une page, comme une erreur d'exploration ou d'indexation, ou une découverte dans la colonne « autres sources citées » qui révèle une question à laquelle nous ne répondons pas du tout. Ces deux types de changement reçoivent une entrée datée dans l'historique, pour que le passage suivant puisse être lu en conséquence. Nous ne réécrirons pas de pages entre deux passages pour courir après un résultat isolé : le journal deviendrait illisible.</p>
+<h2>Le lien avec le travail pour nos clients</h2>
+<p>La version client de cette note est la première page de chaque audit : la liste de questions figée, la date, les moteurs et les interfaces, et les règles de lecture du résultat. Notre <a href="@how-it-works">page méthode</a> montre la place du journal dans le cycle mensuel, et <a href="@blog/ai-citation-tracking-compared">quatre façons de suivre les citations IA</a> compare ce type de journal manuel avec les alternatives.</p>
+<p>Une fois le Run 1 terminé, ses lignes apparaîtront dans le journal de citations, et cette note recevra une mise à jour datée qui y renverra.</p>
+<h2>Sources</h2>
+<ul>
+<li>Notre historique des changements et notre liste de questions, publiés dans le <a href="@proof">journal de citations</a>.</li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Optimiser votre site pour les fonctionnalités d'IA générative de la recherche Google, Google Search Central</a> : les fonctionnalités d'IA reposent sur les systèmes de classement de la recherche et récupèrent des pages dans l'index. Lu le 13 décembre 2026.</li>
+<li><a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener">Les fonctionnalités d'IA et votre site, Google Search Central</a>. Lu le 13 décembre 2026.</li>
+</ul>
+<h2 id="faq">Questions sur le Run 1</h2><div><details><summary>Quand les résultats du Run 1 seront-ils publiés ?</summary><div><p>Une fois le passage terminé. Les lignes rejoignent le journal de citations, avec la date de chaque réponse, et cette note reçoit une mise à jour datée.</p></div></details><details><summary>Pourquoi ne pas publier un score de visibilité ?</summary><div><p>Un score global masque les questions qui ont bougé et la raison. Les lignes peuvent être comptées par n'importe qui, et elles montrent aussi les sources concurrentes.</p></div></details><details><summary>Quels moteurs le Run 1 couvre-t-il ?</summary><div><p>{{engines}}. Chaque question est posée dans chaque moteur, et l'interface utilisée est notée.</p></div></details><details><summary>Et si le Run 1 ne montre aucune citation ?</summary><div><p>Alors le journal ne montrera aucune citation. Les règles de lecture le prévoient : le Run 1 est un point de départ, et les tendances se lisent sur au moins trois passages.</p></div></details><details><summary>Est-ce le même test que l'audit payant ?</summary><div><p>Oui. Quarante questions, les mêmes moteurs et les mêmes colonnes. L'audit ajoute un rapport écrit et un plan sur 90 jours pour votre site.</p></div></details></div>
+<div id="cta">
+<p>Preuves</p>
+<h2>Suivez le journal à mesure qu'il se remplit</h2>
+<p>La méthode, les 40 questions, l'historique des changements et, une fois le Run 1 terminé, chaque ligne.</p>
+<a href="@proof">Voir le journal de citations</a>
+</div>

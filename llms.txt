@@ -1,6 +1,6 @@
 # Echolith
 
-> Echolith is a GEO, SEO and content creation studio based in Fès, Morocco, serving clients worldwide. A client provides one source (a blog post, YouTube video, podcast episode or webinar) and Echolith turns it into up to 30+ assets built to be cited by AI answer engines such as ChatGPT, Perplexity, Gemini, Google AI Overviews and Claude, and ranked by search engines. Expertise is extracted from the client's own content, never invented, and a person reviews everything before publication.
+> Echolith is a GEO, SEO and content creation studio based in Fès, Morocco, serving clients worldwide. A client provides one source (a blog post, YouTube video, podcast episode or webinar) and Echolith turns it into 10 to 28 or more assets built to be cited by AI answer engines such as ChatGPT, Perplexity, Gemini, Google AI Overviews and Claude, and ranked by search engines. Expertise is extracted from the client's own content, never invented, and a person reviews everything before publication.
 
 ## Plans
 - Etch: €2,500 per month. 1 source per month, 10 assets per source (2 long-form articles, 8 LinkedIn assets), editorial review, monthly citation check, delivery in 5 business days.
@@ -55,6 +55,12 @@ Founder: Hamza Bentarhlia. Contact: contact@echolith.studio. Book a strategy cal
 - [Echolith vs hiring an in-house writer](https://echolith.studio/compare/echolith-vs-in-house-writer/): An in-house writer knows your company and is always there. Echolith brings a pipeline and a monthly citation check. How they differ and when to hire.
 
 ## Articles
+- [Four ways to check whether AI engines cite you, compared](https://echolith.studio/blog/ai-citation-tracking-compared/): A manual log, Search Console, a third-party tracker and a one-off audit compared: what each sees, which engines it covers and where it misleads.
+- [Six GEO tactics we would not sell you](https://echolith.studio/blog/geo-tactics-we-would-not-sell/): Hidden prompts, fan-out pages, llms.txt as a lever, invisible schema and guaranteed citations: what each promises and what the engines' documentation says.
+- [How we choose the 40 questions in an AI citation audit](https://echolith.studio/blog/how-we-choose-audit-questions/): The five filters a buyer question passes before it enters our AI citation audit, with a diagram and the counts behind our published question set.
+- [What a Perplexity citation is made of, field by field](https://echolith.studio/blog/perplexity-citation-teardown/): A field-by-field teardown of the citation object Perplexity documents: the numbered reference, URL, title and snippet, and what each asks of your page.
+- [Field note: getting our own site ready for Run 1](https://echolith.studio/blog/run-1-field-note/): A dated note on preparing echolith.studio for Run 1 of our 40-question citation test: what we changed, what the log records and why we publish first.
+- [Why we price per source, not per article](https://echolith.studio/blog/why-we-price-per-source/): Why the unit of our three plans is one source a month, what per-article pricing rewards, what each plan costs per asset and what is left out.
 - [AI search is a citation economy: why being repeated beats being ranked](https://echolith.studio/blog/ai-search-is-a-citation-economy/): In AI answers, buyers read a synthesis with a few linked sources. Why being the sentence an engine repeats now matters more than position three on a list.
 - [The B2B buyer questions map: how to collect the 40 questions your buyers ask AI](https://echolith.studio/blog/b2b-buyer-questions-map/): How to collect the 40 questions your buyers actually ask AI assistants: where to find them, how to word them, how to balance them across the buying stages.
 - [Content decay in AI answers: how citations fade, and the refresh cadence we use](https://echolith.studio/blog/content-decay-in-ai-answers/): Pages stop being cited when their facts age or a fresher source appears. How decay shows up in AI answers, how to spot it, and the refresh cadence we use.
@@ -83,6 +89,16 @@ Founder: Hamza Bentarhlia. Contact: contact@echolith.studio. Book a strategy cal
 - [The new B2B content stack: video, entities, answers, distribution.](https://echolith.studio/blog/new-b2b-content-stack/): The B2B content stack in four layers: raw signal, entities, answer assets, distribution. How to run each layer and why the old stack fails in AI search.
 - [From one video to 30 days of content AI engines can cite](https://echolith.studio/blog/one-video-authority-system/): Turn one video into 30 days of linked content: pillar article, FAQ page, comparison page and LinkedIn posts. The extraction method, step by step.
 - [Ranking is not enough. Become the source AI answers cite.](https://echolith.studio/blog/stop-ranking-start-dominating/): GEO vs SEO explained: how to structure B2B content so ChatGPT, Perplexity and Gemini cite your company as the source, with a five-step page framework.
+
+## Videos (silent screen recordings; the description is the transcript)
+- [The client workspace, with demo data](https://echolith.studio/media/video/dashboard-en-1080.h264.mp4): Example walkthrough of the client workspace with demo data: the dashboard, a FAQ deliverable opened and approved, then the citation check across ChatGPT, Perplexity, Gemini, Claude and Google AI Overviews.
+- [The method drawn stage by stage](https://echolith.studio/media/video/pipeline-en-1080.h264.mp4): Example pipeline drawing itself: your source, then extract, structure, produce, human review, publish and measure, ending in five delivered assets.
+- [Six example assets from one source](https://echolith.studio/media/video/deal-en-1080.h264.mp4): Six example assets dealt from one source: an article page, a FAQ block, a comparison page, a glossary entry, a LinkedIn post and a newsletter issue.
+- [The echo test, run on its sample](https://echolith.studio/media/video/echo-en-1080.h264.mp4): The echo test on this site scoring its built-in sample paragraph, then listing each rule it checked and marking the text.
+- [Glossary cards from this site](https://echolith.studio/media/video/glossary-en-1080.h264.mp4): Glossary cards on this site flipping to show why each term matters for citations.
+- [Illustrative sample audit report](https://echolith.studio/media/video/report-en-1080.h264.mp4): A scroll through the illustrative sample report section, with an invented company, invented competitors and invented results.
+- [The cost calculator, three inputs](https://echolith.studio/media/video/calc-en-1080.h264.mp4): The cost calculator on the pricing page: three sliders for sources per month, hours per piece and hourly rate, with the in-house cost and the matching Echolith plan updating as they move.
+- [The pipeline, one source to published pages](https://echolith.studio/media/video/walk-pipeline-en-1080.h264.mp4): One source moving through the five stages of the method: transcript, ideas, drafts, human review and published pages, recorded from the pipeline diagram on this site.
 
 ## Other languages
 - French: https://echolith.studio/fr/

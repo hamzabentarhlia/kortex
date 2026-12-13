@@ -1,0 +1,101 @@
+title: Method note: how we choose the 40 audit questions | Echolith
+description: The five filters a buyer question passes before it enters our AI citation audit, with a diagram and the counts behind our published question set.
+h1: How we choose the 40 questions in an AI citation audit
+summary: A method note. The five filters a question passes before it enters the audit, shown on a diagram and checked against the 40 questions we publish for our own site.
+kind: article
+kicker: Method note
+date: 2026-12-13
+modified: 2026-12-13
+verified: 2026-12-13
+in_short: An AI citation audit is only as good as its questions. Ours pass five filters: a buyer would really ask it, it is written in full as typed, it belongs to one buying stage, it has one intent, and its wording is frozen. We keep ten questions per stage across four stages. Our own set of 40 is public, so you can check the method against the result.
+---
+<div id="takeaways">
+<span>Key takeaways</span>
+<ul>
+<li>The question list decides what an audit can find. A list of keywords finds keyword answers; a list of buyer questions finds buyer answers.</li>
+<li>Five filters: real, written in full, one stage, one intent, frozen.</li>
+<li>Four stages with ten questions each: the problem, the solution, the vendors, the decision.</li>
+<li>Our own 40 questions run from 3 to 14 words, with a median of 9. Only one names our brand.</li>
+<li>Freezing the wording is what turns a one-off check into a log you can compare month to month.</li>
+</ul>
+</div>
+<h2>Why the questions matter more than the engines</h2>
+<p>When people ask how an AI citation audit works, they usually ask about the engines: which ones, how often, through which surface. Those matter, and we run {{engines-n}}. But the decision that shapes the result most is made earlier, when the question list is written. An engine can only show you who it cites for the question you asked. Ask the wrong questions and you get a precise answer to something your buyers never type.</p>
+<p>This note sets out how we build the list. It is the method behind our <a href="@audit">AI Citation Audit</a>, and the same method produced the 40 questions on our own <a href="@proof">citation log</a>, which anyone can read. That second point matters: you do not have to take the method on trust. You can check it against a real set.</p>
+<h2>The five filters, in one diagram</h2>
+<figure class="fig-flow" aria-labelledby="flow-cap">
+<svg viewBox="0 0 960 230" role="img" aria-labelledby="flow-t flow-d" width="960" height="230">
+<title id="flow-t">Five filters between raw questions and the frozen audit list</title>
+<desc id="flow-d">Raw questions from calls, tickets and searches pass five filters in order: real, written in full, one stage, one intent, frozen. What passes becomes 40 questions, ten per buying stage.</desc>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="8" y="70" width="128" height="90" rx="6"/>
+<rect x="176" y="70" width="112" height="90"/>
+<rect x="320" y="70" width="112" height="90"/>
+<rect x="464" y="70" width="112" height="90"/>
+<rect x="608" y="70" width="112" height="90"/>
+<rect x="752" y="70" width="200" height="90" rx="6"/>
+<path d="M136 115h36M288 115h28M432 115h28M576 115h28M720 115h28" stroke-linecap="square"/>
+<path d="M166 109l6 6-6 6M310 109l6 6-6 6M454 109l6 6-6 6M598 109l6 6-6 6M742 109l6 6-6 6"/>
+</g>
+<g fill="currentColor" font-size="15" text-anchor="middle">
+<text x="72" y="110">Raw questions</text><text x="72" y="132" font-size="12" opacity=".7">calls, tickets, search</text>
+<text x="232" y="110">1. Real</text><text x="232" y="132" font-size="12" opacity=".7">a buyer asked it</text>
+<text x="376" y="110">2. In full</text><text x="376" y="132" font-size="12" opacity=".7">as typed</text>
+<text x="520" y="110">3. One stage</text><text x="520" y="132" font-size="12" opacity=".7">of four</text>
+<text x="664" y="110">4. One intent</text><text x="664" y="132" font-size="12" opacity=".7">one answer</text>
+<text x="852" y="104">5. Frozen list</text><text x="852" y="126" font-size="12" opacity=".7">40 questions</text><text x="852" y="144" font-size="12" opacity=".7">10 per stage</text>
+<text x="480" y="40" font-size="13" opacity=".7">Each filter removes questions; none adds them</text>
+<text x="480" y="200" font-size="13" opacity=".7">Problem · Solution · Vendors · Decision</text>
+</g>
+</svg>
+<figcaption id="flow-cap">The five filters, in the order we apply them. A question that fails any one of them does not enter the audit.</figcaption>
+</figure>
+<h2>Filter one: a buyer actually asked it</h2>
+<p>The first list is raw and long. It comes from places where buyers speak in their own words: sales call notes, the questions prospects ask in a first meeting, support tickets, the search terms in Search Console that are phrased as questions. The client usually knows more of these than they think; the job is to write them down before they get tidied into marketing language.</p>
+<p>A question passes this filter if we can point to a buyer who asked it, or something close to it. A question the team would like buyers to ask does not pass. That rule removes most of the flattering questions, the ones built so that the client's product is the obvious answer.</p>
+<h2>Filter two: written in full, as typed</h2>
+<p>People type keywords into a search box. They type sentences into an assistant. "GEO agency pricing" is a keyword; "How much does a GEO agency cost per month?" is a question, and it is the second form that an assistant receives. The engines answer the sentence they get, and a short keyword can produce a different answer from the full question.</p>
+<p>Our own set shows what this looks like in practice. The 40 questions run from 3 words ("What is Echolith?") to 14, with a median of 9. Thirty-nine of them open with a question word or an auxiliary verb: how, what, why, which, who, is, does, can, should. They read like a person talking, because that is the input the audit has to simulate.</p>
+<h2>Filter three: one buying stage</h2>
+<p>We sort every surviving question into one of four stages. The stage tells us what kind of answer the buyer needs, and which kind of page should own it.</p>
+<div class="table-wrap"><table>
+<caption>The four stages and an example from our own set</caption>
+<thead><tr><th scope="col">Stage</th><th scope="col">What the buyer needs</th><th scope="col">Example from our list</th><th scope="col">Page that should own it</th></tr></thead>
+<tbody>
+<tr><td>Problem</td><td>To name what is wrong</td><td>Why do Google AI Overviews cite my competitors and not me?</td><td>An explainer or a glossary entry</td></tr>
+<tr><td>Solution</td><td>To know what approach works</td><td>How do I turn webinars into content that AI engines cite?</td><td>A how-to article or a method page</td></tr>
+<tr><td>Vendors</td><td>To know who does it</td><td>Which agencies help B2B companies get cited in AI answers?</td><td>A service page, comparisons, third-party lists</td></tr>
+<tr><td>Decision</td><td>To choose and justify the spend</td><td>How much does a GEO agency cost per month?</td><td>A pricing page, a comparison table</td></tr>
+</tbody>
+</table></div>
+<p>We keep ten questions per stage. Equal weight is a deliberate choice: teams that build their own lists tend to load the problem stage, because those questions are easy to write and flattering to answer, and leave the decision stage thin. The decision stage is where a citation is worth the most, because the buyer is closest to spending.</p>
+<h2>Filter four: one intent</h2>
+<p>A question with two intents produces an answer that serves neither, and a log entry nobody can read. "What is GEO and how much does it cost?" is two questions. We split it, and each half competes for a place in its own stage.</p>
+<p>The same filter removes questions whose answer depends on facts the engine cannot know, such as the buyer's own budget. "Which GEO plan should I buy?" has no general answer. "How do I compare GEO agency pricing?" does, and it is in our list.</p>
+<h2>Filter five: freeze the wording</h2>
+<p>Once the list is set, the wording does not change. Not a comma. Engines vary from run to run on the same question; if the question also changes, you cannot tell which change moved the result. A frozen list turns a one-off check into a log.</p>
+<p>When a question stops being relevant, we retire it with a dated note and add a new one as a new row. The old row stays in the log, so the history is never rewritten. That is the same rule we apply on our own <a href="@proof">citation log</a>, where every change to the site is dated next to the results.</p>
+<h2>The branded question, and why there is only one</h2>
+<p>Our set contains a single question that names our brand: "What is Echolith?". It is there as an entity check: does the engine know who we are, and does it describe us correctly? Everything else is unbranded, because an unbranded question is where a buyer who has never heard of you finds you, or finds someone else.</p>
+<p>Eight of our 40 questions name an engine, such as ChatGPT, Perplexity or Google AI Overviews. That is a feature of our market: our buyers ask about the engines because the engines are the subject. For a client selling supplier audits, the questions would name suppliers and audits, not engines. The filters stay the same; the words change with the market.</p>
+<h2>Mistakes the filters prevent</h2>
+<ul>
+<li><strong>The keyword list in disguise.</strong> Taking an SEO keyword export and adding question marks. Filter two catches it.</li>
+<li><strong>The flattering list.</strong> Questions designed so the client is the only possible answer. Filter one catches it.</li>
+<li><strong>The top-heavy list.</strong> Thirty problem questions and three decision questions. Filter three catches it.</li>
+<li><strong>The moving list.</strong> Rewording questions between runs to "improve" them. Filter five catches it.</li>
+</ul>
+<h2>How this fits the rest of the work</h2>
+<p>The list is the first output of an audit and the backbone of the monthly check that follows. Each question maps to a page that should own its answer, which is how the audit turns into a content plan. Our <a href="@how-it-works">method page</a> shows where that plan goes next, and <a href="@blog/b2b-buyer-questions-map">mapping B2B buyer questions</a> goes deeper on finding the raw questions in the first place.</p>
+<h2>Sources</h2>
+<ul>
+<li>Our own question set, published on the <a href="@proof">citation log</a> and kept in the site's data. Counts computed on 13 December 2026.</li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Optimizing your website for generative AI features on Google Search, Google Search Central</a>: query fan-out, and the advice against creating pages for every variation of a query. Read on 13 December 2026.</li>
+</ul>
+<h2 id="faq">Questions about choosing audit questions</h2><div><details><summary>Why 40 questions and not 100?</summary><div><p>Forty is enough to cover four buying stages in depth and small enough for a person to read every answer. Above that, we would automate, and reading quality drops.</p></div></details><details><summary>Can I write the questions myself?</summary><div><p>Yes, and you should contribute. We check your list against the five filters and fill the gaps, usually in the decision stage.</p></div></details><details><summary>Do you include branded questions?</summary><div><p>One, as an entity check. The rest are unbranded, because that is where new buyers find you or a competitor.</p></div></details><details><summary>What if a question becomes outdated?</summary><div><p>We retire it with a dated note and add a new question as a new row. The old results stay in the log.</p></div></details><details><summary>Are the questions the same in French?</summary><div><p>Each question in our list has a French version, and it is frozen in the same way as the English one. For a French-speaking market we start from questions French buyers actually asked.</p></div></details></div>
+<div id="cta">
+<p>Audit</p>
+<h2>Run the 40 questions on your brand</h2>
+<p>We build your list with these five filters, run it across {{engines-n}} engines and show who is cited instead of you.</p>
+<a href="@audit">See the audit</a>
+</div>

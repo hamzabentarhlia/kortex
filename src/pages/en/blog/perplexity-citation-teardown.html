@@ -1,0 +1,87 @@
+title: Teardown: what a Perplexity citation is made of | Echolith
+description: A field-by-field teardown of the citation object Perplexity documents: the numbered reference, URL, title and snippet, and what each asks of your page.
+h1: What a Perplexity citation is made of, field by field
+summary: Perplexity publishes the shape of its citations. Read field by field, it tells you what a page needs to hold before an engine can quote it.
+kind: article
+kicker: Teardown
+date: 2026-12-13
+modified: 2026-12-13
+verified: 2026-12-13
+in_short: A Perplexity citation, as its own documentation shows it, is a numbered marker in the answer text tied to a search result with an id, a title, a URL and a snippet. Each field asks something of your page: a stable address, a title that names the answer, and one passage that can stand alone. Two different Perplexity agents fetch pages, and only one of them follows robots.txt.
+---
+<div id="takeaways">
+<span>Key takeaways</span>
+<ul>
+<li>Perplexity's documentation shows a citation as a bracketed number in the answer, such as [1], linked to a search result with an id, a title, a URL and a snippet.</li>
+<li>The snippet is the part of your page the engine worked from. If your best answer is spread over four paragraphs, no single snippet carries it.</li>
+<li>The title field is often your page title. A title that names the question beats a clever one.</li>
+<li>PerplexityBot builds the search index and follows robots.txt. Perplexity-User fetches a page when a person asks a question and, by Perplexity's own account, generally ignores robots.txt.</li>
+<li>A long answer can rest on several searches that share one numbering, so a page can be cited in one step and dropped in the next.</li>
+</ul>
+</div>
+<h2>Why tear down a citation instead of a page</h2>
+<p>Most advice about AI citations starts from the page and guesses at the engine. This piece goes the other way. Perplexity publishes, in its developer documentation, exactly what a citation looks like when its Agent API returns an answer. That is a rare thing: a public, first-party description of the object we are all trying to earn. If you know what the container holds, you know what your page has to supply.</p>
+<p>We read two documents for this: Perplexity's cookbook article on parsing citations from streaming responses, and its page on the crawlers it runs. Both are linked at the end. We did not call the API for this article, and we are not claiming that the consumer app shows citations in exactly the same form. What follows is a reading of the documented structure and what it implies for a page that wants to be quoted.</p>
+<h2>The specimen</h2>
+<p>According to the cookbook, the model writes its answer with numbered references, [1], [2] and so on, placed inside the text. The sources behind those numbers arrive separately, as search results. Each search result carries four things the guide's own code reads: an <code>id</code>, a <code>title</code>, a <code>url</code> and, in the event description, a snippet. The code then swaps each [N] in the text for a link to the matching URL and prints a list of sources under the answer.</p>
+<p>So a single citation is a join between two things: a sentence in the answer that ends with a number, and a record that says where that number points. Your page only exists in the second half. The engine decides what the sentence says.</p>
+<div class="table-wrap"><table>
+<caption>The citation object, read field by field</caption>
+<thead><tr><th scope="col">Field</th><th scope="col">What the documentation says it holds</th><th scope="col">What it asks of your page</th></tr></thead>
+<tbody>
+<tr><td>[N] in the text</td><td>A numbered reference the model inserts into its answer</td><td>A claim specific enough that the model wants to attach a source to it</td></tr>
+<tr><td><code>id</code></td><td>The number that links the reference to a search result</td><td>Nothing you control; it is assigned per answer</td></tr>
+<tr><td><code>url</code></td><td>The address of the source</td><td>One stable, canonical address per answer, with no duplicates competing for it</td></tr>
+<tr><td><code>title</code></td><td>The title of the source</td><td>A title that names the question or the answer, not a slogan</td></tr>
+<tr><td>snippet</td><td>Text from the source, delivered with the search results</td><td>One passage that answers on its own, without the paragraphs around it</td></tr>
+</tbody>
+</table></div>
+<h2>Field one: the number in the sentence</h2>
+<p>The reference sits at the end of a claim. That is worth pausing on. A model attaches a source where a statement needs one: a number, a definition, a named method, a comparison. General encouragement does not need a footnote. If your page only offers general encouragement, there is nothing for a number to sit on.</p>
+<p>This is why we push clients to put specific, checkable statements near the top of a page: what the service costs, how long a step takes, which of two options fits which situation. A sentence like "we help companies grow their visibility" gives a model nothing to cite. A sentence like "the audit covers 40 buyer questions and is credited in full against the first month" does.</p>
+<h2>Field two: the URL</h2>
+<p>The URL is the only part of the citation that sends a reader to you. Two things go wrong here more often than people expect.</p>
+<p>The first is duplication. If the same answer lives on three addresses, a tag page, a print version and the article itself, the engine can pick any of them, and two of them may be pages you never meant anyone to land on. Google's own guidance on consolidating duplicate URLs applies here even though this is Perplexity: one answer, one canonical address.</p>
+<p>The second is churn. A citation points at an address that existed when the search ran. If you move the page without a redirect, the link in every saved or shared answer breaks. The cookbook goes as far as recommending that developers check citation URLs are reachable before showing them. A page that moves without a redirect fails that check and can disappear from the answer.</p>
+<h2>Field three: the title</h2>
+<p>The title travels with the citation and is often shown next to it. A reader deciding whether to click sees your title in a list of sources. If the title is "Thoughts on growth", the reader cannot tell what they will find. If it is "How long a GEO audit takes and what it covers", they can.</p>
+<p>We write titles as the question the page answers, or as the answer itself. That is less elegant than a clever headline, and that is the point. In a list of five sources, the plain title gets read.</p>
+<h2>Field four: the snippet</h2>
+<p>The snippet is the most useful field to study, because it is the closest thing to seeing which part of your page the engine took. The documentation describes search results as containing URLs, titles and snippets for each source. A snippet is a short span of text. It cannot carry an argument that needs six paragraphs to land.</p>
+<p>This is where most pages lose. A good answer is often spread across a page: the definition in the introduction, the number in the middle, the caveat at the end. Read as a single passage, none of those pieces answers the question. We restructure so that each question a page targets has one passage, two to four sentences, that answers it completely: the answer first, then the number with its context, then the condition under which it changes.</p>
+<p>Google, for its part, says there is no need to break content into tiny pieces for its systems, and that its systems can understand several topics on one page. We agree, and we do not chunk pages into fragments. Writing one self-contained passage per question is a different thing: it is what a good reference book does, and it helps the human reader who skims as much as the engine.</p>
+<h2>One answer, several searches</h2>
+<p>The cookbook carries a warning that changes how you should read your own results. A response can contain more than one batch of search results. Multi-step modes run many searches, one batch per search, and all batches share one numbering. The guide tells developers to collect every batch, because keeping only the first leaves most references unresolved.</p>
+<p>For a site owner, this means a long answer is assembled from several rounds of retrieval. Your page might be found in round two for a narrow sub-question and never surface for the main question. When you test a question by hand and see a competitor cited, it is worth reading which sentence carries their number. Often it is a narrow fact you could have stated more clearly.</p>
+<h2>Two agents, two rules</h2>
+<p>Perplexity's crawler page names two user agents, and the difference matters for anyone editing robots.txt.</p>
+<ul>
+<li><strong>PerplexityBot</strong> surfaces and links websites in Perplexity's search results. Perplexity says it is not used to crawl content for AI foundation models and recommends allowing it if you want to appear in results.</li>
+<li><strong>Perplexity-User</strong> supports user actions. When a person asks a question, it may visit a page to answer and include a link. Perplexity says that because a user requested the fetch, this agent generally ignores robots.txt rules.</li>
+</ul>
+<p>The practical reading: blocking PerplexityBot removes you from the index that search results draw on, while a user-triggered fetch can still reach a public page. If a page must not be read, robots.txt is not the tool. If a page should be cited, do not block the crawler that builds the index.</p>
+<h2>What we changed after reading it</h2>
+<p>We applied the teardown to our own site before writing it up, and the changes are logged on our <a href="@proof">citation log</a>.</p>
+<ol>
+<li>Every page that targets a question now opens with a short answer block, two to four sentences, that stands alone. You can see it at the top of this article, labelled "In short".</li>
+<li>New article titles name the question or the answer, as this one does.</li>
+<li>Each answer has one address. Old URLs redirect, and moved pages such as our <a href="@how-it-works">method page</a> keep a redirect from the previous address.</li>
+<li>Our robots.txt allows the search crawlers of the engines we track, PerplexityBot included.</li>
+</ol>
+<h2>What this teardown does not tell you</h2>
+<p>A documented data structure is not a ranking explanation. Nothing in these pages says how Perplexity chooses which result gets a number, how many sources an answer will cite, or how its consumer app differs from its API. Anyone who claims to know those weights from the outside is guessing. We use the structure for what it is good for: knowing what a citation can carry, and making sure our pages supply it.</p>
+<p>If you want to see the same reading applied to a page rather than to a citation, our <a href="@blog/the-anatomy-of-a-cited-page">anatomy of a cited page</a> does that, and our <a href="@blog/measure-ai-citations">guide to measuring citations</a> explains how to log which sentence carried your number.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://docs.perplexity.ai/docs/cookbook/articles/streaming-citations/README" rel="noopener">Streaming citation parsing, Perplexity documentation</a>: numbered references in the text, search results with id, title, URL and snippet, several batches sharing one numbering, URL validation. Read on 13 December 2026.</li>
+<li><a href="https://docs.perplexity.ai/guides/bots" rel="noopener">Perplexity crawlers, Perplexity documentation</a>: PerplexityBot and Perplexity-User, and the robots.txt behaviour of each. Read on 13 December 2026.</li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Optimizing your website for generative AI features on Google Search, Google Search Central</a>: no need to chunk content for AI. Read on 13 December 2026.</li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" rel="noopener">Consolidate duplicate URLs, Google Search Central</a>. Read on 13 December 2026.</li>
+</ul>
+<h2 id="faq">Questions about Perplexity citations</h2><div><details><summary>Does Perplexity show where an answer came from?</summary><div><p>Its documentation shows numbered references in the answer text, each tied to a search result with a title and a URL. The consumer app shows sources alongside answers; we have not compared the two formats in detail.</p></div></details><details><summary>Should I block PerplexityBot?</summary><div><p>Only if you do not want to appear in Perplexity's search results. Perplexity says PerplexityBot is not used to train foundation models and recommends allowing it for visibility.</p></div></details><details><summary>Does robots.txt stop Perplexity reading my page?</summary><div><p>Not for user-triggered fetches. Perplexity says Perplexity-User generally ignores robots.txt because a person asked for the page. Use authentication for anything private.</p></div></details><details><summary>What is a snippet in a citation?</summary><div><p>A short span of text from your page, returned with the search result. It is the closest public signal of which passage the engine worked from.</p></div></details><details><summary>Can I make Perplexity cite me?</summary><div><p>No one can guarantee it. You can make a citation possible: a stable URL, a plain title and one passage per question that answers on its own.</p></div></details></div>
+<div id="cta">
+<p>Audit</p>
+<h2>See which of your pages a citation could point to</h2>
+<p>The AI Citation Audit runs 40 of your buyers' questions across {{engines-n}} engines and shows which sentence carried each competitor's number.</p>
+<a href="@audit">See the audit</a>
+</div>

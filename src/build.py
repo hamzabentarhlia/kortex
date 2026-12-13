@@ -515,14 +515,155 @@ def video(lang, name, cls="", mode=""):
         if not name:
             return ""
     attrs, tag, btn, cap, bg = video_parts(lang, name, mode)
-    figcap = f"<figcaption>{html.escape(cap)}</figcaption>" if cap else ""
+    chapters = "" if bg or mode == "scrub" else chapter_list(lang, VIDEOS[name].get("chapters", []), f"v-{name}")
+    figcap = f"<figcaption>{html.escape(cap)}{chapters}</figcaption>" if cap or chapters else ""
     kind = " vid-bg" if bg else ""
-    return f'<figure class="vid{kind}{" " + cls if cls else ""}" {attrs}>{tag}{btn}{figcap}</figure>'
+    return f'<figure id="v-{name}" class="vid{kind}{" " + cls if cls else ""}" {attrs}>{tag}{btn}{figcap}</figure>'
 
 
 def band(lang, slot):
     inner = video(lang, slot, "vid-band-v")
     return f'<div class="vid-band" data-band>{inner}</div>' if inner else ""
+
+
+EXPLAINER = json.loads((DATA_DIR / "explainer.json").read_text(encoding="utf-8"))
+XP_TEXT = {
+    "en": {"eyebrow": "Founder explainer", "title": "How Echolith works, in Hamza's words", "lead": "A short video from the founder, with captions in English and French, chapters and the full transcript on this page.", "week": "Recording this week", "prep": "In preparation", "pending": "The video is not recorded yet. It will cover these five points, in this order.", "chapters": "Chapters", "transcript": "Transcript", "en": "English", "fr": "French", "alt": "Hamza Bentarhlia, founder of Echolith, explains how the studio works"},
+    "fr": {"eyebrow": "Le fondateur explique", "title": "Comment fonctionne Echolith, par Hamza", "lead": "Une courte vidéo du fondateur, sous-titrée en anglais et en français, avec des chapitres et la transcription complète sur cette page.", "week": "Enregistrement cette semaine", "prep": "En préparation", "pending": "La vidéo n'est pas encore enregistrée. Elle couvrira ces cinq points, dans cet ordre.", "chapters": "Chapitres", "transcript": "Transcription", "en": "Anglais", "fr": "Français", "alt": "Hamza Bentarhlia, fondateur d'Echolith, explique le fonctionnement du studio"},
+}
+
+
+def vtt_cues(path):
+    cues = []
+    if not path.exists():
+        return cues
+    for block in re.split(r"\n\s*\n", path.read_text(encoding="utf-8").replace("\r", "")):
+        lines = block.strip().split("\n")
+        for i, line in enumerate(lines):
+            m = re.match(r"(?:(\d+):)?(\d\d):(\d\d)\.(\d{3})\s+-->", line)
+            if m:
+                start = int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + int(m.group(3)) + int(m.group(4)) / 1000
+                text = re.sub(r"<[^>]+>", "", " ".join(l.strip() for l in lines[i + 1:] if l.strip()))
+                if text:
+                    cues.append((start, text))
+                break
+    return cues
+
+
+def clock(sec):
+    sec = int(sec)
+    return f"{sec // 60}:{sec % 60:02d}"
+
+
+def chapter_list(lang, chapters, target):
+    if not chapters:
+        return ""
+    label = XP_TEXT[lang]["chapters"]
+    items = "".join(f'<li><button type="button" data-seek="{t:g}" data-for="{target}"><time>{clock(t)}</time>{html.escape(name)}</button></li>' for t, name in chapters)
+    return f'<ol class="vid-ch" aria-label="{label}">{items}</ol>'
+
+
+def explainer_ready(lang):
+    name = f'{EXPLAINER["slot"]}-{lang}'
+    return (OUT / "media" / "video" / f"{name}-720.h264.mp4").exists() and (OUT / "media" / "captions" / f'{EXPLAINER["slot"]}-{lang}.vtt').exists()
+
+
+def explainer(lang):
+    t = XP_TEXT[lang]
+    slot = EXPLAINER["slot"]
+    name = f"{slot}-{lang}"
+    head = f'<div class="section-head"><span class="eyebrow">{t["eyebrow"]}</span><h2 id="xp-title">{t["title"]}</h2><p>{t["lead"]}</p></div>'
+    if not explainer_ready(lang):
+        week = EXPLAINER.get("planned_week") or ""
+        live = bool(week) and 0 <= (datetime.date.fromisoformat(BUILD_DATE) - datetime.date.fromisoformat(week)).days < 7
+        outline = "".join(f"<li>{html.escape(x)}</li>" for x in EXPLAINER[f"outline_{lang}"])
+        return (
+            f'<section class="section" id="explainer" aria-labelledby="xp-title"><div class="wrap">{head}'
+            f'<div class="xp xp-pending"><div class="xp-frame"><p class="xp-state">{icon("video")}<span>{t["week"] if live else t["prep"]}</span></p><span class="xp-mark" aria-hidden="true">{FES_MARK}</span></div>'
+            f'<div class="xp-side"><p>{t["pending"]}</p><ol class="xp-outline">{outline}</ol></div></div></div></section>'
+        )
+    caps = OUT / "media" / "captions"
+    chapters = [(s, x) for s, x in vtt_cues(caps / f"{name}-chapters.vtt")]
+    tracks = "".join(
+        f'<track kind="captions" srclang="{l}" label="{t[l]}" src="/media/captions/{slot}-{l}.vtt"{" default" if l == lang else ""}>'
+        for l in ("en", "fr") if (caps / f"{slot}-{l}.vtt").exists()
+    )
+    if chapters:
+        tracks += f'<track kind="chapters" srclang="{lang}" src="/media/captions/{name}-chapters.vtt">'
+    v = VIDEOS.get(name, {})
+    w, h = v.get("width", 1280), v.get("height", 720)
+    tag = (
+        f'<video id="xp-video" controls playsinline preload="none" poster="/media/video/{name}-poster.webp" width="{w}" height="{h}" aria-label="{html.escape(t["alt"], quote=True)}">'
+        f'<source src="/media/video/{name}-720.h264.mp4" type="video/mp4">{tracks}</video>'
+    )
+    cues = vtt_cues(caps / f"{name}.vtt")
+    bounds = chapters or [(0, "")]
+    parts = []
+    for i, (start, title) in enumerate(bounds):
+        end = bounds[i + 1][0] if i + 1 < len(bounds) else 1e9
+        text = " ".join(c for s0, c in cues if start <= s0 < end)
+        if text:
+            parts.append((f"<h3>{html.escape(title)}</h3>" if title else "") + f"<p>{html.escape(text)}</p>")
+    transcript = f'<details class="xp-tr" open><summary>{t["transcript"]}</summary>{"".join(parts)}</details>' if parts else ""
+    return (
+        f'<section class="section" id="explainer" aria-labelledby="xp-title"><div class="wrap">{head}'
+        f'<div class="xp" data-name="{name}"><figure class="xp-player">{tag}</figure><div class="xp-side">{chapter_list(lang, chapters, "xp-video")}</div></div>{transcript}</div></section>'
+    )
+
+
+PAGE_VIDEOS = {}
+
+
+def duration(name):
+    v = VIDEOS.get(name, {})
+    if v.get("seconds"):
+        return float(v["seconds"])
+    f = OUT / "media" / "video" / f"{name}-720.h264.mp4"
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True, check=True).stdout.strip()
+        return round(float(out), 1)
+    except (subprocess.SubprocessError, OSError, ValueError):
+        return 0.0
+
+
+def video_objects(lang, pid, body):
+    page_url = abs_url(lang, pid)
+    out = []
+    for name in dict.fromkeys(re.findall(r'data-name="([a-z0-9-]+)"', body)):
+        v = VIDEOS.get(name)
+        if not v or v.get("decorative"):
+            continue
+        sec = duration(name)
+        title = v.get(f"title_{lang}") or v.get("title") or v.get(f"caption_{lang}") or v.get("caption_en") or name
+        desc = v.get(f"alt_{lang}") or v.get("alt_en") or title
+        node = {
+            "@type": "VideoObject",
+            "@id": page_url + "#video-" + name,
+            "name": title,
+            "description": desc,
+            "thumbnailUrl": [f"{DOMAIN}/media/video/{name}-poster.jpg"],
+            "contentUrl": f'{DOMAIN}/media/video/{name}-{v["heights"][-1] if name.startswith(EXPLAINER["slot"]) else v["heights"][0]}.h264.mp4',
+            "uploadDate": git_lastmod(OUT / "media" / "video" / f"{name}-poster.jpg") + "T00:00:00+00:00",
+            "duration": f"PT{int(sec)}S",
+            "inLanguage": lang,
+            "publisher": {"@id": DOMAIN + "/#organization"},
+        }
+        chapters = [tuple(c) for c in v.get("chapters", [])]
+        if name.startswith(EXPLAINER["slot"]):
+            caps = OUT / "media" / "captions"
+            chapters = vtt_cues(caps / f"{name}-chapters.vtt")
+            text = " ".join(c for _, c in vtt_cues(caps / f"{name}.vtt"))
+            if text:
+                node["transcript"] = text
+            node["author"] = {"@id": DOMAIN + "/#founder"}
+        if chapters:
+            node["hasPart"] = [
+                {"@type": "Clip", "name": c, "startOffset": int(s0), "endOffset": int(chapters[i + 1][0]) if i + 1 < len(chapters) else int(sec), "url": f"{page_url}#t={int(s0)}"}
+                for i, (s0, c) in enumerate(chapters)
+            ]
+        out.append(node)
+    PAGE_VIDEOS[(lang, pid)] = out
+    return out
 
 
 SLOT_SIZES = [640, 1280, 1920]
@@ -1751,6 +1892,7 @@ def resolve(body, lang):
     body = body.replace("{{labnotes}}", labnotes_block(lang))
     body = body.replace("{{teaser}}", teaser_block(lang, "teaser"))
     body = body.replace("{{calc}}", calc_block(lang))
+    body = body.replace("{{explainer}}", explainer(lang))
     body = body.replace("{{checklist_items}}", checklist_items(lang))
     body = body.replace("{{proof_questions}}", proof_questions(lang)).replace("{{proof_chart}}", proof_chart(lang)).replace("{{proof_log}}", proof_log(lang)).replace("{{proof_screens}}", proof_screens(lang)).replace("{{proof_changelog}}", proof_changelog(lang)).replace("{{case_studies}}", case_studies(lang))
     body = body.replace("{{checklist_form_top}}", checklist_form(lang, "top")).replace("{{checklist_form_bottom}}", checklist_form(lang, "bottom"))
@@ -1762,8 +1904,8 @@ def resolve(body, lang):
 
 
 LIST_TEXT = {
-    "en": {"read": "Read", "min": "min read", "by": "By", "updated": "Updated", "in_short": "In short", "author": "Hamza Bentarhlia", "related": "Keep reading"},
-    "fr": {"read": "Lire", "min": "min de lecture", "by": "Par", "updated": "Mis à jour le", "in_short": "En bref", "author": "Hamza Bentarhlia", "related": "À lire ensuite"},
+    "en": {"read": "Read", "min": "min read", "by": "By", "updated": "Updated", "in_short": "In short", "author": "Hamza Bentarhlia", "related": "Keep reading", "verified": "Sources last verified"},
+    "fr": {"read": "Lire", "min": "min de lecture", "by": "Par", "updated": "Mis à jour le", "in_short": "En bref", "author": "Hamza Bentarhlia", "related": "À lire ensuite", "verified": "Sources vérifiées le"},
 }
 MONTHS_SHORT = {
     "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -1839,7 +1981,8 @@ def article_wrap(lang, pid, meta, body):
     if meta.get("date"):
         meta_line = (
             f'<p class="article-meta">{avatar}<span>{t["by"]} {author} · <time datetime="{meta.get("modified", meta["date"])}">{t["updated"]} {human_date(lang, meta.get("modified", meta["date"]))}</time>'
-            f' · {reading_time(body)} {t["min"]}</span></p>'
+            + (f' · <time datetime="{meta["verified"]}" data-verified>{t["verified"]} {human_date(lang, meta["verified"])}</time>' if meta.get("verified") else "")
+            + f' · {reading_time(body)} {t["min"]}</span></p>'
         )
     short = ""
     if meta.get("in_short"):
@@ -1911,7 +2054,7 @@ def schema(lang, pid, meta, body):
             "alternateName": "Echolith Studio",
             "slogan": "What you say, set in stone.",
             "email": EMAIL,
-            "description": "Echolith is a GEO, SEO and content creation studio. It turns one source, such as a blog post, YouTube video, podcast episode or webinar, into up to 30+ assets built to be cited by AI answer engines and ranked by search engines.",
+            "description": "Echolith is a GEO, SEO and content creation studio. It turns one source, such as a blog post, YouTube video, podcast episode or webinar, into 10 to 28 or more assets built to be cited by AI answer engines and ranked by search engines.",
             "founder": {"@type": "Person", "@id": person_id, "name": "Hamza Bentarhlia", "jobTitle": "Founder", "image": DOMAIN + "/assets/img/founder-portrait-608.jpg", "sameAs": [LINKEDIN]},
             "contactPoint": {"@type": "ContactPoint", "contactType": "sales", "email": EMAIL, "url": CAL_URL, "availableLanguage": [LANG_ENGLISH[l] for l in ACTIVE_LANGS]},
             "address": {"@type": "PostalAddress", "addressLocality": "Fès", "addressCountry": "MA"},
@@ -2026,6 +2169,7 @@ def schema(lang, pid, meta, body):
         })
     if meta.get("kind") == "term":
         graph.append({"@type": "DefinedTerm", "name": strip_tags(meta.get("h1", meta["title"])), "description": meta["description"], "inDefinedTermSet": abs_url(lang, "glossary") + "#termset", "url": page_url})
+    graph.extend(video_objects(lang, pid, body))
     faqs = faq_entities(body)
     if faqs:
         graph.append({"@type": "FAQPage", "@id": page_url + "#faq", "mainEntity": faqs})
@@ -2241,8 +2385,8 @@ def ar_latin(body):
 
 
 SOLUTION_PIDS = {"solutions", "b2b", "creators", "ecommerce", "from-blog", "from-youtube", "from-podcast", "from-webinar"}
-LEAD_VIDEO = {"audit": "report-{lang}", "echo-test": "echo-{lang}", "glossary": "glossary-{lang}", **{p: "pipeline-{lang}" for p in SOLUTION_PIDS}}
-LEAD_BAND = {"pricing": "film-saffron", "audit": "film-fountain", "contact": "film-cedar-door", "resources": "film-loom", "how-it-works": "film-plaster", **{p: "film-dusk-keys" for p in SOLUTION_PIDS}}
+LEAD_VIDEO = {"audit": "report-{lang}", "echo-test": "echo-{lang}", "glossary": "glossary-{lang}", **{p: "walk-pipeline-{lang}" for p in SOLUTION_PIDS}}
+LEAD_BAND = {"pricing": "film-saffron", "proof": "film-dust", "case-studies": "film-relief", "audit": "film-fountain", "contact": "film-cedar-door", "resources": "film-loom", "how-it-works": "film-plaster", **{p: "film-dusk-keys" for p in SOLUTION_PIDS}}
 
 
 def lead_media(body, lang, pid):
@@ -2405,8 +2549,12 @@ def sitemap():
             alts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{abs_url(l, pid)}"/>' for l in alternates(pid))
             if "en" in alternates(pid):
                 alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{abs_url("en", pid)}"/>'
-            rows.append(f'<url><loc>{abs_url(lang, pid)}</loc><lastmod>{meta.get("modified") or git_lastmod(source_path(lang, pid))}</lastmod>{alts}</url>')
-    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n"
+            vids = "".join(
+                f'<video:video><video:thumbnail_loc>{v["thumbnailUrl"][0]}</video:thumbnail_loc><video:title>{html.escape(v["name"])}</video:title><video:description>{html.escape(v["description"])}</video:description><video:content_loc>{v["contentUrl"]}</video:content_loc><video:duration>{max(1, int(v["duration"][2:-1]))}</video:duration><video:publication_date>{v["uploadDate"]}</video:publication_date></video:video>'
+                for v in PAGE_VIDEOS.get((lang, pid), [])
+            )
+            rows.append(f'<url><loc>{abs_url(lang, pid)}</loc><lastmod>{meta.get("modified") or git_lastmod(source_path(lang, pid))}</lastmod>{alts}{vids}</url>')
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + "\n".join(rows) + "\n</urlset>\n"
 
 
 BLOG_SLUGS = {
@@ -2492,7 +2640,7 @@ def llms_txt():
     lines = [
         "# Echolith",
         "",
-        "> Echolith is a GEO, SEO and content creation studio based in Fès, Morocco, serving clients worldwide. A client provides one source (a blog post, YouTube video, podcast episode or webinar) and Echolith turns it into up to 30+ assets built to be cited by AI answer engines such as ChatGPT, Perplexity, Gemini, Google AI Overviews and Claude, and ranked by search engines. Expertise is extracted from the client's own content, never invented, and a person reviews everything before publication.",
+        "> Echolith is a GEO, SEO and content creation studio based in Fès, Morocco, serving clients worldwide. A client provides one source (a blog post, YouTube video, podcast episode or webinar) and Echolith turns it into 10 to 28 or more assets built to be cited by AI answer engines such as ChatGPT, Perplexity, Gemini, Google AI Overviews and Claude, and ranked by search engines. Expertise is extracted from the client's own content, never invented, and a person reviews everything before publication.",
         "",
         "## Plans",
         "- Etch: €2,500 per month. 1 source per month, 10 assets per source (2 long-form articles, 8 LinkedIn assets), editorial review, monthly citation check, delivery in 5 business days.",
@@ -2515,6 +2663,10 @@ def llms_txt():
         if items:
             lines += ["", f"## {label}"]
             lines += [f"- [{strip_tags(m.get('h1', m['title']))}]({abs_url('en', p)}): {m['description']}" for p, m, _ in items]
+    vids = [v for v in MEDIA["videos"] if not v.get("decorative") and v.get("alt_en") and v.get("title")]
+    if vids:
+        lines += ["", "## Videos (silent screen recordings; the description is the transcript)"]
+        lines += [f'- [{v["title"]}]({DOMAIN}/media/video/{v["name"]}-{v["heights"][0]}.h264.mp4): {v["alt_en"]}' for v in vids]
     lines += ["", "## Other languages", f"- French: {DOMAIN}/fr/"] + [""]
     return "\n".join(lines)
 

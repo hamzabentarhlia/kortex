@@ -1,0 +1,87 @@
+title: Analyse : de quoi est faite une citation Perplexity | Echolith
+description: Une analyse champ par champ de l'objet citation documenté par Perplexity : renvoi numéroté, URL, titre, extrait, et ce que chacun exige de votre page.
+h1: De quoi est faite une citation Perplexity, champ par champ
+summary: Perplexity publie la forme de ses citations. Lue champ par champ, elle indique ce qu'une page doit contenir pour qu'un moteur puisse la citer.
+kind: article
+kicker: Analyse
+date: 2026-12-13
+modified: 2026-12-13
+verified: 2026-12-13
+in_short: Telle que la documente Perplexity, une citation est un numéro entre crochets dans la réponse, relié à un résultat de recherche qui porte un identifiant, un titre, une URL et un extrait. Chaque champ demande quelque chose à votre page : une adresse stable, un titre qui nomme la réponse et un passage qui tient seul. Deux agents Perplexity différents lisent les pages, et un seul respecte le robots.txt.
+---
+<div id="takeaways">
+<span>À retenir</span>
+<ul>
+<li>La documentation de Perplexity montre une citation comme un numéro entre crochets dans la réponse, par exemple [1], relié à un résultat qui porte un identifiant, un titre, une URL et un extrait.</li>
+<li>L'extrait correspond à la partie de votre page sur laquelle le moteur s'est appuyé. Si votre meilleure réponse est éparpillée sur quatre paragraphes, aucun extrait ne la porte.</li>
+<li>Le champ titre reprend souvent le titre de votre page. Un titre qui nomme la question l'emporte sur un titre astucieux.</li>
+<li>PerplexityBot alimente l'index de recherche et respecte le robots.txt. Perplexity-User consulte une page quand quelqu'un pose une question et, selon Perplexity, ignore généralement le robots.txt.</li>
+<li>Une réponse longue peut s'appuyer sur plusieurs recherches qui partagent la même numérotation : une page peut être citée à une étape et disparaître à la suivante.</li>
+</ul>
+</div>
+<h2>Pourquoi analyser une citation plutôt qu'une page</h2>
+<p>La plupart des conseils sur les citations IA partent de la page et devinent ce que fait le moteur. Cet article prend le chemin inverse. Perplexity publie, dans sa documentation développeur, la forme exacte d'une citation quand son Agent API renvoie une réponse. C'est rare : une description publique, de première main, de l'objet que tout le monde cherche à obtenir. Si vous savez ce que contient le contenant, vous savez ce que votre page doit fournir.</p>
+<p>Nous avons lu deux documents : l'article du cookbook de Perplexity sur l'extraction des citations dans les réponses en streaming, et sa page sur les robots qu'il utilise. Les deux sont en lien en fin d'article. Nous n'avons pas appelé l'API pour cet article, et nous ne prétendons pas que l'application grand public affiche les citations exactement sous cette forme. Ce qui suit est une lecture de la structure documentée et de ce qu'elle implique pour une page qui veut être citée.</p>
+<h2>Le spécimen</h2>
+<p>Selon le cookbook, le modèle rédige sa réponse avec des renvois numérotés, [1], [2] et ainsi de suite, placés dans le texte. Les sources correspondantes arrivent à part, sous forme de résultats de recherche. Chaque résultat contient quatre éléments que lit le code du guide : un <code>id</code>, un <code>title</code>, une <code>url</code> et, dans la description de l'événement, un extrait. Le code remplace ensuite chaque [N] par un lien vers l'URL correspondante et affiche la liste des sources sous la réponse.</p>
+<p>Une citation est donc la jonction de deux choses : une phrase de la réponse qui se termine par un numéro, et un enregistrement qui dit vers où pointe ce numéro. Votre page n'existe que dans la seconde moitié. C'est le moteur qui décide de ce que dit la phrase.</p>
+<div class="table-wrap"><table>
+<caption>L'objet citation, champ par champ</caption>
+<thead><tr><th scope="col">Champ</th><th scope="col">Ce qu'il contient selon la documentation</th><th scope="col">Ce qu'il exige de votre page</th></tr></thead>
+<tbody>
+<tr><td>[N] dans le texte</td><td>Un renvoi numéroté que le modèle insère dans sa réponse</td><td>Une affirmation assez précise pour que le modèle veuille y attacher une source</td></tr>
+<tr><td><code>id</code></td><td>Le numéro qui relie le renvoi à un résultat</td><td>Rien que vous contrôliez : il est attribué à chaque réponse</td></tr>
+<tr><td><code>url</code></td><td>L'adresse de la source</td><td>Une adresse stable et canonique par réponse, sans doublon qui lui fasse concurrence</td></tr>
+<tr><td><code>title</code></td><td>Le titre de la source</td><td>Un titre qui nomme la question ou la réponse, pas un slogan</td></tr>
+<tr><td>Extrait</td><td>Du texte de la source, livré avec les résultats</td><td>Un passage qui répond seul, sans les paragraphes qui l'entourent</td></tr>
+</tbody>
+</table></div>
+<h2>Premier champ : le numéro dans la phrase</h2>
+<p>Le renvoi se place à la fin d'une affirmation. Cela mérite qu'on s'y arrête. Un modèle attache une source là où une affirmation en a besoin : un chiffre, une définition, une méthode nommée, une comparaison. Un encouragement général n'appelle pas de note. Si votre page n'offre que des généralités, aucun numéro n'a de quoi s'y poser.</p>
+<p>C'est pour cela que nous demandons à nos clients de placer des affirmations précises et vérifiables en haut de page : ce que coûte le service, combien de temps prend une étape, laquelle de deux options convient à quelle situation. « Nous aidons les entreprises à gagner en visibilité » ne donne rien à citer. « L'audit couvre 40 questions d'acheteurs et il est déduit en totalité du premier mois » donne quelque chose.</p>
+<h2>Deuxième champ : l'URL</h2>
+<p>L'URL est la seule partie de la citation qui envoie un lecteur chez vous. Deux problèmes y surviennent plus souvent qu'on ne le croit.</p>
+<p>Le premier, c'est la duplication. Si la même réponse vit à trois adresses, une page de tag, une version imprimable et l'article lui-même, le moteur peut choisir n'importe laquelle, y compris deux pages sur lesquelles vous ne vouliez faire atterrir personne. Les consignes de Google sur la consolidation des URL en double s'appliquent ici même s'il s'agit de Perplexity : une réponse, une adresse canonique.</p>
+<p>Le second, ce sont les déménagements. Une citation pointe vers une adresse qui existait au moment de la recherche. Si vous déplacez la page sans redirection, le lien casse dans chaque réponse enregistrée ou partagée. Le cookbook va jusqu'à recommander aux développeurs de vérifier qu'une URL citée répond avant de l'afficher. Une page déplacée sans redirection échoue à ce test et peut sortir de la réponse.</p>
+<h2>Troisième champ : le titre</h2>
+<p>Le titre accompagne la citation et s'affiche souvent à côté. Le lecteur qui hésite à cliquer voit votre titre dans une liste de sources. S'il lit « Réflexions sur la croissance », il ne sait pas ce qu'il va trouver. S'il lit « Combien de temps prend un audit GEO et ce qu'il couvre », il le sait.</p>
+<p>Nous écrivons les titres sous la forme de la question à laquelle la page répond, ou de la réponse elle-même. C'est moins élégant qu'un titre astucieux, et c'est voulu. Dans une liste de cinq sources, c'est le titre clair qui est lu.</p>
+<h2>Quatrième champ : l'extrait</h2>
+<p>L'extrait est le champ le plus instructif, parce qu'il est ce qui se rapproche le plus d'une vue sur la partie de votre page que le moteur a retenue. La documentation décrit des résultats qui contiennent, pour chaque source, une URL, un titre et un extrait. Un extrait est un court passage. Il ne peut pas porter un raisonnement qui a besoin de six paragraphes pour aboutir.</p>
+<p>C'est là que la plupart des pages perdent. Une bonne réponse est souvent répartie sur toute la page : la définition dans l'introduction, le chiffre au milieu, la nuance à la fin. Lu comme un seul passage, aucun de ces morceaux ne répond à la question. Nous restructurons pour que chaque question visée par une page ait un passage de deux à quatre phrases qui y répond complètement : la réponse d'abord, puis le chiffre avec son contexte, puis la condition qui le fait varier.</p>
+<p>Google, de son côté, indique qu'il n'est pas nécessaire de découper le contenu en petits morceaux pour ses systèmes, et que ceux-ci comprennent plusieurs sujets sur une même page. Nous sommes d'accord, et nous ne découpons pas les pages en fragments. Écrire un passage autonome par question est autre chose : c'est ce que fait un bon ouvrage de référence, et cela aide autant le lecteur pressé que le moteur.</p>
+<h2>Une réponse, plusieurs recherches</h2>
+<p>Le cookbook contient un avertissement qui change la façon de lire vos propres résultats. Une réponse peut contenir plusieurs lots de résultats. Les modes en plusieurs étapes lancent de nombreuses recherches, un lot par recherche, et tous les lots partagent une seule numérotation. Le guide demande aux développeurs de récupérer chaque lot, faute de quoi la plupart des renvois restent sans source.</p>
+<p>Pour un propriétaire de site, cela signifie qu'une réponse longue est assemblée en plusieurs tours de recherche. Votre page peut être trouvée au deuxième tour pour une sous-question étroite et ne jamais apparaître pour la question principale. Quand vous testez une question à la main et voyez un concurrent cité, lisez la phrase qui porte son numéro. C'est souvent un fait précis que vous auriez pu énoncer plus clairement.</p>
+<h2>Deux agents, deux règles</h2>
+<p>La page de Perplexity sur ses robots nomme deux agents, et la différence compte pour quiconque modifie son robots.txt.</p>
+<ul>
+<li><strong>PerplexityBot</strong> fait remonter et relie des sites dans les résultats de recherche de Perplexity. Perplexity indique qu'il ne sert pas à collecter du contenu pour entraîner des modèles de fondation et recommande de l'autoriser si vous voulez apparaître dans les résultats.</li>
+<li><strong>Perplexity-User</strong> sert les actions des utilisateurs. Quand quelqu'un pose une question, il peut consulter une page pour y répondre et en inclure le lien. Perplexity précise que, la consultation étant demandée par un utilisateur, cet agent ignore généralement les règles du robots.txt.</li>
+</ul>
+<p>En pratique : bloquer PerplexityBot vous retire de l'index dont dépendent les résultats, tandis qu'une consultation déclenchée par un utilisateur peut encore atteindre une page publique. Si une page ne doit pas être lue, le robots.txt n'est pas le bon outil. Si une page doit être citée, ne bloquez pas le robot qui construit l'index.</p>
+<h2>Ce que nous avons changé après cette lecture</h2>
+<p>Nous avons appliqué cette analyse à notre propre site avant de la publier, et les changements sont datés dans notre <a href="@proof">journal de citations</a>.</p>
+<ol>
+<li>Chaque page qui vise une question s'ouvre désormais sur un bloc de réponse de deux à quatre phrases qui tient seul. Vous le voyez en haut de cet article, sous l'intitulé « En bref ».</li>
+<li>Les titres des nouveaux articles nomment la question ou la réponse, comme celui-ci.</li>
+<li>Chaque réponse a une seule adresse. Les anciennes URL redirigent, et les pages déplacées, comme notre <a href="@how-it-works">page méthode</a>, gardent une redirection depuis leur ancienne adresse.</li>
+<li>Notre robots.txt autorise les robots de recherche des moteurs que nous suivons, PerplexityBot compris.</li>
+</ol>
+<h2>Ce que cette analyse ne vous dit pas</h2>
+<p>Une structure de données documentée n'explique pas un classement. Rien dans ces pages ne dit comment Perplexity choisit le résultat qui reçoit un numéro, combien de sources une réponse citera, ni en quoi son application diffère de son API. Quiconque prétend connaître ces pondérations de l'extérieur fait une supposition. Nous utilisons la structure pour ce qu'elle permet : savoir ce qu'une citation peut transporter, et vérifier que nos pages le fournissent.</p>
+<p>Pour la même lecture appliquée à une page plutôt qu'à une citation, voyez notre <a href="@blog/the-anatomy-of-a-cited-page">anatomie d'une page citée</a>. Notre <a href="@blog/measure-ai-citations">guide pour mesurer les citations</a> explique comment noter quelle phrase portait votre numéro.</p>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://docs.perplexity.ai/docs/cookbook/articles/streaming-citations/README" rel="noopener">Streaming citation parsing, documentation Perplexity</a> : renvois numérotés dans le texte, résultats avec identifiant, titre, URL et extrait, plusieurs lots sur une même numérotation, vérification des URL. Lu le 13 décembre 2026.</li>
+<li><a href="https://docs.perplexity.ai/guides/bots" rel="noopener">Perplexity crawlers, documentation Perplexity</a> : PerplexityBot et Perplexity-User, et le comportement de chacun face au robots.txt. Lu le 13 décembre 2026.</li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" rel="noopener">Optimiser votre site pour les fonctionnalités d'IA générative de la recherche Google, Google Search Central</a> : pas besoin de découper le contenu pour l'IA. Lu le 13 décembre 2026.</li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" rel="noopener">Regrouper les URL en double, Google Search Central</a>. Lu le 13 décembre 2026.</li>
+</ul>
+<h2 id="faq">Questions sur les citations Perplexity</h2><div><details><summary>Perplexity montre-t-il d'où vient une réponse ?</summary><div><p>Sa documentation montre des renvois numérotés dans le texte, chacun relié à un résultat avec un titre et une URL. L'application grand public affiche des sources à côté des réponses ; nous n'avons pas comparé les deux formats en détail.</p></div></details><details><summary>Faut-il bloquer PerplexityBot ?</summary><div><p>Seulement si vous ne voulez pas apparaître dans les résultats de Perplexity. Perplexity indique que PerplexityBot ne sert pas à entraîner des modèles de fondation et recommande de l'autoriser.</p></div></details><details><summary>Le robots.txt empêche-t-il Perplexity de lire ma page ?</summary><div><p>Pas pour les consultations déclenchées par un utilisateur. Perplexity indique que Perplexity-User ignore généralement le robots.txt, puisqu'une personne a demandé la page. Protégez par authentification tout ce qui est privé.</p></div></details><details><summary>Qu'est-ce que l'extrait dans une citation ?</summary><div><p>Un court passage de votre page, renvoyé avec le résultat. C'est l'indice public le plus proche du passage sur lequel le moteur s'est appuyé.</p></div></details><details><summary>Puis-je obliger Perplexity à me citer ?</summary><div><p>Personne ne peut le garantir. Vous pouvez rendre la citation possible : une URL stable, un titre clair et un passage par question qui répond seul.</p></div></details></div>
+<div id="cta">
+<p>Audit</p>
+<h2>Voyez vers quelles pages une citation pourrait pointer</h2>
+<p>L'audit de citations IA passe 40 questions de vos acheteurs dans {{engines-n}} moteurs et montre quelle phrase portait le numéro de chaque concurrent.</p>
+<a href="@audit">Voir l'audit</a>
+</div>
